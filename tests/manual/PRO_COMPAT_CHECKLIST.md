@@ -1,7 +1,7 @@
 # Readscope Booking ↔ Readscope Booking Pro compatibility checklist
 
 Run this before releasing either plugin, and after renaming, adding or removing any `readscope/...` hook.
-Both checkouts are expected side by side (`plugins/tourivo` and `plugins/readscope-pro`).
+Both checkouts are expected side by side (`plugins/the-readscope-tour-and-accommodation-booking` and `plugins/readscope-pro`; the folder name must be the WordPress.org slug or Pro cannot be activated).
 
 ## 1. Hook names (automatic)
 
