@@ -305,7 +305,7 @@ jobs:
         run: |
           php bin/build-package.php
           mkdir -p build
-          unzip -q dist/*.zip -d build
+          unzip -q dist/the-readscope-tour-and-accommodation-booking.zip -d build
 
       - name: Run Plugin Check
         uses: wordpress/plugin-check-action@v1
