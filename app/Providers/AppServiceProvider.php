@@ -47,7 +47,9 @@ class AppServiceProvider extends ServiceProvider
         // Register daily retention cron hook
         add_action('readscope_daily_privacy_retention', [\Readscope\Services\PrivacyService::class, 'runDailyRetention']);
         // The same daily event also drops expired rate-limit counters.
-        add_action('readscope_daily_privacy_retention', [\Readscope\Support\RateLimiter::class, 'purgeExpired']);
+        add_action('readscope_daily_privacy_retention', static function (): void {
+            \Readscope\Support\RateLimiter::purgeExpired();
+        });
         // Scheduling reads the translated cron schedule labels, so it waits for init.
         add_action('init', static function (): void {
             if (!wp_next_scheduled('readscope_daily_privacy_retention')) {

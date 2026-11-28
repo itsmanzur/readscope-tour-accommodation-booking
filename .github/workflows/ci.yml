@@ -27,7 +27,7 @@ jobs:
         php: ['8.0', '8.3']
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -42,7 +42,7 @@ jobs:
 
       - name: Setup Node
         if: matrix.php == '8.3'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '20'
 
@@ -71,13 +71,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.0', '8.1', '8.2', '8.3']
-        include:
-          - php: '8.4'
-            allow_failure: true
+        php: ['8.0', '8.1', '8.2', '8.3', '8.4']
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -88,7 +85,6 @@ jobs:
 
       - name: Run Test Suite
         run: php tests/run_all_tests.php
-        continue-on-error: ${{ matrix.allow_failure || false }}
 
   # ---------------------------------------------------------------------------
   # Real MySQL concurrency: many parallel processes hammer the same inventory row and
@@ -123,7 +119,7 @@ jobs:
           --health-retries=10
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -167,16 +163,16 @@ jobs:
           exit $status
 
   # ---------------------------------------------------------------------------
-  # Code standards & static analysis. Advisory (non-blocking) until the first green
-  # baseline on this branch has been confirmed; then drop `continue-on-error`.
+  # Code standards & static analysis. Both are required: PHPCS errors and new PHPStan
+  # findings fail the build (known false positives live in phpstan-baseline.neon).
+  # Dependencies come from the committed composer.lock, so local and CI runs match.
   # ---------------------------------------------------------------------------
   lint:
     name: Code Standards (PHPCS)
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -194,7 +190,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
-          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.json') }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('composer.lock') }}
           restore-keys: |
             ${{ runner.os }}-composer-
 
@@ -224,10 +220,9 @@ jobs:
   analyse:
     name: Static Analysis (PHPStan)
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -245,7 +240,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
-          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.json') }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('composer.lock') }}
           restore-keys: |
             ${{ runner.os }}-composer-
 
@@ -269,7 +264,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -290,12 +285,40 @@ jobs:
           retention-days: 14
 
   # ---------------------------------------------------------------------------
+  # WordPress.org Plugin Check on the built package (what reviewers run on submissions).
+  # ---------------------------------------------------------------------------
+  plugin-check:
+    name: Plugin Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v5
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, intl, zip
+          coverage: none
+
+      - name: Build package
+        run: |
+          php bin/build-package.php
+          mkdir -p build
+          unzip -q dist/*.zip -d build
+
+      - name: Run Plugin Check
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: './build/the-readscope-tour-and-accommodation-booking'
+
+  # ---------------------------------------------------------------------------
   # Single required check for branch protection.
   # ---------------------------------------------------------------------------
   ci-success:
     name: CI passed
     if: always()
-    needs: [syntax, test, mysql, package]
+    needs: [syntax, test, mysql, lint, analyse, package, plugin-check]
     runs-on: ubuntu-latest
     steps:
       - name: Verify required jobs
@@ -304,7 +327,12 @@ jobs:
           echo "test:    ${{ needs.test.result }}"
           echo "mysql:   ${{ needs.mysql.result }}"
           echo "package: ${{ needs.package.result }}"
-          if [ "${{ needs.syntax.result }}" != "success" ] || [ "${{ needs.test.result }}" != "success" ] || [ "${{ needs.mysql.result }}" != "success" ] || [ "${{ needs.package.result }}" != "success" ]; then
-            echo "::error::A required job failed."
-            exit 1
-          fi
+          echo "lint:    ${{ needs.lint.result }}"
+          echo "analyse: ${{ needs.analyse.result }}"
+          echo "plugin-check: ${{ needs.plugin-check.result }}"
+          for r in "${{ needs.syntax.result }}" "${{ needs.test.result }}" "${{ needs.mysql.result }}" "${{ needs.lint.result }}" "${{ needs.analyse.result }}" "${{ needs.package.result }}" "${{ needs.plugin-check.result }}"; do
+            if [ "$r" != "success" ]; then
+              echo "::error::A required job failed."
+              exit 1
+            fi
+          done

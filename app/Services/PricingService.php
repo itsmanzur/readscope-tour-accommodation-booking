@@ -61,7 +61,8 @@ class PricingService
      *     nights?: int,
      *     unit_price?: float,
      *     lines?: array<int, array{title: string, quantity: int, rate: float, total: float}>,
-     *     breakdown?: array<string, mixed>
+     *     breakdown?: array<string, mixed>,
+     *     coupon?: array<string, mixed>
      * }
      */
     public function quote(array $input): array

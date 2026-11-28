@@ -110,7 +110,7 @@ class LegacyMigrator
         update_option('readscope_flush_rewrite', 1);
         wp_cache_flush();
 
-        if (self::$errors) {
+        if (self::hasErrors()) {
             update_option(self::ERROR_OPTION, substr(implode(' | ', array_unique(self::$errors)), 0, 500), false);
 
             if (defined('WP_DEBUG_LOG') && WP_DEBUG_LOG) {
@@ -123,6 +123,14 @@ class LegacyMigrator
         delete_option(self::ERROR_OPTION);
 
         return true;
+    }
+
+    /**
+     * Steps record database errors in a static list, so this is read after all of them ran.
+     */
+    private static function hasErrors(): bool
+    {
+        return self::$errors !== [];
     }
 
     /**

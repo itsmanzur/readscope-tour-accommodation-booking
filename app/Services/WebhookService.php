@@ -217,6 +217,7 @@ class WebhookService
      */
     public function onBookingStatusChanged(int $bookingId, string $oldStatus, string $newStatus): void
     {
+        /** @var \stdClass|null $booking A row from the bookings table. */
         $booking = function_exists('readscope_get_booking') ? readscope_get_booking($bookingId) : null;
 
         if ($booking && empty($booking->email_verified_at)) {

@@ -295,7 +295,7 @@ class BookingService
                 $customerId = (int) $foundUser->ID;
             } elseif (is_user_logged_in() && !current_user_can('manage_readscope_bookings')) {
                 $currentUser = wp_get_current_user();
-                if ($currentUser && strcasecmp((string) $currentUser->user_email, $customerEmail) === 0) {
+                if (strcasecmp((string) $currentUser->user_email, $customerEmail) === 0) {
                     $customerId = (int) $currentUser->ID;
                 }
             }
@@ -945,7 +945,7 @@ class BookingService
             return [];
         }
         $specs = [];
-        foreach (array_slice((array) ($data['extra_items'] ?? []), 0, 20) as $raw) {
+        foreach (array_slice((array) $data['extra_items'], 0, 20) as $raw) {
             if (!is_array($raw)) {
                 continue;
             }
