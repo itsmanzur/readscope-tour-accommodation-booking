@@ -511,6 +511,13 @@ class ExportService
             header('Expires: 0');
         }
 
+        AuditTrail::record('data_exported', sprintf(
+            /* translators: 1: Export type, 2: Filters as JSON */
+            __('Booking CSV exported (%1$s). Filters: %2$s', 'the-readscope-tour-and-accommodation-booking'),
+            $mode,
+            (string) wp_json_encode(array_filter($filters, static fn ($v): bool => $v !== '' && $v !== 'all' && $v !== 0), JSON_UNESCAPED_UNICODE)
+        ));
+
         $service = new self();
         $service->generateCsv($filters, $mode);
 

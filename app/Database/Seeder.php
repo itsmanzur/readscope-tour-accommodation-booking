@@ -643,6 +643,14 @@ class Seeder
             }
         }
 
+        \Readscope\Services\AuditTrail::record('demo_imported', sprintf(
+            /* translators: 1: Tours count, 2: Hotels count, 3: Rooms count */
+            __('Demo content imported: %1$d tours, %2$d hotels, %3$d rooms.', 'the-readscope-tour-and-accommodation-booking'),
+            $toursCount,
+            $hotelsCount,
+            $roomsCount
+        ));
+
         return [
             'success'        => true,
             'tours_created'  => $toursCount,

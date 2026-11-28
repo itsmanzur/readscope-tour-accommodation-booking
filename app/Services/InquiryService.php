@@ -212,6 +212,11 @@ class InquiryService
         );
         // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
+        if ($updated) {
+            /* translators: 1: Inquiry ID, 2: New status */
+            AuditTrail::record('inquiry_status_changed', sprintf(__('Inquiry #%1$d marked as %2$s.', 'the-readscope-tour-and-accommodation-booking'), $id, $status));
+        }
+
         return $updated !== false;
     }
 
@@ -222,8 +227,13 @@ class InquiryService
     {
         global $wpdb;
         $table = $wpdb->prefix . 'readscope_inquiries';
-        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-        return (bool) $wpdb->delete($table, ['id' => $id]);
-        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One row by primary key.
+        $deleted = (bool) $wpdb->delete($table, ['id' => $id]);
+        if ($deleted) {
+            /* translators: %d: Inquiry ID */
+            AuditTrail::record('inquiry_deleted', sprintf(__('Inquiry #%d deleted.', 'the-readscope-tour-and-accommodation-booking'), $id));
+        }
+
+        return $deleted;
     }
 }

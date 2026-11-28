@@ -213,6 +213,15 @@ class AdminServiceProvider extends ServiceProvider
 
         add_submenu_page(
             'readscope',
+            __('Activity Log', 'the-readscope-tour-and-accommodation-booking'),
+            __('Activity Log', 'the-readscope-tour-and-accommodation-booking'),
+            \Readscope\Admin\ActivityLogPage::CAPABILITY,
+            \Readscope\Admin\ActivityLogPage::SLUG,
+            [\Readscope\Admin\ActivityLogPage::class, 'render']
+        );
+
+        add_submenu_page(
+            'readscope',
             __('Docs & Features', 'the-readscope-tour-and-accommodation-booking'),
             __('Docs & Features', 'the-readscope-tour-and-accommodation-booking'),
             'manage_readscope',

@@ -577,6 +577,13 @@ class ReportingService
             header('Expires: 0');
         }
 
+        AuditTrail::record('data_exported', sprintf(
+            /* translators: 1: Start date, 2: End date */
+            __('Accounting CSV exported for %1$s to %2$s.', 'the-readscope-tour-and-accommodation-booking'),
+            (string) $range['start'],
+            (string) $range['end']
+        ));
+
         $this->exportAccountingCsv($range['start'], $range['end']);
 
         if (!defined('READSCOPE_TEST_MODE')) {

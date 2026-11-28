@@ -44,6 +44,9 @@ class AppServiceProvider extends ServiceProvider
         // Initialize Privacy Tools & GDPR Compliance
         \Readscope\Support\Privacy::register();
 
+        // Site-wide audit trail: settings changes and purge of old entries.
+        \Readscope\Services\AuditTrail::register();
+
         // Register daily retention cron hook
         add_action('readscope_daily_privacy_retention', [\Readscope\Services\PrivacyService::class, 'runDailyRetention']);
         // The same daily event also drops expired rate-limit counters.
