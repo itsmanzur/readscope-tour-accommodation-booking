@@ -366,7 +366,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        from: ['1.0.0', '1.1.1']
+        from: ['1.0.0', '1.1.1', '1.2.0']
     services:
       mysql:
         image: mysql:8.0
