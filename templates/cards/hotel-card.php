@@ -19,7 +19,7 @@ $readscopeSymbol = (string) apply_filters('readscope/currency_symbol', '$');
 ?>
 <div class="readscope-card readscope-hotel-card">
     <div class="readscope-card-thumb">
-        <a href="<?php echo esc_url($hotel->getPermalink()); ?>">
+        <a href="<?php echo esc_url($hotel->getPermalink()); ?>" tabindex="-1" aria-hidden="true">
             <?php if ($hotel->getThumbnailUrl()) : ?>
                 <img src="<?php echo esc_url($hotel->getThumbnailUrl('readscope-card')); ?>" alt="<?php echo esc_attr($hotel->getTitle()); ?>" loading="lazy">
             <?php else : ?>

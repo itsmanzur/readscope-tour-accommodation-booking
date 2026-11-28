@@ -21,13 +21,13 @@
 .readscope-prompt-desc { font-size: var(--trv-text-base); color: #64748b; line-height: 1.6; margin: 0 0 24px; }
 .readscope-prompt-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
 .readscope-prompt-guest-lookup { font-size: var(--trv-text-sm); color: #64748b; border-top: 1px solid #f1f5f9; padding-top: 20px; }
-.readscope-guest-link { color: var(--trv-primary); font-weight: 600; text-decoration: none; display: block; margin-top: 6px; }
+.readscope-guest-link { color: var(--trv-primary-text, var(--trv-primary)); font-weight: 600; text-decoration: none; display: block; margin-top: 6px; }
 .readscope-guest-link:hover { text-decoration: underline; }
 
 .readscope-dashboard-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; flex-wrap: wrap; gap: 16px; }
 .readscope-traveler-welcome { font-size: var(--trv-text-sm); color: #64748b; font-weight: 500; display: block; margin-bottom: 4px; }
 .readscope-dashboard-title { font-size: var(--trv-text-3xl); font-weight: 700; margin: 0; color: #0f172a; letter-spacing: -0.5px; }
-.readscope-link-lookup { font-size: var(--trv-text-sm); font-weight: 600; color: var(--trv-primary); text-decoration: none; padding: 6px 12px; background: #f0fdfa; border-radius: 6px; }
+.readscope-link-lookup { font-size: var(--trv-text-sm); font-weight: 600; color: var(--trv-primary-text, var(--trv-primary)); text-decoration: none; padding: 6px 12px; background: #f0fdfa; border-radius: 6px; }
 
 .readscope-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 28px; }
 .readscope-stat-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; display: flex; align-items: center; gap: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.02); }
@@ -38,7 +38,7 @@
 .readscope-bookings-tabs { display: flex; gap: 8px; border-bottom: 2px solid #e2e8f0; margin-bottom: 24px; overflow-x: auto; padding-bottom: 2px; }
 .readscope-tab-btn { background: none; border: none; padding: 10px 16px; font-size: var(--trv-text-base); font-weight: 600; color: #64748b; cursor: pointer; border-radius: 6px 6px 0 0; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; transition: color 0.15s, border-color 0.15s; }
 .readscope-tab-btn:hover { color: #0f172a; }
-.readscope-tab-btn.active { color: var(--trv-primary); border-bottom: 2px solid var(--trv-primary); margin-bottom: -2px; }
+.readscope-tab-btn.active { color: var(--trv-primary-text, var(--trv-primary)); border-bottom: 2px solid var(--trv-primary); margin-bottom: -2px; }
 .readscope-tab-count { background: #f1f5f9; color: #475569; font-size: var(--trv-text-xs); font-weight: 700; padding: 2px 7px; border-radius: 10px; }
 .readscope-tab-btn.active .readscope-tab-count { background: #ccfbf1; color: #0f766e; }
 
@@ -61,7 +61,7 @@
 .readscope-btn-sm { padding: 8px 14px; font-size: var(--trv-text-sm); font-weight: 600; border-radius: 6px; text-decoration: none; cursor: pointer; border: 1px solid transparent; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s; }
 .readscope-btn-outline { background: #ffffff; border-color: #cbd5e1; color: #334155; }
 .readscope-btn-outline:hover { background: #f8fafc; border-color: #94a3b8; color: #0f172a; }
-.readscope-btn-danger { background: #fff1f2; border-color: #fecdd3; color: #e11d48; }
+.readscope-btn-danger { background: #fff1f2; border-color: #fecdd3; color: #be123c; }
 .readscope-btn-danger:hover { background: #ffe4e6; color: #be123c; }
 .readscope-cancel-pending-pill { font-size: var(--trv-text-xs); font-weight: 600; color: #b45309; background: #fef3c7; padding: 6px 12px; border-radius: 6px; }
 
@@ -82,9 +82,35 @@
 .readscope-modal-body { padding: 24px; max-height: 70vh; overflow-y: auto; }
 .readscope-modal-footer { padding: 16px 24px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 12px; }
 .readscope-input-textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; font-size: var(--trv-text-sm); resize: vertical; box-sizing: border-box; }
-.readscope-input-textarea:focus { outline: none; border-color: var(--trv-primary); }
+.readscope-input-textarea:focus { outline: none; border-color: var(--trv-primary-text, var(--trv-primary)); }
 
 @keyframes readscopeFadeIn {
     from { opacity: 0; transform: scale(0.96); }
     to { opacity: 1; transform: scale(1); }
+}
+
+/* Accessibility (WCAG 2.2 AA): visible keyboard focus, reduced motion, minimum target size. */
+
+[class*="readscope-"] :focus-visible,
+[class*="readscope-"]:focus-visible {
+    outline: 2px solid var(--trv-primary-text, #0f766e);
+    outline-offset: 2px;
+}
+
+[class*="readscope-"] button,
+[class*="readscope-"] [role="button"] {
+    min-width: 24px;
+    min-height: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [class*="readscope-"],
+    [class*="readscope-"] *,
+    [class*="readscope-"] *::before,
+    [class*="readscope-"] *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

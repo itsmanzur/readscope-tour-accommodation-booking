@@ -163,7 +163,7 @@ class ThankYouShortcode
 
         $offlinePaymentInstructions = (string) Config::get('offline_payment_instructions', '');
         $enableDataLayer           = (bool) Config::get('enable_datalayer', false);
-        $primaryColor              = (string) Config::get('primary_color', '#0d9488');
+        $primaryColor              = \Readscope\Support\Color::accessiblePrimary((string) Config::get('primary_color', '#0d9488'));
 
         ob_start();
         readscope_get_template('thank-you.php', [

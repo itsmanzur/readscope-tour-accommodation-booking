@@ -623,8 +623,17 @@ class TemplateServiceProvider extends ServiceProvider
         $borderRadius = (string) \Readscope\Config\Config::get('border_radius', '8px');
         $btnTextColor = (string) \Readscope\Config\Config::get('button_text_color', '#ffffff');
 
+        $primaryText = $primaryColor;
+        // WCAG 2.2 AA: keep button text and brand-coloured text readable whatever colours the admin picked.
+        if (apply_filters('readscope/enforce_color_contrast', true)) {
+            $primaryText  = \Readscope\Support\Color::ensureContrast($primaryColor, '#f1f5f9');
+            $primaryColor = \Readscope\Support\Color::ensureContrast($primaryColor, $btnTextColor);
+            $primaryHover = \Readscope\Support\Color::ensureContrast($primaryHover, $btnTextColor);
+        }
+
         $customCss = ":root {
             --trv-primary: {$primaryColor};
+            --trv-primary-text: {$primaryText};
             --trv-primary-hover: {$primaryHover};
             --trv-accent: {$accentColor};
             --trv-radius: {$borderRadius};

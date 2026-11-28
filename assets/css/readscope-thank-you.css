@@ -289,3 +289,29 @@
     color: #64748b;
     line-height: 1.5;
 }
+
+/* Accessibility (WCAG 2.2 AA): visible keyboard focus, reduced motion, minimum target size. */
+
+[class*="readscope-"] :focus-visible,
+[class*="readscope-"]:focus-visible {
+    outline: 2px solid var(--trv-primary-text, #0f766e);
+    outline-offset: 2px;
+}
+
+[class*="readscope-"] button,
+[class*="readscope-"] [role="button"] {
+    min-width: 24px;
+    min-height: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [class*="readscope-"],
+    [class*="readscope-"] *,
+    [class*="readscope-"] *::before,
+    [class*="readscope-"] *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

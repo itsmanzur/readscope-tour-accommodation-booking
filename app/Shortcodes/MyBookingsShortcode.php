@@ -83,7 +83,7 @@ class MyBookingsShortcode
                 'registerUrl'  => function_exists('wp_registration_url') ? wp_registration_url() : '',
                 'canRegister'  => (bool) get_option('users_can_register', false),
                 'lookupUrl'    => esc_url_raw($lookupUrl),
-                'primaryColor' => (string) Config::get('primary_color', '#0d9488'),
+                'primaryColor' => \Readscope\Support\Color::accessiblePrimary((string) Config::get('primary_color', '#0d9488')),
             ]);
             return ob_get_clean() ?: '';
         }
@@ -202,7 +202,7 @@ class MyBookingsShortcode
             'bookings'      => $formattedList,
             'lookupUrl'     => esc_url_raw($lookupUrl),
             'nonce'         => wp_create_nonce('readscope_my_bookings_nonce'),
-            'primaryColor'  => (string) Config::get('primary_color', '#0d9488'),
+            'primaryColor'  => \Readscope\Support\Color::accessiblePrimary((string) Config::get('primary_color', '#0d9488')),
         ]);
 
         return ob_get_clean() ?: '';

@@ -4,6 +4,7 @@
 
 :root {
     --trv-primary: #0d9488;
+    --trv-primary-text: #0f766e; /* readable on white and the light panel greys */
     --trv-primary-hover: #0f766e;
     --trv-accent: #f59e0b;
     --trv-btn-color: #ffffff;
@@ -128,7 +129,7 @@
 }
 
 .readscope-top-meta .back-link:hover {
-    color: var(--trv-primary);
+    color: var(--trv-primary-text, var(--trv-primary));
 }
 
 /* The tour's badge (e.g. "Bestseller") next to the back link, styled like the card ribbon. */
@@ -174,7 +175,7 @@
     font-size: 16px;
     width: 16px;
     height: 16px;
-    color: var(--trv-primary);
+    color: var(--trv-primary-text, var(--trv-primary));
 }
 
 /* Layout Grid */
@@ -277,7 +278,7 @@
     padding: 2px 8px;
     border-radius: 4px;
     margin-bottom: 8px;
-    color: var(--trv-text-muted);
+    color: #475569;
 }
 
 .step-desc {
@@ -363,7 +364,7 @@
 .panel-price-box .price-amount {
     font-size: var(--trv-text-2xl);
     font-weight: var(--trv-weight-bold);
-    color: var(--trv-primary);
+    color: var(--trv-primary-text, var(--trv-primary));
 }
 
 .panel-price-box .price-suffix {
@@ -543,17 +544,17 @@
 .readscope-cal-day.is-checkin,
 .readscope-cal-day.is-checkout {
     background: var(--trv-primary);
-    color: #fff;
+    color: var(--trv-btn-color, #fff);
     border-color: transparent;
 }
 
 .readscope-cal-day.is-checkin .readscope-cal-spots,
 .readscope-cal-day.is-checkout .readscope-cal-spots {
-    color: rgba(255, 255, 255, 0.88);
+    color: inherit;
 }
 
 .readscope-cal-day:not(:disabled):hover {
-    border-color: var(--trv-primary);
+    border-color: var(--trv-primary-text, var(--trv-primary));
 }
 
 .readscope-cal-day:focus-visible {
@@ -686,11 +687,11 @@
     margin: 8px 0 0;
     font-size: var(--trv-text-xs);
     font-weight: var(--trv-weight-semibold);
-    color: var(--trv-primary);
+    color: var(--trv-primary-text, var(--trv-primary));
 }
 
 .total-amount-val {
-    color: var(--trv-primary);
+    color: var(--trv-primary-text, var(--trv-primary));
     font-size: var(--trv-text-lg);
 }
 
@@ -807,7 +808,7 @@
     position: absolute;
     top: 12px;
     left: 12px;
-    background: #f97316;
+    background: #c2410c;
     color: #fff;
     font-size: var(--trv-text-xs);
     font-weight: var(--trv-weight-semibold);
@@ -904,7 +905,7 @@
 }
 
 .readscope-price-box .price-from { font-size: var(--trv-text-xs); color: var(--trv-text-muted); display: block; }
-.readscope-price-box .price-val { font-size: var(--trv-text-lg); font-weight: var(--trv-weight-bold); color: var(--trv-primary); }
+.readscope-price-box .price-val { font-size: var(--trv-text-lg); font-weight: var(--trv-weight-bold); color: var(--trv-primary-text, var(--trv-primary)); }
 .readscope-price-box .price-original {
     display: block;
     font-size: var(--trv-text-xs);
@@ -954,15 +955,15 @@
 
 .readscope-home-places a:hover,
 .readscope-home-places a:focus {
-    border-color: var(--trv-primary);
-    color: var(--trv-primary);
+    border-color: var(--trv-primary-text, var(--trv-primary));
+    color: var(--trv-primary-text, var(--trv-primary));
 }
 
 .readscope-home-places a.is-current,
 .readscope-home-places a.is-current:hover,
 .readscope-home-places a.is-current:focus {
     background: var(--trv-primary);
-    border-color: var(--trv-primary);
+    border-color: var(--trv-primary-text, var(--trv-primary));
     color: #fff;
 }
 
@@ -1483,7 +1484,7 @@
 
 .readscope-filter-input:focus,
 .readscope-filter-select:focus {
-    border-color: var(--trv-primary);
+    border-color: var(--trv-primary-text, var(--trv-primary));
     background: #ffffff;
     outline: none;
     box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
@@ -1498,13 +1499,13 @@
 
 .readscope-price-display {
     font-size: var(--trv-text-sm);
-    color: var(--trv-primary);
+    color: var(--trv-primary-text, var(--trv-primary));
 }
 
 .readscope-filter-range {
     width: 100%;
     cursor: pointer;
-    accent-color: var(--trv-primary);
+    accent-color: var(--trv-primary-text, var(--trv-primary));
 }
 
 .readscope-btn-reset-filters {
@@ -1564,7 +1565,7 @@
     font-size: 32px;
     width: 32px;
     height: 32px;
-    color: var(--trv-primary);
+    color: var(--trv-primary-text, var(--trv-primary));
 }
 
 /* =======================================================
@@ -1834,7 +1835,7 @@
 
 .readscope-review-form input:focus,
 .readscope-review-form textarea:focus {
-    border-color: var(--trv-primary);
+    border-color: var(--trv-primary-text, var(--trv-primary));
     outline: none;
     box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.2);
 }
@@ -1856,7 +1857,7 @@
 .readscope-currency-switcher-wrap .currency-label {
     display: flex;
     align-items: center;
-    color: var(--trv-primary);
+    color: var(--trv-primary-text, var(--trv-primary));
 }
 
 .readscope-currency-switcher-wrap .currency-label .dashicons {
@@ -2100,7 +2101,7 @@
 .room-price-col .price-tag .amount {
     font-size: var(--trv-text-xl);
     font-weight: var(--trv-weight-bold);
-    color: var(--trv-primary);
+    color: var(--trv-primary-text, var(--trv-primary));
     font-variant-numeric: tabular-nums;
 }
 
@@ -2179,11 +2180,11 @@
 }
 
 .readscope-payment-option:hover {
-    border-color: var(--trv-primary);
+    border-color: var(--trv-primary-text, var(--trv-primary));
 }
 
 .readscope-payment-option:has(input:checked) {
-    border-color: var(--trv-primary);
+    border-color: var(--trv-primary-text, var(--trv-primary));
     background: #fff;
     box-shadow: 0 0 0 1px var(--trv-primary);
 }
@@ -2193,7 +2194,7 @@
     width: 16px;
     height: 16px;
     margin: 3px 0 0;
-    accent-color: var(--trv-primary);
+    accent-color: var(--trv-primary-text, var(--trv-primary));
 }
 
 .readscope-payment-text {
@@ -2234,4 +2235,30 @@
 
 .readscope-consent-row .required {
     color: var(--trv-danger);
+}
+
+/* Accessibility (WCAG 2.2 AA): visible keyboard focus, reduced motion, minimum target size. */
+
+[class*="readscope-"] :focus-visible,
+[class*="readscope-"]:focus-visible {
+    outline: 2px solid var(--trv-primary-text, #0f766e);
+    outline-offset: 2px;
+}
+
+[class*="readscope-"] button,
+[class*="readscope-"] [role="button"] {
+    min-width: 24px;
+    min-height: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [class*="readscope-"],
+    [class*="readscope-"] *,
+    [class*="readscope-"] *::before,
+    [class*="readscope-"] *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

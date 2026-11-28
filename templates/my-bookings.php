@@ -289,9 +289,9 @@ $brandColor = !empty($primaryColor) ? $primaryColor : '#0d9488';
 
     <!-- 3. Booking Details Modal -->
     <div class="readscope-modal-backdrop" id="readscopeDetailsModal" style="display:none;" aria-hidden="true">
-        <div class="readscope-modal-box">
+        <div class="readscope-modal-box" role="dialog" aria-modal="true" aria-labelledby="readscopeDetailsModalTitle">
             <div class="readscope-modal-header">
-                <h3 class="readscope-modal-title"><?php esc_html_e('Reservation Details', 'the-readscope-tour-and-accommodation-booking'); ?></h3>
+                <h3 class="readscope-modal-title" id="readscopeDetailsModalTitle"><?php esc_html_e('Reservation Details', 'the-readscope-tour-and-accommodation-booking'); ?></h3>
                 <button type="button" class="readscope-modal-close" data-readscope-action="close-details" aria-label="<?php esc_attr_e('Close', 'the-readscope-tour-and-accommodation-booking'); ?>">×</button>
             </div>
             <div class="readscope-modal-body" id="readscopeDetailsBody">
@@ -307,9 +307,9 @@ $brandColor = !empty($primaryColor) ? $primaryColor : '#0d9488';
 
     <!-- 4. Cancellation Confirmation Modal -->
     <div class="readscope-modal-backdrop" id="readscopeCancelModal" style="display:none;" aria-hidden="true">
-        <div class="readscope-modal-box">
+        <div class="readscope-modal-box" role="dialog" aria-modal="true" aria-labelledby="readscopeCancelModalTitle">
             <div class="readscope-modal-header">
-                <h3 class="readscope-modal-title"><?php esc_html_e('Confirm Cancellation', 'the-readscope-tour-and-accommodation-booking'); ?></h3>
+                <h3 class="readscope-modal-title" id="readscopeCancelModalTitle"><?php esc_html_e('Confirm Cancellation', 'the-readscope-tour-and-accommodation-booking'); ?></h3>
                 <button type="button" class="readscope-modal-close" data-readscope-action="close-cancel" aria-label="<?php esc_attr_e('Close', 'the-readscope-tour-and-accommodation-booking'); ?>">×</button>
             </div>
             <div class="readscope-modal-body">

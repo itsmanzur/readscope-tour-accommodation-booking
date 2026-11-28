@@ -767,15 +767,48 @@ document.addEventListener('DOMContentLoaded', function () {
         const inquiryAlert = panel.querySelector('#readscope-inquiry-alert');
 
         if (openInquiryBtn && inquiryModal) {
+            const closeInquiry = function () {
+                if (inquiryModal.style.display === 'none') return;
+                inquiryModal.style.display = 'none';
+                document.removeEventListener('keydown', inquiryKeys, true);
+                openInquiryBtn.focus();
+            };
+            // Keyboard: Esc closes, Tab stays inside the dialog (WCAG 2.1.2 / 2.4.3).
+            const inquiryKeys = function (e) {
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    closeInquiry();
+                    return;
+                }
+                if (e.key !== 'Tab') return;
+                const focusable = Array.from(inquiryModal.querySelectorAll('button, [href], input:not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])'))
+                    .filter(el => !el.disabled && el.offsetParent !== null);
+                if (!focusable.length) return;
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                } else if (!inquiryModal.contains(document.activeElement)) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            };
+
+            openInquiryBtn.setAttribute('aria-haspopup', 'dialog');
             openInquiryBtn.addEventListener('click', function () {
                 inquiryModal.style.display = 'flex';
                 if (inquiryAlert) inquiryAlert.style.display = 'none';
+                document.addEventListener('keydown', inquiryKeys, true);
+                const firstField = inquiryModal.querySelector('input:not([type="hidden"]):not([tabindex="-1"]), textarea');
+                if (firstField) firstField.focus();
             });
 
             closeInquiryBtns.forEach(btn => {
-                btn.addEventListener('click', function () {
-                    inquiryModal.style.display = 'none';
-                });
+                btn.addEventListener('click', closeInquiry);
             });
         }
 
@@ -1298,6 +1331,29 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     initLightbox();
+
+    // Calendar grids: arrows move between days (up/down by a week), Home/End to the month's first/last open day.
+    document.addEventListener('keydown', function (e) {
+        const current = e.target.closest ? e.target.closest('.readscope-cal-day') : null;
+        if (!current) return;
+        const steps = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+        const days = Array.from(current.parentNode.querySelectorAll('.readscope-cal-day'));
+        const index = days.indexOf(current);
+        let target = null;
+        if (steps[e.key] !== undefined) {
+            const step = steps[e.key];
+            for (let i = index + step; i >= 0 && i < days.length; i += (Math.abs(step) === 7 ? step : Math.sign(step))) {
+                if (!days[i].disabled) { target = days[i]; break; }
+            }
+        } else if (e.key === 'Home' || e.key === 'End') {
+            const open = days.filter(d => !d.disabled);
+            target = e.key === 'Home' ? open[0] : open[open.length - 1];
+        } else {
+            return;
+        }
+        e.preventDefault();
+        if (target) target.focus();
+    });
 
     function initSearchCalendars() {
         const forms = document.querySelectorAll('.readscope-search-form');

@@ -82,9 +82,9 @@ if ($readscopeItemType === 'tour') {
                 <p class="readscope-cal-note" aria-live="polite"></p>
             </div>
             <div class="readscope-date-fields">
-                <input type="date" name="check_in" id="readscope-check-in" min="<?php echo esc_attr(wp_date('Y-m-d')); ?>" value="<?php echo esc_attr(wp_date('Y-m-d', strtotime('+1 day'))); ?>" required>
+                <input type="date" name="check_in" id="readscope-check-in" aria-label="<?php echo ($readscopeItemType === 'tour') ? esc_attr__('Tour date', 'the-readscope-tour-and-accommodation-booking') : esc_attr__('Check-in date', 'the-readscope-tour-and-accommodation-booking'); ?>" min="<?php echo esc_attr(wp_date('Y-m-d')); ?>" value="<?php echo esc_attr(wp_date('Y-m-d', strtotime('+1 day'))); ?>" required>
                 <?php if ($readscopeItemType === 'room') : ?>
-                    <input type="date" name="check_out" id="readscope-check-out" min="<?php echo esc_attr(wp_date('Y-m-d', strtotime('+1 day'))); ?>" value="<?php echo esc_attr(wp_date('Y-m-d', strtotime('+2 days'))); ?>" required>
+                    <input type="date" name="check_out" id="readscope-check-out" aria-label="<?php esc_attr_e('Check-out date', 'the-readscope-tour-and-accommodation-booking'); ?>" min="<?php echo esc_attr(wp_date('Y-m-d', strtotime('+1 day'))); ?>" value="<?php echo esc_attr(wp_date('Y-m-d', strtotime('+2 days'))); ?>" required>
                 <?php endif; ?>
             </div>
         </div>
@@ -108,9 +108,9 @@ if ($readscopeItemType === 'tour') {
                             ?></small>
                         </div>
                         <div class="counter-controls">
-                            <button type="button" class="counter-btn minus-btn" data-target="rooms-count">-</button>
-                            <input type="number" name="rooms" id="rooms-count" value="1" min="1" max="<?php echo esc_attr((string) $readscopeMaxRooms); ?>" readonly>
-                            <button type="button" class="counter-btn plus-btn" data-target="rooms-count">+</button>
+                            <button type="button" class="counter-btn minus-btn" data-target="rooms-count" aria-controls="rooms-count" aria-label="<?php esc_attr_e('Fewer rooms', 'the-readscope-tour-and-accommodation-booking'); ?>">-</button>
+                            <input type="number" name="rooms" id="rooms-count" aria-label="<?php esc_attr_e('Rooms', 'the-readscope-tour-and-accommodation-booking'); ?>" value="1" min="1" max="<?php echo esc_attr((string) $readscopeMaxRooms); ?>" readonly>
+                            <button type="button" class="counter-btn plus-btn" data-target="rooms-count" aria-controls="rooms-count" aria-label="<?php esc_attr_e('More rooms', 'the-readscope-tour-and-accommodation-booking'); ?>">+</button>
                         </div>
                     </div>
                 </div>
@@ -127,9 +127,9 @@ if ($readscopeItemType === 'tour') {
                         <small><?php esc_html_e('Age 12+', 'the-readscope-tour-and-accommodation-booking'); ?></small>
                     </div>
                     <div class="counter-controls">
-                        <button type="button" class="counter-btn minus-btn" data-target="adults-count">-</button>
-                        <input type="number" name="adults" id="adults-count" value="<?php echo esc_attr((string) max(1, $readscopeMinGuests)); ?>" min="1" max="<?php echo esc_attr((string) $readscopeMaxGuests); ?>" readonly>
-                        <button type="button" class="counter-btn plus-btn" data-target="adults-count">+</button>
+                        <button type="button" class="counter-btn minus-btn" data-target="adults-count" aria-controls="adults-count" aria-label="<?php esc_attr_e('Fewer adults', 'the-readscope-tour-and-accommodation-booking'); ?>">-</button>
+                        <input type="number" name="adults" id="adults-count" aria-label="<?php esc_attr_e('Adults', 'the-readscope-tour-and-accommodation-booking'); ?>" value="<?php echo esc_attr((string) max(1, $readscopeMinGuests)); ?>" min="1" max="<?php echo esc_attr((string) $readscopeMaxGuests); ?>" readonly>
+                        <button type="button" class="counter-btn plus-btn" data-target="adults-count" aria-controls="adults-count" aria-label="<?php esc_attr_e('More adults', 'the-readscope-tour-and-accommodation-booking'); ?>">+</button>
                     </div>
                 </div>
 
@@ -139,9 +139,9 @@ if ($readscopeItemType === 'tour') {
                         <small><?php echo esc_html($readscopeChildAgeLabel); ?></small>
                     </div>
                     <div class="counter-controls">
-                        <button type="button" class="counter-btn minus-btn" data-target="children-count">-</button>
-                        <input type="number" name="children" id="children-count" value="0" min="0" max="<?php echo esc_attr((string) $readscopeMaxGuests); ?>" readonly>
-                        <button type="button" class="counter-btn plus-btn" data-target="children-count">+</button>
+                        <button type="button" class="counter-btn minus-btn" data-target="children-count" aria-controls="children-count" aria-label="<?php esc_attr_e('Fewer children', 'the-readscope-tour-and-accommodation-booking'); ?>">-</button>
+                        <input type="number" name="children" id="children-count" aria-label="<?php esc_attr_e('Children', 'the-readscope-tour-and-accommodation-booking'); ?>" value="0" min="0" max="<?php echo esc_attr((string) $readscopeMaxGuests); ?>" readonly>
+                        <button type="button" class="counter-btn plus-btn" data-target="children-count" aria-controls="children-count" aria-label="<?php esc_attr_e('More children', 'the-readscope-tour-and-accommodation-booking'); ?>">+</button>
                     </div>
                 </div>
 
@@ -151,9 +151,9 @@ if ($readscopeItemType === 'tour') {
                         <small><?php echo $readscopeInfantsFree ? esc_html__('Under 2 (Free)', 'the-readscope-tour-and-accommodation-booking') : esc_html__('Under 2', 'the-readscope-tour-and-accommodation-booking'); ?></small>
                     </div>
                     <div class="counter-controls">
-                        <button type="button" class="counter-btn minus-btn" data-target="infants-count">-</button>
-                        <input type="number" name="infants" id="infants-count" value="0" min="0" max="<?php echo esc_attr((string) $readscopeMaxGuests); ?>" readonly>
-                        <button type="button" class="counter-btn plus-btn" data-target="infants-count">+</button>
+                        <button type="button" class="counter-btn minus-btn" data-target="infants-count" aria-controls="infants-count" aria-label="<?php esc_attr_e('Fewer infants', 'the-readscope-tour-and-accommodation-booking'); ?>">-</button>
+                        <input type="number" name="infants" id="infants-count" aria-label="<?php esc_attr_e('Infants', 'the-readscope-tour-and-accommodation-booking'); ?>" value="0" min="0" max="<?php echo esc_attr((string) $readscopeMaxGuests); ?>" readonly>
+                        <button type="button" class="counter-btn plus-btn" data-target="infants-count" aria-controls="infants-count" aria-label="<?php esc_attr_e('More infants', 'the-readscope-tour-and-accommodation-booking'); ?>">+</button>
                     </div>
                 </div>
             </div>
@@ -193,16 +193,16 @@ if ($readscopeItemType === 'tour') {
         <div class="checkout-fields-box readscope-checkout-step" id="readscope-customer-details" hidden>
             <h4 class="checkout-fields-title"><?php esc_html_e('Lead Traveler Information', 'the-readscope-tour-and-accommodation-booking'); ?></h4>
             <div class="field-row">
-                <input type="text" name="customer_name" placeholder="<?php esc_attr_e('Full Name *', 'the-readscope-tour-and-accommodation-booking'); ?>" required>
+                <input type="text" name="customer_name" autocomplete="name" placeholder="<?php esc_attr_e('Full Name *', 'the-readscope-tour-and-accommodation-booking'); ?>" aria-label="<?php esc_attr_e('Full Name *', 'the-readscope-tour-and-accommodation-booking'); ?>" required>
             </div>
             <div class="field-row">
-                <input type="email" name="customer_email" placeholder="<?php esc_attr_e('Email Address *', 'the-readscope-tour-and-accommodation-booking'); ?>" required>
+                <input type="email" name="customer_email" autocomplete="email" placeholder="<?php esc_attr_e('Email Address *', 'the-readscope-tour-and-accommodation-booking'); ?>" aria-label="<?php esc_attr_e('Email Address *', 'the-readscope-tour-and-accommodation-booking'); ?>" required>
             </div>
             <div class="field-row">
-                <input type="tel" name="customer_phone" placeholder="<?php esc_attr_e('Phone / WhatsApp *', 'the-readscope-tour-and-accommodation-booking'); ?>" required>
+                <input type="tel" name="customer_phone" autocomplete="tel" placeholder="<?php esc_attr_e('Phone / WhatsApp *', 'the-readscope-tour-and-accommodation-booking'); ?>" aria-label="<?php esc_attr_e('Phone / WhatsApp *', 'the-readscope-tour-and-accommodation-booking'); ?>" required>
             </div>
             <div class="field-row">
-                <textarea name="customer_notes" rows="2" placeholder="<?php esc_attr_e('Special requests or notes...', 'the-readscope-tour-and-accommodation-booking'); ?>"></textarea>
+                <textarea name="customer_notes" rows="2" placeholder="<?php esc_attr_e('Special requests or notes...', 'the-readscope-tour-and-accommodation-booking'); ?>" aria-label="<?php esc_attr_e('Special requests or notes...', 'the-readscope-tour-and-accommodation-booking'); ?>"></textarea>
             </div>
             <?php do_action('readscope_booking_panel_checkout_fields', $readscopeItemId, $readscopeItemType); ?>
             <?php if (\Readscope\Config\Config::get('require_consent', false)) : ?>
@@ -277,10 +277,10 @@ if ($readscopeItemType === 'tour') {
     <!-- Trip Inquiry Modal -->
     <div id="readscope-inquiry-modal" class="readscope-modal-wrap" style="display: none;">
         <div class="readscope-modal-overlay"></div>
-        <div class="readscope-modal-content">
+        <div class="readscope-modal-content" role="dialog" aria-modal="true" aria-labelledby="readscope-inquiry-title-<?php echo esc_attr((string) $readscopeItemId); ?>">
             <div class="modal-header">
-                <h3>💬 <?php esc_html_e('Ask an Expert / Custom Trip Inquiry', 'the-readscope-tour-and-accommodation-booking'); ?></h3>
-                <button type="button" class="close-inquiry-modal">&times;</button>
+                <h3 id="readscope-inquiry-title-<?php echo esc_attr((string) $readscopeItemId); ?>"><span aria-hidden="true">💬</span> <?php esc_html_e('Ask an Expert / Custom Trip Inquiry', 'the-readscope-tour-and-accommodation-booking'); ?></h3>
+                <button type="button" class="close-inquiry-modal" aria-label="<?php esc_attr_e('Close', 'the-readscope-tour-and-accommodation-booking'); ?>">&times;</button>
             </div>
             <form id="readscope-inquiry-form">
                 <!-- Anti-Spam Honeypot -->
@@ -293,26 +293,26 @@ if ($readscopeItemType === 'tour') {
                 <div class="modal-body">
                     <p class="modal-subtitle"><?php esc_html_e('Have special requests or group questions? Send your inquiry directly to our travel specialists.', 'the-readscope-tour-and-accommodation-booking'); ?></p>
                     <div class="inquiry-field-row">
-                        <input type="text" name="customer_name" placeholder="<?php esc_attr_e('Your Full Name *', 'the-readscope-tour-and-accommodation-booking'); ?>" required>
+                        <input type="text" name="customer_name" autocomplete="name" placeholder="<?php esc_attr_e('Your Full Name *', 'the-readscope-tour-and-accommodation-booking'); ?>" aria-label="<?php esc_attr_e('Your Full Name *', 'the-readscope-tour-and-accommodation-booking'); ?>" required>
                     </div>
                     <div class="inquiry-field-row">
-                        <input type="email" name="customer_email" placeholder="<?php esc_attr_e('Your Email Address *', 'the-readscope-tour-and-accommodation-booking'); ?>" required>
+                        <input type="email" name="customer_email" autocomplete="email" placeholder="<?php esc_attr_e('Your Email Address *', 'the-readscope-tour-and-accommodation-booking'); ?>" aria-label="<?php esc_attr_e('Your Email Address *', 'the-readscope-tour-and-accommodation-booking'); ?>" required>
                     </div>
                     <div class="inquiry-field-row">
-                        <input type="tel" name="customer_phone" placeholder="<?php esc_attr_e('Phone / WhatsApp Number', 'the-readscope-tour-and-accommodation-booking'); ?>">
+                        <input type="tel" name="customer_phone" autocomplete="tel" placeholder="<?php esc_attr_e('Phone / WhatsApp Number', 'the-readscope-tour-and-accommodation-booking'); ?>" aria-label="<?php esc_attr_e('Phone / WhatsApp Number', 'the-readscope-tour-and-accommodation-booking'); ?>">
                     </div>
                     <div class="inquiry-field-row-grid">
                         <div>
-                            <label><small><?php esc_html_e('Expected Travel Date', 'the-readscope-tour-and-accommodation-booking'); ?></small></label>
-                            <input type="date" name="travel_date" min="<?php echo esc_attr(wp_date('Y-m-d')); ?>">
+                            <label for="readscope-inq-date-<?php echo esc_attr((string) $readscopeItemId); ?>"><small><?php esc_html_e('Expected Travel Date', 'the-readscope-tour-and-accommodation-booking'); ?></small></label>
+                            <input type="date" name="travel_date" id="readscope-inq-date-<?php echo esc_attr((string) $readscopeItemId); ?>" min="<?php echo esc_attr(wp_date('Y-m-d')); ?>">
                         </div>
                         <div>
-                            <label><small><?php esc_html_e('Travelers Count', 'the-readscope-tour-and-accommodation-booking'); ?></small></label>
-                            <input type="number" name="guests" min="1" max="50" value="1">
+                            <label for="readscope-inq-guests-<?php echo esc_attr((string) $readscopeItemId); ?>"><small><?php esc_html_e('Travelers Count', 'the-readscope-tour-and-accommodation-booking'); ?></small></label>
+                            <input type="number" name="guests" id="readscope-inq-guests-<?php echo esc_attr((string) $readscopeItemId); ?>" min="1" max="50" value="1">
                         </div>
                     </div>
                     <div class="inquiry-field-row">
-                        <textarea name="message" rows="3" placeholder="<?php esc_attr_e('Tell us about your questions or custom trip preferences...', 'the-readscope-tour-and-accommodation-booking'); ?>" required></textarea>
+                        <textarea name="message" rows="3" placeholder="<?php esc_attr_e('Tell us about your questions or custom trip preferences...', 'the-readscope-tour-and-accommodation-booking'); ?>" aria-label="<?php esc_attr_e('Tell us about your questions or custom trip preferences...', 'the-readscope-tour-and-accommodation-booking'); ?>" required></textarea>
                     </div>
                     <?php if (\Readscope\Config\Config::get('require_consent', false)) : ?>
                         <div class="inquiry-field-row readscope-consent-row">

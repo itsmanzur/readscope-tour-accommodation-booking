@@ -50,6 +50,7 @@ require_once __DIR__ . '/Integration/ReviewFixesTest.php';
 require_once __DIR__ . '/Integration/HookCompatTest.php';
 require_once __DIR__ . '/Integration/LegacyTokenCompatTest.php';
 require_once __DIR__ . '/Integration/EndpointSecurityTest.php';
+require_once __DIR__ . '/Integration/AccessibilityTest.php';
 
 echo "=====================================================\n";
 echo "           Readscope Booking Automated Test Suite\n";
@@ -92,6 +93,7 @@ $testClasses = [
     \Readscope\Tests\Integration\HookCompatTest::class,
     \Readscope\Tests\Integration\LegacyTokenCompatTest::class,
     \Readscope\Tests\Integration\EndpointSecurityTest::class,
+    \Readscope\Tests\Integration\AccessibilityTest::class,
 ];
 
 $totalTests = 0;

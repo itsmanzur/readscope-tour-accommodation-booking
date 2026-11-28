@@ -57,11 +57,12 @@ if ($readscopeSelectedDate !== '') {
 }
 ?>
 
+<?php $readscopeSid = wp_unique_id('readscope-search-'); ?>
 <div class="readscope-search-bar-wrap">
     <form class="readscope-search-form" method="get" action="<?php echo esc_url(home_url('/')); ?>">
         <div class="search-field destination-field">
-            <label><span class="dashicons dashicons-location"></span> <?php esc_html_e('Where to?', 'the-readscope-tour-and-accommodation-booking'); ?></label>
-            <select name="readscope_destination">
+            <label for="<?php echo esc_attr($readscopeSid . '-dest'); ?>"><span class="dashicons dashicons-location" aria-hidden="true"></span> <?php esc_html_e('Where to?', 'the-readscope-tour-and-accommodation-booking'); ?></label>
+            <select name="readscope_destination" id="<?php echo esc_attr($readscopeSid . '-dest'); ?>">
                 <option value=""><?php esc_html_e('All Destinations', 'the-readscope-tour-and-accommodation-booking'); ?></option>
                 <?php if (!empty($readscopeDestinations) && !is_wp_error($readscopeDestinations)) : foreach ($readscopeDestinations as $readscopeDest) : ?>
                     <option value="<?php echo esc_attr($readscopeDest->slug); ?>" <?php selected($readscopeSelectedDest, $readscopeDest->slug); ?>><?php echo esc_html($readscopeDest->name); ?></option>
@@ -70,11 +71,11 @@ if ($readscopeSelectedDate !== '') {
         </div>
 
         <div class="search-field date-field readscope-search-date">
-            <label><span class="dashicons dashicons-calendar-alt"></span> <?php esc_html_e('When?', 'the-readscope-tour-and-accommodation-booking'); ?></label>
-            <button type="button" class="readscope-search-date-btn" aria-expanded="false" aria-haspopup="dialog">
+            <label for="<?php echo esc_attr($readscopeSid . '-date'); ?>" id="<?php echo esc_attr($readscopeSid . '-date-label'); ?>"><span class="dashicons dashicons-calendar-alt" aria-hidden="true"></span> <?php esc_html_e('When?', 'the-readscope-tour-and-accommodation-booking'); ?></label>
+            <button type="button" class="readscope-search-date-btn" aria-expanded="false" aria-haspopup="dialog" id="<?php echo esc_attr($readscopeSid . '-date-btn'); ?>" aria-labelledby="<?php echo esc_attr($readscopeSid . '-date-label ' . $readscopeSid . '-date-btn'); ?>">
                 <span class="readscope-search-date-label"><?php echo esc_html($readscopeDateLabel); ?></span>
             </button>
-            <input type="date" class="readscope-search-native" name="readscope_date" value="<?php echo esc_attr($readscopeSelectedDate); ?>" min="<?php echo esc_attr(wp_date('Y-m-d')); ?>">
+            <input type="date" class="readscope-search-native" name="readscope_date" id="<?php echo esc_attr($readscopeSid . '-date'); ?>" value="<?php echo esc_attr($readscopeSelectedDate); ?>" min="<?php echo esc_attr(wp_date('Y-m-d')); ?>">
             <div class="readscope-search-cal" hidden data-today="<?php echo esc_attr(wp_date('Y-m-d')); ?>">
                 <div class="readscope-cal" role="dialog" aria-label="<?php esc_attr_e('When?', 'the-readscope-tour-and-accommodation-booking'); ?>">
                     <div class="readscope-cal-nav">
@@ -90,13 +91,13 @@ if ($readscopeSelectedDate !== '') {
         </div>
 
         <div class="search-field guests-field">
-            <label><span class="dashicons dashicons-groups"></span> <?php esc_html_e('Travelers', 'the-readscope-tour-and-accommodation-booking'); ?></label>
+            <label for="<?php echo esc_attr($readscopeSid . '-guests'); ?>"><span class="dashicons dashicons-groups" aria-hidden="true"></span> <?php esc_html_e('Travelers', 'the-readscope-tour-and-accommodation-booking'); ?></label>
             <div class="readscope-guest-stepper">
                 <button type="button" class="readscope-guest-minus" aria-label="<?php esc_attr_e('Fewer travelers', 'the-readscope-tour-and-accommodation-booking'); ?>">−</button>
                 <?php if ($readscopeBanglaDigits) : ?>
-                    <input type="text" class="readscope-guest-digits" inputmode="numeric" autocomplete="off" value="<?php echo esc_attr(function_exists('readscope_bn_number') ? readscope_bn_number((string) $readscopeSelectedGuests) : (string) $readscopeSelectedGuests); ?>">
+                    <input type="text" class="readscope-guest-digits" id="<?php echo esc_attr($readscopeSid . '-guests'); ?>" inputmode="numeric" autocomplete="off" value="<?php echo esc_attr(function_exists('readscope_bn_number') ? readscope_bn_number((string) $readscopeSelectedGuests) : (string) $readscopeSelectedGuests); ?>">
                 <?php else : ?>
-                    <input type="number" name="readscope_guests" min="1" max="50" value="<?php echo esc_attr((string) $readscopeSelectedGuests); ?>">
+                    <input type="number" name="readscope_guests" id="<?php echo esc_attr($readscopeSid . '-guests'); ?>" min="1" max="50" value="<?php echo esc_attr((string) $readscopeSelectedGuests); ?>">
                 <?php endif; ?>
                 <button type="button" class="readscope-guest-plus" aria-label="<?php esc_attr_e('More travelers', 'the-readscope-tour-and-accommodation-booking'); ?>">+</button>
             </div>

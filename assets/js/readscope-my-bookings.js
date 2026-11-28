@@ -206,3 +206,82 @@ document.addEventListener('click', function(e) {
         window.ReadscopeMyBookings.closeCancelModal();
     }
 });
+
+/* Accessible modals (WCAG 2.2 AA): focus moves into an opened dialog, Tab stays inside, Esc closes it and
+   focus returns to the button that opened it. Works off the existing display toggles. */
+(function () {
+    var opener = null;
+    var selector = 'button, [href], input:not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])';
+
+    function openModal() {
+        var list = document.querySelectorAll('.readscope-modal-backdrop');
+        for (var i = 0; i < list.length; i++) {
+            if (list[i].style.display !== 'none' && list[i].style.display !== '') {
+                return list[i];
+            }
+        }
+        return null;
+    }
+
+    document.addEventListener('click', function (e) {
+        if (!e.target.closest('.readscope-modal-backdrop')) {
+            opener = e.target.closest('button, a');
+        }
+    }, true);
+
+    var observer = new MutationObserver(function (records) {
+        records.forEach(function (record) {
+            var modal = record.target;
+            var shown = modal.style.display !== 'none' && modal.style.display !== '';
+            modal.setAttribute('aria-hidden', shown ? 'false' : 'true');
+            if (shown && !modal.contains(document.activeElement)) {
+                var first = modal.querySelector('.readscope-modal-close') || modal.querySelector(selector);
+                if (first) {
+                    first.focus();
+                }
+            } else if (!shown && opener && document.body.contains(opener) && !openModal()) {
+                opener.focus();
+            }
+        });
+    });
+    document.querySelectorAll('.readscope-modal-backdrop').forEach(function (modal) {
+        observer.observe(modal, { attributes: true, attributeFilter: ['style'] });
+    });
+
+    document.addEventListener('keydown', function (e) {
+        var modal = openModal();
+        if (!modal) {
+            return;
+        }
+        if (e.key === 'Escape') {
+            e.preventDefault();
+            if (modal.id === 'readscopeCancelModal' && window.ReadscopeMyBookings) {
+                window.ReadscopeMyBookings.closeCancelModal();
+            } else {
+                modal.style.display = 'none';
+            }
+            return;
+        }
+        if (e.key !== 'Tab') {
+            return;
+        }
+        var items = Array.prototype.filter.call(modal.querySelectorAll(selector), function (el) {
+            return !el.disabled && el.offsetParent !== null;
+        });
+        if (!items.length) {
+            return;
+        }
+        var first = items[0];
+        var last = items[items.length - 1];
+        if (!modal.contains(document.activeElement)) {
+            e.preventDefault();
+            first.focus();
+        } else if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+        }
+    });
+})();
