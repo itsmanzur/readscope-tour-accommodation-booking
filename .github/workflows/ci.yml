@@ -355,12 +355,61 @@ jobs:
           retention-days: 7
 
   # ---------------------------------------------------------------------------
+  # Upgrade regression: install a release from WordPress.org, add data, replace it in place with this build
+  # (no deactivation, like a WordPress update), then check every row, setting and page survived.
+  # Add each new WordPress.org release to the matrix.
+  # ---------------------------------------------------------------------------
+  upgrade:
+    name: Upgrade from ${{ matrix.from }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        from: ['1.0.0', '1.1.1']
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v5
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, intl, mysqli, zip, curl
+          coverage: none
+
+      - name: Run upgrade test
+        env:
+          DB_HOST: 127.0.0.1
+          DB_USER: root
+          DB_PASSWORD: root
+        run: |
+          set +e
+          set -o pipefail
+          bash tests/upgrade/run.sh "${{ matrix.from }}" | tee upgrade-report.txt
+          status=$?
+          { echo "### Upgrade from ${{ matrix.from }}"; echo '```'; grep -E '^(==|\[|Upgrade|Snapshot|Home|All|[0-9]+ check)' upgrade-report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+
+  # ---------------------------------------------------------------------------
   # Single required check for branch protection.
   # ---------------------------------------------------------------------------
   ci-success:
     name: CI passed
     if: always()
-    needs: [syntax, test, mysql, lint, analyse, package, plugin-check, e2e]
+    needs: [syntax, test, mysql, lint, analyse, package, plugin-check, e2e, upgrade]
     runs-on: ubuntu-latest
     steps:
       - name: Verify required jobs
@@ -373,7 +422,8 @@ jobs:
           echo "analyse: ${{ needs.analyse.result }}"
           echo "plugin-check: ${{ needs.plugin-check.result }}"
           echo "e2e:     ${{ needs.e2e.result }}"
-          for r in "${{ needs.syntax.result }}" "${{ needs.test.result }}" "${{ needs.mysql.result }}" "${{ needs.lint.result }}" "${{ needs.analyse.result }}" "${{ needs.package.result }}" "${{ needs.plugin-check.result }}" "${{ needs.e2e.result }}"; do
+          echo "upgrade: ${{ needs.upgrade.result }}"
+          for r in "${{ needs.syntax.result }}" "${{ needs.test.result }}" "${{ needs.mysql.result }}" "${{ needs.lint.result }}" "${{ needs.analyse.result }}" "${{ needs.package.result }}" "${{ needs.plugin-check.result }}" "${{ needs.e2e.result }}" "${{ needs.upgrade.result }}"; do
             if [ "$r" != "success" ]; then
               echo "::error::A required job failed."
               exit 1
