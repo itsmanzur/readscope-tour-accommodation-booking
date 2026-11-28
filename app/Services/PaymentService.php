@@ -8,7 +8,9 @@ use Readscope\Common\Container;
 use Readscope\Config\Config;
 use Readscope\Shortcodes\BookingLookupShortcode;
 use Readscope\Shortcodes\ThankYouShortcode;
+use Readscope\Support\ClientIp;
 use Readscope\Support\Money;
+use Readscope\Support\RateLimiter;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -194,6 +196,14 @@ class PaymentService
             return [
                 'success' => false,
                 'message' => __('Please provide a valid booking code and transaction reference.', 'the-readscope-tour-and-accommodation-booking'),
+            ];
+        }
+
+        // Public endpoint: limit attempts per visitor so booking codes cannot be probed.
+        if (!RateLimiter::hit('readscope_rl_payref_' . md5(ClientIp::get()), 10, 600)) {
+            return [
+                'success' => false,
+                'message' => __('Too many attempts. Please wait a few minutes before trying again.', 'the-readscope-tour-and-accommodation-booking'),
             ];
         }
 

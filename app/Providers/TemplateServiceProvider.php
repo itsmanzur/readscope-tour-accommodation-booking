@@ -21,6 +21,9 @@ if (!defined('ABSPATH')) {
  */
 class TemplateServiceProvider extends ServiceProvider
 {
+    /** Largest wishlist stored for one account. */
+    public const WISHLIST_MAX = 200;
+
     /**
      * How many footer template parts or patterns are currently rendering.
      */
@@ -543,7 +546,8 @@ class TemplateServiceProvider extends ServiceProvider
 
         $userId = get_current_user_id();
         $rawIds = isset($_POST['ids']) && is_array($_POST['ids']) ? array_map('absint', wp_unslash($_POST['ids'])) : [];
-        $ids = array_values(array_unique(array_filter($rawIds, fn($id) => $id > 0)));
+        // Bounded so one request cannot store an arbitrarily large list in user meta.
+        $ids = array_slice(array_values(array_unique(array_filter($rawIds, fn($id) => $id > 0))), 0, self::WISHLIST_MAX);
 
         update_user_meta($userId, '_readscope_wishlist', $ids);
 

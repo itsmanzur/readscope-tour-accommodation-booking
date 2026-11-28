@@ -457,9 +457,21 @@ class MyBookingsShortcode
             return true;
         }
 
-        return (int) $booking->customer_id === 0
-            && $userEmail !== ''
-            && strcasecmp((string) $booking->customer_email, $userEmail) === 0;
+        if ((int) $booking->customer_id !== 0 || $userEmail === '' || strcasecmp((string) $booking->customer_email, $userEmail) !== 0) {
+            return false;
+        }
+
+        /**
+         * Whether a guest booking is shown to an account with the same email address.
+         *
+         * Return false on sites where accounts can be registered without proving the email
+         * address (for example a registration form that sets the password directly).
+         *
+         * @param bool   $match   Default true.
+         * @param object $booking Booking row.
+         * @param int    $userId  Current user ID.
+         */
+        return (bool) apply_filters('readscope/my_bookings/match_guest_by_email', true, $booking, $userId);
     }
 
     /**
