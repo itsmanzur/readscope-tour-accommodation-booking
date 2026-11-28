@@ -336,7 +336,10 @@ jobs:
         run: npx wp-env start
 
       - name: Seed E2E data
-        run: npx wp-env run cli --env-cwd="wp-content/plugins/$(basename "$PWD")" wp eval-file tests/e2e/seed.php
+        run: |
+          # Pretty permalinks need .htaccess written, which only a hard flush does.
+          npx wp-env run cli wp rewrite structure '/%postname%/' --hard
+          npx wp-env run cli --env-cwd="wp-content/plugins/$(basename "$PWD")" wp eval-file tests/e2e/seed.php
 
       - name: Run Playwright
         run: npx playwright test
