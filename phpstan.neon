@@ -3,7 +3,7 @@ includes:
     - phpstan-baseline.neon
 
 parameters:
-    level: 5
+    level: 6
     paths:
         - app
         - the-readscope-tour-and-accommodation-booking.php
@@ -11,6 +11,9 @@ parameters:
     # WP-CLI is only present when running under wp-cli; analyse against its stubs.
     scanDirectories:
         - vendor/php-stubs/wp-cli-stubs
+    # Elementor is optional; these stubs describe the part of its API the widgets use.
+    scanFiles:
+        - tests/phpstan-stubs/elementor.php
     excludePaths:
         analyse:
             - tests/*
@@ -23,10 +26,6 @@ parameters:
         maximumNumberOfProcesses: 2
     checkMissingIterableValueType: false
     ignoreErrors:
-        # Elementor classes only exist when Elementor is active (the plugin guards for it at runtime).
-        -
-            message: '#Elementor.Elements_Manager#'
-            path: app/Elementor/ElementorManager.php
         # Singleton trait: subclasses keep the (protected) constructor signature by convention.
         -
             message: '#^Unsafe usage of new static\(\)#'
@@ -36,6 +35,10 @@ parameters:
         -
             message: '#^Parameter \#2 \$args of function register_block_type expects array#'
             path: app/Blocks/BlockManager.php
+        # Same for register_taxonomy(): the stub's array shape is narrower than what core accepts.
+        -
+            message: '#^Parameter \#3 \$args of function register_taxonomy expects array#'
+            path: app/PostTypes/*
     checkGenericClassInNonGenericObjectType: false
     # Constants defined by the plugin bootstrap / WordPress at runtime.
     bootstrapFiles:

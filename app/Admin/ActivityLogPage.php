@@ -41,7 +41,7 @@ final class ActivityLogPage
         $actions = AuditTrail::actions();
         $staff   = get_users(['capability' => 'manage_readscope_bookings', 'fields' => ['ID', 'display_name'], 'number' => 200]);
         $pages   = (int) ceil($result['total'] / self::PER_PAGE);
-        $days    = (int) apply_filters('readscope/audit_log/retention_days', AuditTrail::DEFAULT_RETENTION_DAYS);
+        $days    = AuditTrail::retentionDays();
         ?>
         <div class="wrap readscope-activity-log">
             <h1><?php esc_html_e('Activity Log', 'the-readscope-tour-and-accommodation-booking'); ?></h1>

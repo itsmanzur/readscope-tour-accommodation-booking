@@ -326,7 +326,7 @@ class BookingLookupShortcode
             ];
         }
 
-        $nowGmt = current_time('mysql', 1);
+        $nowGmt = current_time('mysql', true);
 
         // phpcs:disable WordPress.DB.DirectDatabaseQuery
         $wpdb->update(

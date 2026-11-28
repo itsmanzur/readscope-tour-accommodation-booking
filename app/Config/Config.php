@@ -152,6 +152,8 @@ class Config
             'anonymize_after_days'                               => 0, // Days after the trip ends; 0 = off.
             'retention_statuses'                                 => ['completed', 'cancelled'],
             'delete_inquiries_after_months'                      => 0,
+            'audit_log_retention_days'                           => 730, // Activity Log entries not tied to a booking; 0 = keep.
+            'my_bookings_match_guest_email'                      => true, // My Bookings shows guest bookings with the account's email.
             'webhook_include_phone'                              => true,
             'webhook_include_message'                            => true,
         ];

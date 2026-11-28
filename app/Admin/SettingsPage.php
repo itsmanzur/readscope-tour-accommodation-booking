@@ -192,6 +192,8 @@ class SettingsPage
                 \Readscope\Services\PrivacyService::RETENTION_STATUS_CHOICES
             )),
             'delete_inquiries_after_months' => max(0, (int) sanitize_text_field(wp_unslash($_POST['delete_inquiries_after_months'] ?? '0'))),
+            'audit_log_retention_days'   => min(3650, max(0, (int) sanitize_text_field(wp_unslash($_POST['audit_log_retention_days'] ?? '730')))),
+            'my_bookings_match_guest_email' => isset($_POST['my_bookings_match_guest_email']) ? 1 : 0,
             'proxy_mode'                 => in_array(sanitize_text_field(wp_unslash($_POST['proxy_mode'] ?? '')), ['cloudflare', 'reverse_proxy'], true) ? sanitize_text_field(wp_unslash($_POST['proxy_mode'])) : 'disabled',
             'trusted_proxies'            => sanitize_textarea_field(wp_unslash($_POST['trusted_proxies'] ?? '')),
             'trust_proxy_headers'        => (isset($_POST['proxy_mode']) && in_array($_POST['proxy_mode'], ['cloudflare', 'reverse_proxy'], true)) ? 1 : 0,
@@ -267,6 +269,8 @@ class SettingsPage
         $anonymizeAfterDays    = \Readscope\Services\PrivacyService::retentionDays();
         $retentionStatuses     = \Readscope\Services\PrivacyService::retentionStatuses();
         $deleteInqAfterMonths  = (int) Config::get('delete_inquiries_after_months', 0);
+        $auditLogDays          = (int) Config::get('audit_log_retention_days', \Readscope\Services\AuditTrail::DEFAULT_RETENTION_DAYS);
+        $matchGuestEmail       = \Readscope\Shortcodes\MyBookingsShortcode::matchesGuestEmail();
         $webhookIncludePhone   = Config::get('webhook_include_phone', 1);
         $webhookIncludeMessage = Config::get('webhook_include_message', 1);
         $primaryColor      = Config::get('primary_color', '#0d9488');
@@ -1202,6 +1206,24 @@ class SettingsPage
                                 <td>
                                     <input name="delete_inquiries_after_months" type="number" id="delete_inquiries_after_months" min="0" max="120" value="<?php echo esc_attr((string) $deleteInqAfterMonths); ?>" class="small-text">
                                     <?php esc_html_e('months (Set to 0 to retain inquiries indefinitely).', 'the-readscope-tour-and-accommodation-booking'); ?>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><label for="audit_log_retention_days"><?php esc_html_e('Keep Activity Log Entries', 'the-readscope-tour-and-accommodation-booking'); ?></label></th>
+                                <td>
+                                    <input name="audit_log_retention_days" type="number" id="audit_log_retention_days" min="0" max="3650" value="<?php echo esc_attr((string) $auditLogDays); ?>" class="small-text" aria-describedby="audit_log_retention_days_desc">
+                                    <?php esc_html_e('days', 'the-readscope-tour-and-accommodation-booking'); ?>
+                                    <p class="description" id="audit_log_retention_days_desc"><?php esc_html_e('Applies to Activity Log entries not tied to a booking (settings changes, exports, inquiries). A booking\'s own timeline stays with the booking. Set to 0 to keep them.', 'the-readscope-tour-and-accommodation-booking'); ?></p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><?php esc_html_e('My Bookings: Guest Bookings', 'the-readscope-tour-and-accommodation-booking'); ?></th>
+                                <td>
+                                    <label for="my_bookings_match_guest_email">
+                                        <input name="my_bookings_match_guest_email" type="checkbox" id="my_bookings_match_guest_email" value="1" <?php checked($matchGuestEmail); ?>>
+                                        <?php esc_html_e('Show bookings made as a guest to the account with the same email address', 'the-readscope-tour-and-accommodation-booking'); ?>
+                                    </label>
+                                    <p class="description"><?php esc_html_e('Turn this off if visitors can create an account without confirming their email address (for example a registration form that sets the password directly). Otherwise someone could register with another person\'s email and see or cancel their bookings. WordPress\'s own registration confirms the address, so it is safe to keep on.', 'the-readscope-tour-and-accommodation-booking'); ?></p>
                                 </td>
                             </tr>
                         </table>

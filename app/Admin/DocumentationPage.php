@@ -59,6 +59,7 @@ class DocumentationPage
                         <li><a href="#doc-bookings"><span class="dashicons dashicons-calendar-alt"></span> <?php esc_html_e('6. Managing Orders & Bookings', 'the-readscope-tour-and-accommodation-booking'); ?></a></li>
                         <li><a href="#doc-availability"><span class="dashicons dashicons-calendar" style="color:#0d9488;"></span> <strong><?php esc_html_e('7. Availability & Pricing Manager', 'the-readscope-tour-and-accommodation-booking'); ?></strong></a></li>
                         <li><a href="#doc-pro"><span class="dashicons dashicons-star-filled" style="color:#f59e0b;"></span> <?php esc_html_e('8. Readscope Booking Pro Features', 'the-readscope-tour-and-accommodation-booking'); ?></a></li>
+                        <li><a href="#doc-accessibility"><span class="dashicons dashicons-universal-access-alt" aria-hidden="true"></span> <?php esc_html_e('9. Accessibility Statement', 'the-readscope-tour-and-accommodation-booking'); ?></a></li>
                     </ul>
                 </div>
 
@@ -575,6 +576,46 @@ class DocumentationPage
                                 <code>do_action("readscope/availability_updated", $itemId, $itemType, $startDate, $endDate, $changes);</code>
                             </p>
                         </div>
+                    </div>
+
+                    <!-- TAB 9: Accessibility Statement -->
+                    <div id="doc-accessibility" class="readscope-doc-pane">
+                        <h2><?php esc_html_e('Accessibility Statement', 'the-readscope-tour-and-accommodation-booking'); ?></h2>
+                        <p class="lead-paragraph">
+                            <?php esc_html_e('The booking pages this plugin adds to your site (search bar, tour and hotel listings, booking panel, inquiry form, thank-you page, booking lookup and My Bookings) aim to meet WCAG 2.2 level AA, the standard behind the European Accessibility Act (EN 301 549).', 'the-readscope-tour-and-accommodation-booking'); ?>
+                        </p>
+
+                        <h3><?php esc_html_e('What the plugin does', 'the-readscope-tour-and-accommodation-booking'); ?></h3>
+                        <ul style="list-style: disc; padding-left: 20px; line-height: 1.8;">
+                            <li><?php esc_html_e('Everything works with a keyboard: date calendars (arrow keys, Home/End), guest counters, dialogs (focus stays inside, Esc closes, focus returns) and the whole booking form.', 'the-readscope-tour-and-accommodation-booking'); ?></li>
+                            <li><?php esc_html_e('Every form field and button has a name screen readers announce; price totals and calendar choices are announced when they change.', 'the-readscope-tour-and-accommodation-booking'); ?></li>
+                            <li><?php esc_html_e('Text contrast is at least 4.5:1. If your brand colour is too light for white button text, the plugin darkens it just enough (developers can turn this off with the readscope/enforce_color_contrast filter).', 'the-readscope-tour-and-accommodation-booking'); ?></li>
+                            <li><?php esc_html_e('A visible focus ring, animations off for visitors who ask for reduced motion, and buttons at least 24 by 24 pixels.', 'the-readscope-tour-and-accommodation-booking'); ?></li>
+                        </ul>
+
+                        <h3><?php esc_html_e('How it is checked', 'the-readscope-tour-and-accommodation-booking'); ?></h3>
+                        <p><?php esc_html_e('Every code change runs automated browser tests: axe-core checks the tour, hotel, listing, lookup pages and the open booking panel against WCAG 2.2 AA, and keyboard-only tests complete a booking and use the dialogs. A release cannot ship while one of these fails.', 'the-readscope-tour-and-accommodation-booking'); ?></p>
+
+                        <h3><?php esc_html_e('Known limitations', 'the-readscope-tour-and-accommodation-booking'); ?></h3>
+                        <ul style="list-style: disc; padding-left: 20px; line-height: 1.8;">
+                            <li><?php esc_html_e('The admin screens (Readscope menu in the dashboard) have not had a full accessibility review yet.', 'the-readscope-tour-and-accommodation-booking'); ?></li>
+                            <li><?php esc_html_e('Your theme, other plugins and the content you enter (images, descriptions, maps, videos) are outside the plugin and need their own checks.', 'the-readscope-tour-and-accommodation-booking'); ?></li>
+                        </ul>
+
+                        <h3><?php esc_html_e('What you should do as the site owner', 'the-readscope-tour-and-accommodation-booking'); ?></h3>
+                        <ul style="list-style: disc; padding-left: 20px; line-height: 1.8;">
+                            <li><?php esc_html_e('Add alternative text to tour and hotel images in the Media Library.', 'the-readscope-tour-and-accommodation-booking'); ?></li>
+                            <li><?php esc_html_e('Use an accessible theme and keep headings in order in your own page content.', 'the-readscope-tour-and-accommodation-booking'); ?></li>
+                            <li><?php esc_html_e('Publish your own accessibility statement for the whole site, with a way for visitors to report problems. You may refer to this statement for the booking features.', 'the-readscope-tour-and-accommodation-booking'); ?></li>
+                        </ul>
+
+                        <h3><?php esc_html_e('Report a problem', 'the-readscope-tour-and-accommodation-booking'); ?></h3>
+                        <p>
+                            <?php esc_html_e('Found a barrier in the booking pages? Please tell us on the plugin support forum or in the GitHub issue tracker, with the page and the assistive technology or browser you used. Accessibility bugs are treated like functional bugs.', 'the-readscope-tour-and-accommodation-booking'); ?>
+                            <a href="<?php echo esc_url('https://wordpress.org/support/plugin/the-readscope-tour-and-accommodation-booking/'); ?>" target="_blank" rel="noopener"><?php esc_html_e('Support forum', 'the-readscope-tour-and-accommodation-booking'); ?></a>
+                            ·
+                            <a href="<?php echo esc_url('https://github.com/itsmanzur/readscope-tour-accommodation-booking/issues'); ?>" target="_blank" rel="noopener"><?php esc_html_e('GitHub issues', 'the-readscope-tour-and-accommodation-booking'); ?></a>
+                        </p>
                     </div>
 
                     <!-- TAB 8: Readscope Booking Pro Features -->

@@ -98,6 +98,8 @@ class MyBookingsShortcode
         $itemsTable    = $wpdb->prefix . 'readscope_booking_items';
 
         $stats = self::getUserBookingStats($userId, $userEmail);
+        // An empty address never matches (the query also requires customer_email != '').
+        $guestEmail = self::matchesGuestEmail() ? $userEmail : '';
 
         // Fetch bookings matching current traveler
         // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
@@ -106,10 +108,13 @@ class MyBookingsShortcode
              WHERE customer_id = %d OR (customer_id = 0 AND customer_email = %s AND customer_email != '') 
              ORDER BY id DESC LIMIT %d",
             $userId,
-            $userEmail,
+            $guestEmail,
             $perPage
         ));
         // phpcs:enable WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+
+        // Same ownership rule as details/cancel, so the readscope/my_bookings/match_guest_by_email filter applies here too.
+        $bookings = array_values(array_filter((array) $bookings, static fn ($b): bool => self::userOwnsBooking($b, $userId, $userEmail)));
 
         $bookingIds = [];
         foreach ($bookings as $b) {
@@ -223,13 +228,14 @@ class MyBookingsShortcode
 
         // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
         $bookings = (array) $wpdb->get_results($wpdb->prepare(
-            "SELECT id, booking_status, total_amount, created_at
+            "SELECT id, customer_id, customer_email, booking_status, total_amount, created_at
              FROM {$bookingsTable}
              WHERE customer_id = %d OR (customer_id = 0 AND customer_email = %s AND customer_email != '')",
             $userId,
-            $userEmail
+            self::matchesGuestEmail() ? $userEmail : ''
         ));
         // phpcs:enable WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+        $bookings = array_values(array_filter($bookings, static fn ($b): bool => self::userOwnsBooking($b, $userId, $userEmail)));
 
         $bookingIds = [];
         foreach ($bookings as $b) {
@@ -449,6 +455,14 @@ class MyBookingsShortcode
     }
 
     /**
+     * Settings → Privacy: show guest bookings to an account with the same email address (default on).
+     */
+    public static function matchesGuestEmail(): bool
+    {
+        return (bool) Config::get('my_bookings_match_guest_email', true);
+    }
+
+    /**
      * A logged-in traveler owns a booking tied to their account, or a guest booking that still matches their email.
      */
     private static function userOwnsBooking(object $booking, int $userId, string $userEmail): bool
@@ -467,11 +481,11 @@ class MyBookingsShortcode
          * Return false on sites where accounts can be registered without proving the email
          * address (for example a registration form that sets the password directly).
          *
-         * @param bool   $match   Default true.
+         * @param bool   $match   Default: the "Match guest bookings by email" setting (on).
          * @param object $booking Booking row.
          * @param int    $userId  Current user ID.
          */
-        return (bool) apply_filters('readscope/my_bookings/match_guest_by_email', true, $booking, $userId);
+        return (bool) apply_filters('readscope/my_bookings/match_guest_by_email', self::matchesGuestEmail(), $booking, $userId);
     }
 
     /**

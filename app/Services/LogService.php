@@ -43,7 +43,7 @@ class LogService
                 'action'     => sanitize_key($action),
                 'user_id'    => $userId,
                 'details'    => sanitize_textarea_field($details),
-                'created_at' => current_time('mysql', 1),
+                'created_at' => current_time('mysql', true),
             ],
             ['%d', '%s', '%d', '%s', '%s']
         );

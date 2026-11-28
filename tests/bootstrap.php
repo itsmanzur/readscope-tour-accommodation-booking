@@ -1249,7 +1249,7 @@ if (file_exists($_tests_dir . '/includes/functions.php')) {
         }
     }
     if (!function_exists('current_time')) {
-        function current_time(string $type, int $gmt = 0): string { return gmdate('Y-m-d H:i:s'); }
+        function current_time(string $type, int|bool $gmt = 0): string { return gmdate('Y-m-d H:i:s'); }
     }
     if (!function_exists('wp_salt')) {
         function wp_salt(string $scheme = 'auth'): string { return 'mock_secret_salt_1234567890'; }

@@ -48,7 +48,12 @@ final class AuditTrail
      */
     public static function onSettingsUpdated($old, $new): void
     {
-        $changes = self::describeSettingsChange(is_array($old) ? $old : [], is_array($new) ? $new : []);
+        // A key missing from the stored option already behaves as its default, so filling in defaults is not a change.
+        $defaults = \Readscope\Config\Config::getDefaults();
+        $changes  = self::describeSettingsChange(
+            array_merge($defaults, is_array($old) ? $old : []),
+            array_merge($defaults, is_array($new) ? $new : [])
+        );
         if ($changes !== []) {
             self::record('settings_updated', implode("\n", $changes));
         }
@@ -89,7 +94,7 @@ final class AuditTrail
      */
     public static function purgeExpired(): int
     {
-        $days = (int) apply_filters('readscope/audit_log/retention_days', self::DEFAULT_RETENTION_DAYS);
+        $days = self::retentionDays();
         if ($days <= 0) {
             return 0;
         }
@@ -102,6 +107,16 @@ final class AuditTrail
         $deleted = $wpdb->query($wpdb->prepare("DELETE FROM {$table} WHERE booking_id = 0 AND created_at < %s", $cutoff));
 
         return (int) $deleted;
+    }
+
+    /**
+     * Days to keep site-wide entries: Settings → Privacy, then the readscope/audit_log/retention_days filter. 0 keeps them.
+     */
+    public static function retentionDays(): int
+    {
+        $setting = (int) \Readscope\Config\Config::get('audit_log_retention_days', self::DEFAULT_RETENTION_DAYS);
+
+        return max(0, (int) apply_filters('readscope/audit_log/retention_days', $setting));
     }
 
     /**

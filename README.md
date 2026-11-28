@@ -64,6 +64,10 @@ the-readscope-tour-and-accommodation-booking/
 
 ---
 
+## 🔒 Security
+
+Found a security problem? Please report it privately, not in a public issue. See [SECURITY.md](SECURITY.md) for how to report and what to expect.
+
 ## 🚀 Installation
 
 ### Minimum Requirements
@@ -113,13 +117,13 @@ DB_HOST=127.0.0.1 DB_NAME=your_database DB_USER=root DB_PASSWORD=root php tests/
 ```
 
 ### Static Analysis (PHPStan)
-Readscope enforces PHPStan Level 5 static analysis:
+Readscope enforces PHPStan Level 6 static analysis:
 ```bash
 composer analyse
 # or
 vendor/bin/phpstan analyse
 ```
-*Roadmap*: Moving toward PHPStan Level 6-8 in upcoming releases with generic template annotations on all repositories.
+*Roadmap*: Moving toward PHPStan Level 7-8 in upcoming releases.
 
 ### Code Style & Standards (PHPCS)
 ```bash
