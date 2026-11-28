@@ -74,10 +74,13 @@ Readscope Booking comes with built-in shortcodes to embed anywhere in your posts
 == Frequently Asked Questions ==
 
 = Is the booking front end accessible? =
-Yes. The search bar, listings, booking panel, inquiry form, thank-you, booking lookup and My Bookings pages aim at WCAG 2.2 AA: full keyboard use, labelled fields, readable contrast (a too-light brand colour is darkened just enough), focus rings and reduced motion. axe-core and keyboard tests run on every code change. See Readscope → Docs & Features → Accessibility Statement for details and known limitations.
+Yes. The search bar, listings, booking panel, inquiry form, thank-you, booking lookup and My Bookings pages aim at WCAG 2.2 AA: full keyboard use, labelled fields, readable contrast (a too-light brand colour is darkened just enough), focus rings and reduced motion. Automated axe-core and keyboard-only browser tests run in the plugin's public GitHub CI (https://github.com/itsmanzur/readscope-tour-accommodation-booking/actions) on every code change. See Readscope → Docs & Features → Accessibility Statement for details and known limitations.
 
 = How do I report a security issue? =
-Please do not post it in the support forum. Report it privately as described in SECURITY.md in the plugin's GitHub repository, or through the Patchstack or Wordfence vulnerability programs.
+Please do not post it in the support forum. Report it privately as described in the security policy (https://github.com/itsmanzur/readscope-tour-accommodation-booking/security/policy), or through the Patchstack or Wordfence vulnerability programs.
+
+= Visitors on a shared network see "Too many requests". Can I raise the limit? =
+Booking, lookup, inquiry and payment-reference requests are limited per IP address to stop abuse. Many visitors behind one mobile carrier, office or hotel network share an IP, so a busy site may want higher limits. Use the `readscope/rate_limit` filter, for example `add_filter( 'readscope/rate_limit', fn( $limit, $endpoint ) => 'readscope_rl_booking' === $endpoint ? 20 : $limit, 10, 2 );`. Returning 0 turns a limit off.
 
 = Does Readscope Booking require WooCommerce to work? =
 No! The free version of Readscope Booking includes its own standalone direct booking and checkout engine (supporting offline payments, bank transfers, and cash on delivery). Readscope Booking Pro provides an optional WooCommerce bridge for users who want to use WooCommerce gateways.
@@ -142,7 +145,8 @@ Readscope Booking is engineered from the ground up for strict privacy regulation
 * Fix: with guest matching turned off (filter readscope/my_bookings/match_guest_by_email), the My Bookings list and counters still showed guest bookings; now they follow the setting like details and cancellation.
 * Security: the public payment-reference endpoint is rate limited (10 per IP per 10 minutes) so booking codes cannot be probed; the stored wishlist is capped at 200 items.
 * New: Docs & Features → Accessibility Statement, and a security policy (SECURITY.md) for reporting vulnerabilities privately.
-* Developers: automated browser tests (booking, voucher, lookup, keyboard-only use, axe-core accessibility checks) and an upgrade test from 1.0.0 and 1.1.1 now run on every change.
+* Developers: new `readscope/rate_limit` filter to raise or turn off a per-IP request limit for one endpoint (useful when many visitors share an IP).
+* Developers: automated browser tests (booking, voucher, lookup, keyboard-only use, axe-core accessibility checks) and an upgrade test from 1.0.0 and 1.1.1 now run in the public GitHub CI on every change.
 
 = 1.1.1 =
 * Fix: the stored plugin version now updates after every update, not only on activation.

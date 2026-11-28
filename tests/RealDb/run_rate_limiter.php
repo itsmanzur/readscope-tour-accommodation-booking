@@ -18,6 +18,13 @@ define('ABSPATH', __DIR__ . '/');
 require __DIR__ . '/RealWpdb.php';
 require dirname(__DIR__, 2) . '/app/Support/RateLimiter.php';
 
+if (!function_exists('apply_filters')) {
+    function apply_filters(string $hook, mixed $value, mixed ...$args): mixed
+    {
+        return $value;
+    }
+}
+
 if (!function_exists('wp_rand')) {
     function wp_rand(int $min = 0, int $max = 0): int
     {

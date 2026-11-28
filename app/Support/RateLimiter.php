@@ -45,6 +45,12 @@ class RateLimiter
     /**
      * Register one attempt against $key and report whether it is still within the limit.
      *
+     * Sites where many visitors share one IP address (mobile carriers, offices, hotels) can raise a limit with the
+     * `readscope/rate_limit` filter. It receives the limit, the endpoint name (the key without its trailing hash,
+     * e.g. 'readscope_rl_booking', 'readscope_lookup') and the window. Returning 0 or less turns that limit off.
+     *
+     *     add_filter('readscope/rate_limit', fn ($limit, $endpoint) => $endpoint === 'readscope_rl_booking' ? 20 : $limit, 10, 2);
+     *
      * @param string $key    Unique bucket key (e.g. 'readscope_rl_booking_' . md5($ip)).
      * @param int    $limit  Maximum attempts allowed per window.
      * @param int    $window Window length in seconds.
@@ -52,6 +58,11 @@ class RateLimiter
      */
     public static function hit(string $key, int $limit, int $window): bool
     {
+        $limit = (int) apply_filters('readscope/rate_limit', $limit, self::endpoint($key), $window);
+        if ($limit <= 0) {
+            return true;
+        }
+
         if (function_exists('wp_using_ext_object_cache') && wp_using_ext_object_cache()) {
             wp_cache_add($key, 0, self::CACHE_GROUP, $window);
             $count = wp_cache_incr($key, 1, self::CACHE_GROUP);
@@ -152,6 +163,14 @@ class RateLimiter
     {
         return function_exists('is_user_logged_in') && is_user_logged_in()
             && function_exists('current_user_can') && current_user_can('manage_options');
+    }
+
+    /**
+     * Bucket key without the per-visitor hash at the end: 'readscope_rl_booking_<md5>' → 'readscope_rl_booking'.
+     */
+    public static function endpoint(string $key): string
+    {
+        return (string) preg_replace('/_?[a-f0-9]{32}$/', '', $key);
     }
 
     private static function rowName(string $key): string

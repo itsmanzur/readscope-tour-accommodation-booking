@@ -67,6 +67,42 @@ class RateLimiterTest extends TestCase
         $this->assertFalse(RateLimiter::hit('t_rl_win', 5, 60));
     }
 
+    public function test_filter_can_raise_or_turn_off_a_limit_per_endpoint(): void
+    {
+        global $readscope_mock_filters;
+        $seen = [];
+        $readscope_mock_filters['readscope/rate_limit'] = [static function (int $limit, string $endpoint, int $window) use (&$seen): int {
+            $seen[] = [$endpoint, $window];
+            return $endpoint === 't_busy' ? 3 : ($endpoint === 't_off' ? 0 : $limit);
+        }];
+
+        try {
+            $ip = md5('203.0.113.7');
+            $allowed = 0;
+            for ($i = 0; $i < 10; $i++) {
+                $allowed += RateLimiter::hit('t_busy_' . $ip, 1, 600) ? 1 : 0;
+            }
+            $this->assertEquals(3, $allowed, 'limit raised from 1 to 3');
+            $this->assertEquals(['t_busy', 600], $seen[0], 'filter gets the endpoint without the hash, and the window');
+
+            for ($i = 0; $i < 10; $i++) {
+                $this->assertTrue(RateLimiter::hit('t_off_' . $ip, 1, 600), '0 turns the limit off');
+            }
+
+            $this->assertTrue(RateLimiter::hit('t_other_' . $ip, 1, 600));
+            $this->assertFalse(RateLimiter::hit('t_other_' . $ip, 1, 600), 'other endpoints keep their limit');
+        } finally {
+            unset($readscope_mock_filters['readscope/rate_limit']);
+        }
+    }
+
+    public function test_endpoint_name_strips_only_the_trailing_hash(): void
+    {
+        $this->assertEquals('readscope_rl_booking', RateLimiter::endpoint('readscope_rl_booking_' . md5('x')));
+        $this->assertEquals('readscope_lookup', RateLimiter::endpoint('readscope_lookup_' . md5('x')));
+        $this->assertEquals('t_rl_seq', RateLimiter::endpoint('t_rl_seq'));
+    }
+
     public function test_buckets_are_independent_and_reset_clears_one(): void
     {
         $this->assertTrue(RateLimiter::hit('t_a', 1, 60));
