@@ -1,6 +1,6 @@
 # Readscope – Travel, Tour & Hotel Booking Engine for WordPress
 
-[![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](https://thereadscope.com)
+[![Version](https://img.shields.io/badge/version-1.2.0-blue.svg)](https://thereadscope.com)
 [![PHP](https://img.shields.io/badge/PHP-%3E%3D8.0-8892BF.svg)](https://php.net)
 [![WordPress](https://img.shields.io/badge/WordPress-%3E%3D6.0-21759B.svg)](https://wordpress.org)
 [![License](https://img.shields.io/badge/license-GPLv2-green.svg)](https://www.gnu.org/licenses/gpl-2.0.html)

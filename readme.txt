@@ -4,7 +4,7 @@ Tags: travel, tour booking, hotel booking, booking engine, accommodation
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -134,6 +134,16 @@ Readscope Booking is engineered from the ground up for strict privacy regulation
 
 == Changelog ==
 
+= 1.2.0 =
+* Accessibility: the booking front end (search bar, listings, booking panel, inquiry form, thank-you, booking lookup, My Bookings) now aims at WCAG 2.2 AA. Calendars, guest counters and dialogs work fully with the keyboard, price changes are announced to screen readers, focus rings are visible, motion respects "reduce motion", and a brand colour too light for white text is darkened just enough.
+* New: Readscope → Activity Log. See who changed a booking status or payment, settings (secret values masked), exported data, handled inquiries or imported demo content. Filter by action, user, booking code and date.
+* New: Settings → Privacy → "Keep Activity Log Entries" (days; 0 keeps everything).
+* New: Settings → Privacy → "My Bookings: Guest Bookings" switch. Turn it off if visitors can register without confirming their email, so guest bookings are never shown by email match alone.
+* Fix: with guest matching turned off (filter readscope/my_bookings/match_guest_by_email), the My Bookings list and counters still showed guest bookings; now they follow the setting like details and cancellation.
+* Security: the public payment-reference endpoint is rate limited (10 per IP per 10 minutes) so booking codes cannot be probed; the stored wishlist is capped at 200 items.
+* New: Docs & Features → Accessibility Statement, and a security policy (SECURITY.md) for reporting vulnerabilities privately.
+* Developers: automated browser tests (booking, voucher, lookup, keyboard-only use, axe-core accessibility checks) and an upgrade test from 1.0.0 and 1.1.1 now run on every change.
+
 = 1.1.1 =
 * Fix: the stored plugin version now updates after every update, not only on activation.
 * If moving your 1.0.x data cannot finish, an admin notice now shows the reason and a "Retry now" button. Nothing is ever deleted.
@@ -161,6 +171,9 @@ Readscope Booking is engineered from the ground up for strict privacy regulation
 * Bundled Anek Bangla font for Bengali and Latin text.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Accessibility improvements to all booking pages, a new Activity Log for staff actions and new privacy settings. No database changes.
 
 = 1.1.1 =
 Maintenance release: safer upgrade from 1.0.x, with a retry button if the data move needs help.
