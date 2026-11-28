@@ -37,7 +37,7 @@ After the fixes axe reports no violations on plugin markup on any page listed ab
 
 ## Not covered yet
 
-- axe in CI (with the Playwright E2E item of 1.2.0).
+- ~~axe in CI~~ Done: `tests/e2e/a11y.spec.js` runs in the `E2E + axe` CI job and fails on any violation in plugin markup.
 - Admin screens and the setup wizard.
 - An accessibility statement page in the docs.
 - Keyboard-only booking by an outside tester (exit gate).

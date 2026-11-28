@@ -8,9 +8,12 @@
     "test:php": "phpunit",
     "env:start": "wp-env start",
     "env:stop": "wp-env stop",
-    "bump": "bash bin/bump-version.sh"
+    "bump": "bash bin/bump-version.sh",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.10.1",
+    "@playwright/test": "^1.49.1",
     "@wordpress/env": "^10.0.0"
   },
   "keywords": [
