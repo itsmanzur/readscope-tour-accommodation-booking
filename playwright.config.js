@@ -12,7 +12,7 @@ module.exports = defineConfig({
     fullyParallel: false,
     workers: 1,
     retries: process.env.CI ? 1 : 0,
-    reporter: process.env.CI ? [['list'], ['html', { open: 'never', outputFolder: 'playwright-report' }]] : 'list',
+    reporter: process.env.CI ? [['list'], ['github'], ['html', { open: 'never', outputFolder: 'playwright-report' }]] : 'list',
     use: {
         baseURL: process.env.E2E_BASE_URL || 'http://localhost:8888',
         trace: 'retain-on-failure',
