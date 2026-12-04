@@ -74,6 +74,7 @@ class HotelGridShortcode
 
         ob_start();
         echo '<div class="readscope-grid" style="--trv-grid-cols: ' . esc_attr((string)$cols) . ';">';
+        \Readscope\Support\QueryPrimer::listing($query->posts);
         while ($query->have_posts()) {
             $query->the_post();
             $hotel = new Hotel(get_post());

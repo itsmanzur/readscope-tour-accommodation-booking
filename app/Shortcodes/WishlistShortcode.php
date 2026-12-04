@@ -101,6 +101,8 @@ class WishlistShortcode
             return '';
         }
 
+        \Readscope\Support\QueryPrimer::listing($query->posts);
+
         ob_start();
         while ($query->have_posts()) {
             $query->the_post();

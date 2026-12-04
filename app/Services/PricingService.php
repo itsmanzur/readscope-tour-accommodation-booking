@@ -206,8 +206,9 @@ class PricingService
             // Sum daily rates across date range
             $sumDailyRates = 0.0;
             $nightlyRates = [];
+            $unitPrices = $this->inventoryService->getUnitPrices($itemId, 'room', $dates, $timeSlot);
             foreach ($dates as $date) {
-                $rate = $this->inventoryService->getUnitPrice($itemId, 'room', $date, $timeSlot);
+                $rate = $unitPrices[$date];
                 if ($rate <= 0) {
                     $rate = $room->getNightlyPrice();
                 }

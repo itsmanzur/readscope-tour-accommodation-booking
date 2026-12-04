@@ -55,9 +55,13 @@ class PostTypeServiceProvider extends ServiceProvider
      */
     public function maybeFlushRewriteRules(): void
     {
-        if (get_option('readscope_flush_rewrite')) {
+        // The flag stays in the options table, autoloaded: a missing option would cost a query on every request.
+        $flag = get_option('readscope_flush_rewrite', null);
+        if ($flag === null) {
+            add_option('readscope_flush_rewrite', 0, '', true);
+        } elseif ($flag) {
             flush_rewrite_rules(false);
-            delete_option('readscope_flush_rewrite');
+            update_option('readscope_flush_rewrite', 0, true);
         }
     }
 }

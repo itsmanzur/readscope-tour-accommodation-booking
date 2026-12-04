@@ -1067,6 +1067,7 @@ class TemplateServiceProvider extends ServiceProvider
         echo '<a href="' . esc_url($archive) . '">' . esc_html__('See all tours', 'the-readscope-tour-and-accommodation-booking') . '</a>';
         echo '</div>';
         echo '<div class="readscope-grid" style="--trv-grid-cols: 3;">';
+        \Readscope\Support\QueryPrimer::listing($ids);
         foreach ($ids as $id) {
             $tour = new \Readscope\Models\Tour((int) $id);
             if ($tour->getPost() === null) {
@@ -1111,6 +1112,7 @@ class TemplateServiceProvider extends ServiceProvider
         echo '<a href="' . esc_url($archive) . '">' . esc_html__('See all hotels', 'the-readscope-tour-and-accommodation-booking') . '</a>';
         echo '</div>';
         echo '<div class="readscope-grid" style="--trv-grid-cols: 3;">';
+        \Readscope\Support\QueryPrimer::listing($ids);
         foreach ($ids as $id) {
             $hotel = new \Readscope\Models\Hotel((int) $id);
             if ($hotel->getPost() === null) {
@@ -1240,6 +1242,7 @@ class TemplateServiceProvider extends ServiceProvider
             echo '<a href="' . esc_url($url) . '">' . esc_html($seeAll) . '</a>';
             echo '</div>';
             echo '<div class="readscope-grid" style="--trv-grid-cols: 3;">';
+            \Readscope\Support\QueryPrimer::listing($ids);
             foreach ($ids as $id) {
                 if ($isTour) {
                     $item = new \Readscope\Models\Tour((int) $id);
@@ -1568,6 +1571,7 @@ class TemplateServiceProvider extends ServiceProvider
             echo '</div>';
         }
         echo '<div class="readscope-grid" style="--trv-grid-cols: 3;">';
+        \Readscope\Support\QueryPrimer::listing($query->posts);
         foreach ($query->posts as $post) {
             if (!$post instanceof \WP_Post || $post->post_type !== 'readscope_tour') {
                 continue;
@@ -1594,6 +1598,7 @@ class TemplateServiceProvider extends ServiceProvider
         echo '<section class="readscope-home-hotels readscope-archive-hotels">';
         echo '<div class="readscope-grid" style="--trv-grid-cols: 3;">';
         $shown = 0;
+        \Readscope\Support\QueryPrimer::listing($query->posts);
         foreach ($query->posts as $post) {
             if (!$post instanceof \WP_Post || $post->post_type !== 'readscope_hotel') {
                 continue;
@@ -1653,6 +1658,7 @@ class TemplateServiceProvider extends ServiceProvider
         echo '<a href="' . esc_url($archive) . '">' . esc_html__('See all hotels', 'the-readscope-tour-and-accommodation-booking') . '</a>';
         echo '</div>';
         echo '<div class="readscope-grid" style="--trv-grid-cols: 3;">';
+        \Readscope\Support\QueryPrimer::listing($ids);
         foreach ($ids as $id) {
             $hotel = new \Readscope\Models\Hotel((int) $id);
             if ($hotel->getPost() === null) {

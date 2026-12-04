@@ -1439,6 +1439,19 @@ if (file_exists($_tests_dir . '/includes/functions.php')) {
             return true;
         }
     }
+    if (!function_exists('add_option')) {
+        function add_option(string $option, mixed $value = '', string $deprecated = '', mixed $autoload = null): bool {
+            global $readscope_mock_options;
+            if (isset($readscope_mock_options[$option])) {
+                return false;
+            }
+            $readscope_mock_options[$option] = $value;
+            return true;
+        }
+    }
+    if (!function_exists('flush_rewrite_rules')) {
+        function flush_rewrite_rules(bool $hard = true): void {}
+    }
     if (!function_exists('delete_option')) {
         function delete_option(string $option): bool {
             global $readscope_mock_options;
@@ -1890,6 +1903,27 @@ if (file_exists($_tests_dir . '/includes/functions.php')) {
         function get_post_type(int $postId): string|bool {
             global $readscope_mock_posts;
             return $readscope_mock_posts[$postId]->post_type ?? false;
+        }
+    }
+    if (!function_exists('wp_cache_get_last_changed')) {
+        function wp_cache_get_last_changed(string $group): string { return (string) ($GLOBALS['readscope_test_last_changed'] ?? '1'); }
+    }
+    // Only what Hotel::primeRooms() asks for: posts of one type whose meta value is in a list.
+    if (!class_exists('WP_Query')) {
+        class WP_Query {
+            /** @var array<int, mixed> */
+            public array $posts = [];
+            /** @param array<string, mixed> $args */
+            public function __construct(array $args = []) {
+                global $readscope_mock_posts, $readscope_mock_postmeta;
+                $GLOBALS['readscope_test_wp_queries'] = ($GLOBALS['readscope_test_wp_queries'] ?? 0) + 1;
+                $meta = $args['meta_query'][0] ?? null;
+                foreach ((array) $readscope_mock_posts as $id => $post) {
+                    if ($post->post_type !== ($args['post_type'] ?? '')) continue;
+                    if ($meta && !in_array((int) ($readscope_mock_postmeta[$id][$meta['key']] ?? 0), array_map('intval', (array) $meta['value']), true)) continue;
+                    $this->posts[] = $post;
+                }
+            }
         }
     }
     if (!function_exists('get_posts')) {

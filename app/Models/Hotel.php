@@ -103,6 +103,9 @@ class Hotel extends Model
         return is_array($terms) ? $terms : [];
     }
 
+    /** Object cache group for the room IDs of each hotel. */
+    private const ROOMS_CACHE_GROUP = 'readscope_rooms';
+
     /**
      * Get all rooms belonging to this hotel.
      *
@@ -110,29 +113,82 @@ class Hotel extends Model
      */
     public function getRooms(): array
     {
+        self::primeRooms([$this->id]);
+
+        $ids = wp_cache_get(self::roomsCacheKey($this->id), self::ROOMS_CACHE_GROUP);
+        if (!is_array($ids) || $ids === []) {
+            return [];
+        }
+        if (function_exists('_prime_post_caches')) {
+            _prime_post_caches($ids, true, true);
+        }
+
+        $rooms = [];
+        foreach ($ids as $id) {
+            $room = new Room((int) $id);
+            if ($room->getPost() !== null) {
+                $rooms[] = $room;
+            }
+        }
+
+        return $rooms;
+    }
+
+    /**
+     * Look up the rooms of several hotels with one query. Lists of hotel cards call this before rendering.
+     *
+     * @param array<int> $hotelIds
+     */
+    public static function primeRooms(array $hotelIds): void
+    {
+        $missing = [];
+        foreach (array_unique(array_map('intval', $hotelIds)) as $hotelId) {
+            if ($hotelId > 0 && wp_cache_get(self::roomsCacheKey($hotelId), self::ROOMS_CACHE_GROUP) === false) {
+                $missing[] = $hotelId;
+            }
+        }
+        if ($missing === []) {
+            return;
+        }
+
+        $keys = [];
+        foreach ($missing as $hotelId) {
+            $keys[$hotelId] = self::roomsCacheKey($hotelId);
+        }
+
         // phpcs:disable WordPress.DB.SlowDBQuery.slow_db_query_meta_query
         $query = new WP_Query([
             'post_type'      => RoomPostType::POST_TYPE,
             'post_status'    => 'publish',
             'posts_per_page' => -1,
+            'no_found_rows'  => true,
             'meta_query'     => [
                 [
                     'key'     => '_readscope_parent_hotel_id',
-                    'value'   => $this->id,
-                    'compare' => '=',
+                    'value'   => $missing,
+                    'compare' => 'IN',
                 ],
             ],
         ]);
         // phpcs:enable WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 
-        $rooms = [];
-        if ($query->have_posts()) {
-            foreach ($query->posts as $roomPost) {
-                $rooms[] = new Room($roomPost);
+        $rooms = array_fill_keys($missing, []);
+        foreach ($query->posts as $roomPost) {
+            $roomId = (int) (is_object($roomPost) ? $roomPost->ID : $roomPost);
+            $parent = (int) get_post_meta($roomId, '_readscope_parent_hotel_id', true);
+            if (isset($rooms[$parent])) {
+                $rooms[$parent][] = $roomId;
             }
         }
+        foreach ($rooms as $hotelId => $ids) {
+            wp_cache_set($keys[$hotelId], $ids, self::ROOMS_CACHE_GROUP, DAY_IN_SECONDS);
+        }
+    }
 
-        return $rooms;
+    /** Changes whenever any post or post meta changes, so a saved room is seen straight away. */
+    private static function roomsCacheKey(int $hotelId): string
+    {
+        return $hotelId . ':' . wp_cache_get_last_changed('posts');
     }
 
     /**

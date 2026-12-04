@@ -16,6 +16,7 @@ readscope_template_header();
 $readscopeHotelId = (int) get_the_ID();
 $readscopeHotel   = new \Readscope\Models\Hotel($readscopeHotelId);
 $readscopeRooms   = $readscopeHotel->getRooms();
+\Readscope\Support\QueryPrimer::listing(array_map(static fn ($readscopeR): int => $readscopeR->getId(), $readscopeRooms));
 $readscopeSymbol  = (string) apply_filters('readscope/currency_symbol', '$');
 ?>
 

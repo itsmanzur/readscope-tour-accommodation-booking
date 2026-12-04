@@ -102,15 +102,40 @@ class InventoryService
     {
         $timeSlot = self::normalizeTimeSlot($timeSlot);
 
-        // 1. Check if custom price override exists in DB for this date
-        if (!empty($date)) {
-            $record = $this->repository->getRecord($itemId, $itemType, $date, $timeSlot);
-            if ($record && isset($record->price_override) && $record->price_override !== null && (float) $record->price_override > 0) {
-                return (float) $record->price_override;
-            }
+        $record = !empty($date) ? $this->repository->getRecord($itemId, $itemType, $date, $timeSlot) : null;
+
+        return self::overridePrice($record) ?? $this->getBasePrice($itemId, $itemType);
+    }
+
+    /**
+     * Prices for several dates with one inventory query.
+     *
+     * @param array<string> $dates Y-m-d.
+     * @return array<string, float> Date => unit price.
+     */
+    public function getUnitPrices(int $itemId, string $itemType, array $dates, string $timeSlot = 'all_day'): array
+    {
+        $records = $this->recordsByDate($itemId, $itemType, $dates, self::normalizeTimeSlot($timeSlot));
+        $base    = $this->getBasePrice($itemId, $itemType);
+
+        $prices = [];
+        foreach ($dates as $date) {
+            $prices[$date] = self::overridePrice($records[$date] ?? null) ?? $base;
         }
 
-        // 2. Default to Model price
+        return $prices;
+    }
+
+    /** The price set for one date, if any. */
+    private static function overridePrice(?object $record): ?float
+    {
+        return $record && isset($record->price_override) && (float) $record->price_override > 0
+            ? (float) $record->price_override
+            : null;
+    }
+
+    private function getBasePrice(int $itemId, string $itemType): float
+    {
         if ($itemType === 'tour') {
             $tour = new Tour($itemId);
             return $tour->getActivePrice();
@@ -122,6 +147,30 @@ class InventoryService
         }
 
         return 0.0;
+    }
+
+    /**
+     * @param array<string> $dates Y-m-d.
+     * @return array<string, object> Date => inventory row; dates without a row are absent.
+     */
+    private function recordsByDate(int $itemId, string $itemType, array $dates, string $timeSlot): array
+    {
+        if ($dates === []) {
+            return [];
+        }
+        if (count($dates) === 1) {
+            $date   = (string) reset($dates);
+            $record = $this->repository->getRecord($itemId, $itemType, $date, $timeSlot);
+
+            return $record ? [$date => $record] : [];
+        }
+
+        $indexed = [];
+        foreach ($this->repository->getRecordsInRange($itemId, $itemType, (string) min($dates), (string) max($dates), $timeSlot) as $record) {
+            $indexed[(string) $record->event_date] = $record;
+        }
+
+        return $indexed;
     }
 
     /**
@@ -196,8 +245,11 @@ class InventoryService
         $totalCalculatedPrice = 0.0;
         $allAvailable = true;
 
+        $records   = $this->recordsByDate($itemId, $itemType, $dates, $timeSlot);
+        $basePrice = $this->getBasePrice($itemId, $itemType);
+
         foreach ($dates as $date) {
-            $record = $this->repository->getRecord($itemId, $itemType, $date, $timeSlot);
+            $record = $records[$date] ?? null;
 
             $capacity = $record ? (int) $record->total_capacity : $defaultCapacity;
             $booked   = $record ? (int) $record->booked_count : 0;
@@ -213,7 +265,7 @@ class InventoryService
                 $allAvailable = false;
             }
 
-            $datePrice = $this->getUnitPrice($itemId, $itemType, $date, $timeSlot);
+            $datePrice = self::overridePrice($record) ?? $basePrice;
             $totalCalculatedPrice += ($datePrice * $requestedCount);
         }
 
@@ -267,6 +319,8 @@ class InventoryService
             $recordsByDate[$rec->event_date] = $rec;
         }
 
+        $basePrice = $this->getBasePrice($itemId, $itemType);
+
         $calendar = [];
         for ($day = 1; $day <= $daysInMonth; $day++) {
             $dateStr = sprintf('%04d-%02d-%02d', $year, $month, $day);
@@ -285,7 +339,7 @@ class InventoryService
                 $status = 'limited';
             }
 
-            $price = $this->getUnitPrice($itemId, $itemType, $dateStr, $timeSlot);
+            $price = self::overridePrice($record) ?? $basePrice;
 
             $calendar[$dateStr] = [
                 'status'          => $status,
@@ -1175,8 +1229,11 @@ class InventoryService
         ]);
         // phpcs:enable WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 
+        $roomIds = array_map('intval', is_array($rooms) ? $rooms : []);
+        self::primePosts($roomIds);
+
         $seats = [];
-        foreach (array_map('intval', is_array($rooms) ? $rooms : []) as $roomId) {
+        foreach ($roomIds as $roomId) {
             if ($roomId <= 0) {
                 continue;
             }
@@ -1258,7 +1315,10 @@ class InventoryService
         }
 
         $ids = get_posts($args);
-        return array_values(array_filter(array_map('intval', is_array($ids) ? $ids : [])));
+        $ids = array_values(array_filter(array_map('intval', is_array($ids) ? $ids : [])));
+        self::primePosts($ids);
+
+        return $ids;
     }
 
     /**
@@ -1292,6 +1352,18 @@ class InventoryService
         $ids = get_posts($args);
 
         return array_values(array_filter(array_map('intval', is_array($ids) ? $ids : [])));
+    }
+
+    /**
+     * Posts and their meta in two queries, instead of two per item when capacity is read.
+     *
+     * @param array<int> $ids
+     */
+    private static function primePosts(array $ids): void
+    {
+        if ($ids !== [] && function_exists('_prime_post_caches')) {
+            _prime_post_caches($ids, false, true);
+        }
     }
 
     /**
