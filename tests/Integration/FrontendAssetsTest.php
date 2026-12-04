@@ -103,12 +103,52 @@ class FrontendAssetsTest extends TestCase
         }
     }
 
+    public function test_modules_load_only_when_asked_for(): void
+    {
+        FrontendAssets::registerModules();
+        $GLOBALS['readscope_test_did_action'] = ['wp_enqueue_scripts'];
+
+        FrontendAssets::need();
+        $this->assertTrue($this->loaded());
+        foreach (array_keys(FrontendAssets::MODULES) as $module) {
+            $this->assertFalse(wp_script_is('readscope-' . $module), $module);
+        }
+
+        // Asked for after the core script is already queued.
+        FrontendAssets::need('search');
+        $this->assertTrue(wp_script_is('readscope-search'));
+        $this->assertFalse(wp_script_is('readscope-panel'));
+
+        $this->assertEquals('panel', FrontendAssets::moduleForTemplate('booking-panel.php'));
+        $this->assertEquals('', FrontendAssets::moduleForTemplate('my-bookings.php'));
+    }
+
+    public function test_single_tour_pages_ask_for_the_lightbox(): void
+    {
+        FrontendAssets::registerModules();
+        $GLOBALS['readscope_test_query'] = ['singular' => 'readscope_tour'];
+
+        FrontendAssets::enqueueIfNeeded();
+
+        $this->assertTrue(wp_script_is('readscope-lightbox'));
+        $this->assertFalse(wp_script_is('readscope-search'));
+    }
+
+    public function test_every_module_file_exists_and_registers_itself(): void
+    {
+        foreach (FrontendAssets::MODULES as $name => $module) {
+            $js = (string) file_get_contents(dirname(__DIR__, 2) . '/assets/' . $module['file']);
+            $this->assertStringContainsString("api.loaded.{$name} = true;", $js, $name);
+            $this->assertStringContainsString($module['selector'], FrontendAssets::moduleData()[$name]['selector']);
+        }
+    }
+
     public function test_every_shortcode_reports_that_it_renders_markup(): void
     {
         $files = glob(dirname(__DIR__, 2) . '/app/Shortcodes/*.php') ?: [];
         $this->assertTrue(count($files) >= 10);
         foreach ($files as $file) {
-            $this->assertStringContainsString('FrontendAssets::need();', (string) file_get_contents($file), basename($file));
+            $this->assertStringContainsString('FrontendAssets::need(', (string) file_get_contents($file), basename($file));
         }
     }
 }

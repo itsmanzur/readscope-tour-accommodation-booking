@@ -663,6 +663,7 @@ class TemplateServiceProvider extends ServiceProvider
                 'bangla'   => (bool) apply_filters('readscope/use_bangla_digits', (bool) \Readscope\Config\Config::get('use_bangla_digits', false)),
             ],
             'currencies'      => \Readscope\Shortcodes\CurrencySwitcherShortcode::getCurrencies(),
+            'modules'         => \Readscope\Support\FrontendAssets::moduleData(),
             'isBengali'       => function_exists('readscope_is_bengali') && readscope_is_bengali(),
             'useBanglaDigits' => (bool) \Readscope\Config\Config::get('use_bangla_digits', false),
             'i18n'            => [
@@ -716,6 +717,7 @@ class TemplateServiceProvider extends ServiceProvider
             ],
         ]);
 
+        \Readscope\Support\FrontendAssets::registerModules();
         \Readscope\Support\FrontendAssets::enqueueIfNeeded();
     }
 

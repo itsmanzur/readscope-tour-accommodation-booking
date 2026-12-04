@@ -36,7 +36,7 @@ class FilterSearchShortcode
      */
     public static function render(array|string $atts = []): string
     {
-        \Readscope\Support\FrontendAssets::need();
+        \Readscope\Support\FrontendAssets::need('filters');
 
         $attributes = shortcode_atts([
             'type'    => 'tour', // 'tour' or 'hotel'

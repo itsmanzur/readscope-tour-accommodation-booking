@@ -30,15 +30,38 @@ final class FrontendAssets
 {
     public const HANDLE = 'readscope-frontend';
 
+    /**
+     * Parts of the booking script that load only where their markup is. The selector lets the core script
+     * fetch a module the server did not know about (a theme's own copy of a template, a popup builder).
+     */
+    public const MODULES = [
+        'panel'    => ['file' => 'js/readscope-panel.js', 'selector' => '.readscope-booking-panel'],
+        'search'   => ['file' => 'js/readscope-search.js', 'selector' => '.readscope-search-form, .readscope-guest-stepper'],
+        'filters'  => ['file' => 'js/readscope-filters.js', 'selector' => '.readscope-live-filter-wrapper'],
+        'lightbox' => ['file' => 'js/readscope-lightbox.js', 'selector' => '.readscope-hero-img, .readscope-featured-banner, .readscope-gallery-item, .readscope-gallery-grid, .readscope-room-card-img'],
+    ];
+
+    /** Front-end templates that need a module. */
+    private const TEMPLATE_MODULES = ['booking-panel.php' => 'panel', 'search-bar.php' => 'search'];
+
     /** Set when something on this request rendered Readscope markup. */
     private static bool $needed = false;
 
+    /** @var array<string, true> Modules asked for on this request. */
+    private static array $modules = [];
+
     /**
      * Report that Readscope markup is being rendered. Safe to call at any point and more than once.
+     * Pass module names (keys of MODULES) the markup needs.
      */
-    public static function need(): void
+    public static function need(string ...$modules): void
     {
         self::$needed = true;
+        foreach ($modules as $module) {
+            if (isset(self::MODULES[$module])) {
+                self::$modules[$module] = true;
+            }
+        }
 
         // Block themes render content before wp_head: wait, so the stylesheet keeps its normal place in the queue.
         if (function_exists('did_action') && did_action('wp_enqueue_scripts')) {
@@ -58,15 +81,69 @@ final class FrontendAssets
 
     public static function enqueue(): void
     {
-        if (!wp_style_is(self::HANDLE, 'registered') || wp_style_is(self::HANDLE, 'enqueued')) {
+        if (!wp_style_is(self::HANDLE, 'registered')) {
             return;
         }
 
-        wp_enqueue_style(self::HANDLE);
-        Typography::enqueue();
-        wp_enqueue_script(self::HANDLE);
+        $first = !wp_style_is(self::HANDLE, 'enqueued');
+        if ($first) {
+            wp_enqueue_style(self::HANDLE);
+            Typography::enqueue();
+            wp_enqueue_script(self::HANDLE);
+        }
 
-        do_action('readscope/assets/enqueued');
+        foreach (array_keys(self::$modules) as $module) {
+            wp_enqueue_script(self::moduleHandle($module));
+        }
+
+        if ($first) {
+            do_action('readscope/assets/enqueued');
+        }
+    }
+
+    public static function moduleHandle(string $module): string
+    {
+        return 'readscope-' . $module;
+    }
+
+    public static function moduleForTemplate(string $templateName): string
+    {
+        return self::TEMPLATE_MODULES[$templateName] ?? '';
+    }
+
+    /**
+     * Register the module scripts (after the core script).
+     */
+    public static function registerModules(): void
+    {
+        foreach (self::MODULES as $name => $module) {
+            wp_register_script(self::moduleHandle($name), READSCOPE_PLUGIN_URL . 'assets/' . $module['file'], [self::HANDLE], self::version($module['file']), true);
+        }
+    }
+
+    /**
+     * Module URLs and selectors for the core script.
+     *
+     * @return array<string, array{src: string, selector: string}>
+     */
+    public static function moduleData(): array
+    {
+        $data = [];
+        foreach (self::MODULES as $name => $module) {
+            $data[$name] = [
+                'src'      => READSCOPE_PLUGIN_URL . 'assets/' . $module['file'] . '?ver=' . rawurlencode(self::version($module['file'])),
+                'selector' => $module['selector'],
+            ];
+        }
+
+        return $data;
+    }
+
+    private static function version(string $file): string
+    {
+        $path = READSCOPE_PLUGIN_DIR . 'assets/' . $file;
+
+        return file_exists($path) ? (string) filemtime($path) : READSCOPE_VERSION;
     }
 
     /**
@@ -74,7 +151,9 @@ final class FrontendAssets
      */
     public static function isNeededForRequest(): bool
     {
-        return (bool) apply_filters('readscope/assets/needed', self::detect());
+        $detected = self::detect();
+
+        return (bool) apply_filters('readscope/assets/needed', $detected);
     }
 
     /**
@@ -95,7 +174,8 @@ final class FrontendAssets
      */
     public static function reset(): void
     {
-        self::$needed = false;
+        self::$needed  = false;
+        self::$modules = [];
     }
 
     private static function detect(): bool
@@ -103,7 +183,12 @@ final class FrontendAssets
         $types      = [TourPostType::POST_TYPE, HotelPostType::POST_TYPE, RoomPostType::POST_TYPE];
         $taxonomies = [TourPostType::TAX_DESTINATION, TourPostType::TAX_ACTIVITY, TourPostType::TAX_FEATURE, HotelPostType::TAX_AMENITY];
 
-        if (is_singular($types) || is_post_type_archive($types) || is_tax($taxonomies)) {
+        if (is_singular($types)) {
+            self::$modules['lightbox'] = true; // Featured photo, gallery and room photos.
+            return true;
+        }
+
+        if (is_post_type_archive($types) || is_tax($taxonomies)) {
             return true;
         }
 

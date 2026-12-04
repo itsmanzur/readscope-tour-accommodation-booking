@@ -20,6 +20,15 @@ async function pluginRequests(page, path) {
     return seen;
 }
 
+test('each page gets only the script modules it shows', async ({ page }) => {
+    const modules = (seen) => ['panel', 'search', 'filters', 'lightbox'].filter((m) => seen.some((u) => u.includes(`assets/js/readscope-${m}.js`)));
+
+    // The tour page also carries the search bar; it never needs the filter grid.
+    expect(modules(await pluginRequests(page, TOUR))).toEqual(['panel', 'search', 'lightbox']);
+    expect(modules(await pluginRequests(await page.context().newPage(), '/e2e-listing/'))).toEqual(['search']);
+    expect(modules(await pluginRequests(await page.context().newPage(), '/e2e-lookup/'))).toEqual([]);
+});
+
 test('a page without Readscope markup loads no plugin assets', async ({ page }) => {
     expect(await pluginRequests(page, '/e2e-plain/')).toEqual([]);
     await expect(page.locator('#readscope-theme-font')).toHaveCount(0);

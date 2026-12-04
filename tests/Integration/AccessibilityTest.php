@@ -107,10 +107,10 @@ class AccessibilityTest extends TestCase
 
     public function test_modals_trap_focus_and_close_on_escape(): void
     {
-        $js = $this->source('assets/js/frontend-booking.js');
+        $js = $this->source('assets/js/readscope-panel.js');
         $this->assertStringContainsString('const inquiryKeys = function (e)', $js);
         $this->assertStringContainsString("openInquiryBtn.focus();", $js);
-        $this->assertStringContainsString("closest('.readscope-cal-day')", $js);
+        $this->assertStringContainsString("closest('.readscope-cal-day')", $this->source('assets/js/frontend-booking.js'));
 
         $my = $this->source('assets/js/readscope-my-bookings.js');
         $this->assertStringContainsString("e.key === 'Escape'", $my);

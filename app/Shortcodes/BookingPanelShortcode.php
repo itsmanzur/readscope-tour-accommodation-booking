@@ -30,7 +30,7 @@ class BookingPanelShortcode
      */
     public static function render(array|string $atts = []): string
     {
-        \Readscope\Support\FrontendAssets::need();
+        \Readscope\Support\FrontendAssets::need('panel');
 
         $attributes = shortcode_atts([
             'item_id'   => get_the_ID(),

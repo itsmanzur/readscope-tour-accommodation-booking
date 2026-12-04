@@ -236,7 +236,7 @@ class LowFixesTest extends TestCase
         $dir = dirname(__DIR__, 2) . '/assets/js/';
         $offenders = [];
 
-        foreach (['admin.js', 'admin-metabox.js', 'frontend-booking.js'] as $file) {
+        foreach (['admin.js', 'admin-metabox.js', 'frontend-booking.js', 'readscope-panel.js', 'readscope-search.js', 'readscope-filters.js', 'readscope-lightbox.js'] as $file) {
             foreach (file($dir . $file) ?: [] as $n => $line) {
                 if (preg_match('/innerHTML\s*=.*\$\{[^}]*(\.message|\.title|response\.data|data\.data)/', $line)) {
                     $offenders[] = $file . ':' . ($n + 1);
