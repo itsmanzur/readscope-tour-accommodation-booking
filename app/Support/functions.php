@@ -151,6 +151,11 @@ if (!function_exists('readscope_get_template')) {
             return;
         }
 
+        // Emails carry their own styles and the voucher is a standalone print page.
+        if (!str_starts_with($templateName, 'emails/') && $templateName !== 'booking-voucher.php') {
+            \Readscope\Support\FrontendAssets::need();
+        }
+
         do_action('readscope/before_template', $templateName, $located, $args);
 
         if (!empty($args)) {

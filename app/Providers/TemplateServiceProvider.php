@@ -49,6 +49,7 @@ class TemplateServiceProvider extends ServiceProvider
 
         // Frontend assets and Readscope Booking's own listing pages
         $this->addAction('wp_enqueue_scripts', [$this, 'enqueueFrontendAssets']);
+        add_action('readscope/assets/enqueue', [\Readscope\Support\FrontendAssets::class, 'need']);
         \Readscope\Support\PortalAssets::boot();
         \Readscope\Support\Typography::registerThemeFontScript();
         $this->addAction('pre_get_posts', [$this, 'filterTourSearch']);
@@ -589,7 +590,7 @@ class TemplateServiceProvider extends ServiceProvider
     }
 
     /**
-     * Enqueue frontend CSS and JavaScript with localized REST API config.
+     * Register frontend CSS and JavaScript with localized REST API config, and enqueue them when the page needs them.
      *
      * @return void
      */
@@ -599,23 +600,17 @@ class TemplateServiceProvider extends ServiceProvider
             readscope_load_plugin_textdomain();
         }
 
-        wp_enqueue_style(
-            'dashicons'
-        );
-
         $frontCss = READSCOPE_PLUGIN_DIR . 'assets/css/frontend.css';
         $frontJs  = READSCOPE_PLUGIN_DIR . 'assets/js/frontend-booking.js';
         $cssVer   = file_exists($frontCss) ? (string) filemtime($frontCss) : READSCOPE_VERSION;
         $jsVer    = file_exists($frontJs) ? (string) filemtime($frontJs) : READSCOPE_VERSION;
 
-        wp_enqueue_style(
+        wp_register_style(
             'readscope-frontend',
             READSCOPE_PLUGIN_URL . 'assets/css/frontend.css',
             ['dashicons'],
             $cssVer
         );
-
-        \Readscope\Support\Typography::enqueue();
 
         $primaryColor = (string) \Readscope\Config\Config::get('primary_color', '#0d9488');
         $primaryHover = (string) \Readscope\Config\Config::get('primary_hover', '#0f766e');
@@ -641,7 +636,7 @@ class TemplateServiceProvider extends ServiceProvider
         }";
         wp_add_inline_style('readscope-frontend', $customCss);
 
-        wp_enqueue_script(
+        wp_register_script(
             'readscope-frontend',
             READSCOPE_PLUGIN_URL . 'assets/js/frontend-booking.js',
             [],
@@ -720,6 +715,8 @@ class TemplateServiceProvider extends ServiceProvider
                 'range'        => __('Check-in: %1$s | Check-out: %2$s', 'the-readscope-tour-and-accommodation-booking'),
             ],
         ]);
+
+        \Readscope\Support\FrontendAssets::enqueueIfNeeded();
     }
 
     /**
@@ -1454,6 +1451,10 @@ class TemplateServiceProvider extends ServiceProvider
             if ($banglaDigits) {
                 $message = readscope_bn_number($message);
             }
+        }
+
+        if ($message !== '') {
+            \Readscope\Support\FrontendAssets::need();
         }
 
         $summary = $message === '' ? '' : '<div class="readscope-search-summary">' . esc_html($message) . '</div>';

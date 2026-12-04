@@ -102,6 +102,8 @@ class ThankYouShortcode
      */
     public static function render(array|string $atts = []): string
     {
+        \Readscope\Support\FrontendAssets::need();
+
         // 1. Prevent search indexing and intermediate proxy/CDN caching
         if (!defined('DONOTCACHEPAGE')) {
             define('DONOTCACHEPAGE', true); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- cache-plugin convention

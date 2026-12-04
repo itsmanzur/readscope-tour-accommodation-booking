@@ -16,6 +16,7 @@ $readscopeE2ePages = [
     'e2e-listing'   => ['E2E Listing', '[readscope_search_bar] [readscope_tours limit="3"] [readscope_hotels limit="2"]'],
     'e2e-thank-you' => ['E2E Thank You', '[readscope_thank_you]'],
     'e2e-lookup'    => ['E2E Booking Lookup', '[readscope_booking_lookup]'],
+    'e2e-plain'     => ['E2E Plain Page', 'A page with no booking content.'],
 ];
 $readscopeE2eIds = [];
 foreach ($readscopeE2ePages as $readscopeSlug => [$readscopeTitle, $readscopeContent]) {

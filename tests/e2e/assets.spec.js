@@ -1,0 +1,35 @@
+// @ts-check
+const { test, expect } = require('@playwright/test');
+const { TOUR } = require('./helpers');
+
+// Roadmap 1.3.0: a page without Readscope markup gets none of the plugin's stylesheets, scripts or fonts.
+const PLUGIN = '/plugins/';
+const SLUG = /plugins\/[^/]*(readscope|tourivo)[^/]*\/assets\//;
+
+/** URLs of plugin assets the page requested. */
+async function pluginRequests(page, path) {
+    const seen = [];
+    page.on('request', (r) => {
+        if (r.url().includes(PLUGIN) && SLUG.test(r.url())) {
+            seen.push(r.url());
+        }
+    });
+    const response = await page.goto(path);
+    expect(response && response.status(), `${path} should load`).toBeLessThan(400);
+    await page.waitForLoadState('networkidle');
+    return seen;
+}
+
+test('a page without Readscope markup loads no plugin assets', async ({ page }) => {
+    expect(await pluginRequests(page, '/e2e-plain/')).toEqual([]);
+    await expect(page.locator('#readscope-theme-font')).toHaveCount(0);
+});
+
+for (const path of ['/e2e-listing/', TOUR, '/tours/']) {
+    test(`booking assets are in the head of ${path}`, async ({ page }) => {
+        const seen = await pluginRequests(page, path);
+        expect(seen.some((u) => u.includes('assets/css/frontend.css'))).toBe(true);
+        expect(seen.some((u) => u.includes('assets/js/frontend-booking.js'))).toBe(true);
+        await expect(page.locator('head link#readscope-frontend-css')).toHaveCount(1);
+    });
+}

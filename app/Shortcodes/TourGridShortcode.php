@@ -34,6 +34,8 @@ class TourGridShortcode
      */
     public static function render(array|string $atts = []): string
     {
+        \Readscope\Support\FrontendAssets::need();
+
         $attributes = shortcode_atts([
             'count'       => 6,
             'columns'     => 3,

@@ -30,6 +30,8 @@ class BookingPanelShortcode
      */
     public static function render(array|string $atts = []): string
     {
+        \Readscope\Support\FrontendAssets::need();
+
         $attributes = shortcode_atts([
             'item_id'   => get_the_ID(),
             'item_type' => 'tour',

@@ -53,6 +53,8 @@ class CurrencySwitcherShortcode
      */
     public static function render(array|string $atts = []): string
     {
+        \Readscope\Support\FrontendAssets::need();
+
         $attributes = shortcode_atts([
             'style' => 'dropdown', // 'dropdown' or 'pills'
         ], (array) $atts, 'readscope_currency_switcher');

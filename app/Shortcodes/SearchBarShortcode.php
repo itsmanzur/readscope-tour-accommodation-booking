@@ -30,6 +30,8 @@ class SearchBarShortcode
      */
     public static function render(array|string $atts = []): string
     {
+        \Readscope\Support\FrontendAssets::need();
+
         ob_start();
         readscope_get_template('search-bar.php');
 

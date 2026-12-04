@@ -57,6 +57,8 @@ class MyBookingsShortcode
      */
     public static function render(array|string $atts = []): string
     {
+        \Readscope\Support\FrontendAssets::need();
+
         $attributes = shortcode_atts([
             'title'       => __('My Bookings & Trips', 'the-readscope-tour-and-accommodation-booking'),
             'per_page'    => 10,

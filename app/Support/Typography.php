@@ -99,10 +99,10 @@ class Typography
 
     public static function printThemeFontScript(): void
     {
-        // Printed on every front-end page (a few hundred bytes): shortcodes and blocks load Readscope Booking's CSS only
-        // when the content is rendered, which is after the body opens, and waiting for that would flash fonts.
+        // Only on pages that load the fonts. Content that asks for them after the body opened (a widget shortcode)
+        // is picked up by the second call, in the footer.
         static $printed = false;
-        if ($printed || is_admin()) {
+        if ($printed || is_admin() || !wp_style_is(self::HANDLE, 'enqueued')) {
             return;
         }
         $printed = true;

@@ -1196,6 +1196,28 @@ if (file_exists($_tests_dir . '/includes/functions.php')) {
     if (!function_exists('wp_slash')) {
         function wp_slash(mixed $val): mixed { return is_string($val) ? addslashes($val) : $val; }
     }
+    // Main-query conditionals and did_action(), driven by test globals (default: an unrelated page).
+    if (!function_exists('did_action')) {
+        function did_action(string $hook_name): int { return in_array($hook_name, $GLOBALS['readscope_test_did_action'] ?? [], true) ? 1 : 0; }
+    }
+    if (!function_exists('is_post_type_archive')) {
+        function is_post_type_archive(string|array $post_types = ''): bool { $a = $GLOBALS['readscope_test_query']['archive'] ?? null; return $a !== null && in_array($a, (array) $post_types, true); }
+    }
+    if (!function_exists('is_tax')) {
+        function is_tax(string|array $taxonomy = ''): bool { $t = $GLOBALS['readscope_test_query']['tax'] ?? null; return $t !== null && in_array($t, (array) $taxonomy, true); }
+    }
+    if (!function_exists('is_front_page')) {
+        function is_front_page(): bool { return !empty($GLOBALS['readscope_test_query']['front']); }
+    }
+    if (!function_exists('get_queried_object')) {
+        function get_queried_object(): mixed { return $GLOBALS['readscope_test_query']['object'] ?? null; }
+    }
+    if (!function_exists('wp_add_inline_style')) {
+        function wp_add_inline_style(string $handle, string $data): bool { $GLOBALS['readscope_test_assets']['inline'][$handle][] = $data; return true; }
+    }
+    if (!function_exists('selected')) {
+        function selected(mixed $selected, mixed $current = true, bool $display = true): string { $o = (string) $selected === (string) $current ? ' selected="selected"' : ''; if ($display) { echo $o; } return $o; }
+    }
     // Asset registry: records what the plugin registers, enqueues and attaches as inline data.
     $GLOBALS['readscope_test_assets'] = ['registered' => [], 'enqueued' => [], 'inline' => []];
     if (!function_exists('wp_register_style')) {
@@ -1831,7 +1853,7 @@ if (file_exists($_tests_dir . '/includes/functions.php')) {
         function wp_trim_words(string $text, int $num_words = 55): string { return $text; }
     }
     if (!function_exists('is_singular')) {
-        function is_singular(string|array $post_types = ''): bool { return false; }
+        function is_singular(string|array $post_types = ''): bool { $s = $GLOBALS['readscope_test_query']['singular'] ?? null; return $s !== null && ($post_types === '' || in_array($s, (array) $post_types, true)); }
     }
     if (!function_exists('get_the_ID')) {
         function get_the_ID(): int { return 1; }

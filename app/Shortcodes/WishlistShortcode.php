@@ -35,6 +35,8 @@ class WishlistShortcode
      */
     public static function render(array|string $atts = []): string
     {
+        \Readscope\Support\FrontendAssets::need();
+
         $attributes = shortcode_atts([
             'columns' => 3,
         ], (array) $atts, 'readscope_wishlist');

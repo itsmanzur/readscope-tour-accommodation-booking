@@ -63,6 +63,8 @@ class BookingLookupShortcode
      */
     public static function render(array|string $atts = []): string
     {
+        \Readscope\Support\FrontendAssets::need();
+
         $attributes = shortcode_atts([
             'title'       => __('Track Your Booking', 'the-readscope-tour-and-accommodation-booking'),
             'description' => __('Enter your booking reference code and email to check your reservation status and download your voucher.', 'the-readscope-tour-and-accommodation-booking'),
