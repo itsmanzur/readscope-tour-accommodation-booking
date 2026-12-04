@@ -20,8 +20,9 @@ $readscopeSymbol = (string) apply_filters('readscope/currency_symbol', '$');
 <div class="readscope-card readscope-hotel-card">
     <div class="readscope-card-thumb">
         <a href="<?php echo esc_url($hotel->getPermalink()); ?>" tabindex="-1" aria-hidden="true">
-            <?php if ($hotel->getThumbnailUrl()) : ?>
-                <img src="<?php echo esc_url($hotel->getThumbnailUrl('readscope-card')); ?>" alt="<?php echo esc_attr($hotel->getTitle()); ?>" loading="lazy">
+            <?php $readscopeImage = $hotel->getThumbnailImage('readscope-card', ['sizes' => \Readscope\Support\Images::CARD_SIZES]); ?>
+            <?php if ($readscopeImage !== '') : ?>
+                <?php echo $readscopeImage; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- <img> built and escaped by WordPress. ?>
             <?php else : ?>
                 <div class="readscope-placeholder-img"><span class="dashicons dashicons-building"></span></div>
             <?php endif; ?>

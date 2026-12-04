@@ -1843,6 +1843,19 @@ if (file_exists($_tests_dir . '/includes/functions.php')) {
             return $readscope_mock_posts[$id]->post_title ?? 'Test Item Title';
         }
     }
+    if (!function_exists('get_the_post_thumbnail')) {
+        function get_the_post_thumbnail(mixed $post = null, string|array $size = 'post-thumbnail', array $attr = []): string {
+            $GLOBALS['readscope_test_thumbnail'] = ['size' => $size, 'attr' => $attr];
+            $id = is_object($post) ? (int) $post->ID : (int) $post;
+            return empty($GLOBALS['readscope_mock_thumbnails'][$id]) ? '' : '<img src="http://localhost/photo-' . $id . '.jpg">';
+        }
+    }
+    if (!function_exists('get_the_post_thumbnail_url')) {
+        function get_the_post_thumbnail_url(mixed $post = null, string|array $size = 'post-thumbnail'): string|false {
+            $id = is_object($post) ? (int) $post->ID : (int) $post;
+            return empty($GLOBALS['readscope_mock_thumbnails'][$id]) ? false : 'http://localhost/photo-' . $id . '-' . $size . '.jpg';
+        }
+    }
     if (!function_exists('get_permalink')) {
         function get_permalink(int|WP_Post $post = 0): string {
             $id = is_object($post) ? (int) $post->ID : (int) $post;

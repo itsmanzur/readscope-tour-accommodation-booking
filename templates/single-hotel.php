@@ -65,7 +65,7 @@ $readscopeSymbol  = (string) apply_filters('readscope/currency_symbol', '$');
         <!-- Featured Banner -->
         <?php if (has_post_thumbnail()) : ?>
             <div class="readscope-featured-banner">
-                <?php the_post_thumbnail('large', ['class' => 'readscope-hero-img']); ?>
+                <?php the_post_thumbnail('large', \Readscope\Support\Images::coverAttributes(\Readscope\Support\Images::HOTEL_COVER_SIZES, $readscopeHotelId)); ?>
             </div>
         <?php endif; ?>
 
@@ -101,8 +101,9 @@ $readscopeSymbol  = (string) apply_filters('readscope/currency_symbol', '$');
                     <?php foreach ($readscopeRooms as $readscopeRoom) : ?>
                         <div class="readscope-room-card" id="room-<?php echo esc_attr((string)$readscopeRoom->getId()); ?>">
                             <div class="room-thumb-col">
-                                <?php if ($readscopeRoom->getThumbnailUrl()) : ?>
-                                    <img src="<?php echo esc_url($readscopeRoom->getThumbnailUrl('readscope-card')); ?>" alt="<?php echo esc_attr($readscopeRoom->getTitle()); ?>">
+                                <?php $readscopeRoomImage = $readscopeRoom->getThumbnailImage('readscope-card', ['sizes' => \Readscope\Support\Images::ROOM_SIZES]); ?>
+                                <?php if ($readscopeRoomImage !== '') : ?>
+                                    <?php echo $readscopeRoomImage; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- <img> built and escaped by WordPress. ?>
                                 <?php else : ?>
                                     <div class="readscope-placeholder-img"><span class="dashicons dashicons-admin-home"></span></div>
                                 <?php endif; ?>

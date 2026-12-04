@@ -42,5 +42,29 @@ if (empty($readscopeSettings['lookup_page_id'])) {
 }
 update_option('readscope_settings', $readscopeSettings);
 
+// Demo content has no photos: give every tour, hotel and room one generated landscape picture.
+$readscopeE2ePhoto = (int) get_option('readscope_e2e_photo', 0);
+if (!$readscopeE2ePhoto || !get_post($readscopeE2ePhoto)) {
+    require_once ABSPATH . 'wp-admin/includes/image.php';
+    $readscopeUpload = wp_upload_dir();
+    $readscopeFile   = $readscopeUpload['path'] . '/readscope-e2e-photo.jpg';
+    $readscopeCanvas = imagecreatetruecolor(1800, 1200);
+    for ($readscopeY = 0; $readscopeY < 1200; $readscopeY += 40) {
+        imagefilledrectangle($readscopeCanvas, 0, $readscopeY, 1800, $readscopeY + 40, imagecolorallocate($readscopeCanvas, 20, 90 + intdiv($readscopeY, 10), 140));
+    }
+    imagejpeg($readscopeCanvas, $readscopeFile, 80);
+    $readscopeE2ePhoto = (int) wp_insert_attachment(
+        ['post_mime_type' => 'image/jpeg', 'post_title' => 'E2E photo', 'post_status' => 'inherit'],
+        $readscopeFile
+    );
+    wp_update_attachment_metadata($readscopeE2ePhoto, wp_generate_attachment_metadata($readscopeE2ePhoto, $readscopeFile));
+    update_option('readscope_e2e_photo', $readscopeE2ePhoto);
+}
+foreach (get_posts(['post_type' => ['readscope_tour', 'readscope_hotel', 'readscope_room'], 'numberposts' => -1]) as $readscopeItem) {
+    if (!has_post_thumbnail($readscopeItem)) {
+        set_post_thumbnail($readscopeItem, $readscopeE2ePhoto);
+    }
+}
+
 flush_rewrite_rules(false);
 echo "E2E seed done\n";

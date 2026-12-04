@@ -71,7 +71,7 @@ $readscopeTour   = new \Readscope\Models\Tour($readscopeTourId);
                 <!-- Featured Image -->
                 <?php if (has_post_thumbnail()) : ?>
                     <div class="readscope-featured-banner">
-                        <?php the_post_thumbnail('large', ['class' => 'readscope-hero-img']); ?>
+                        <?php the_post_thumbnail('large', \Readscope\Support\Images::coverAttributes(\Readscope\Support\Images::TOUR_COVER_SIZES, $readscopeTourId)); ?>
                     </div>
                 <?php endif; ?>
 

@@ -17,8 +17,9 @@ if (!isset($tour) || !($tour instanceof \Readscope\Models\Tour)) {
 <div class="readscope-card readscope-tour-card">
     <div class="readscope-card-thumb">
         <a href="<?php echo esc_url($tour->getPermalink()); ?>" tabindex="-1" aria-hidden="true">
-            <?php if ($tour->getThumbnailUrl()) : ?>
-                <img src="<?php echo esc_url($tour->getThumbnailUrl('readscope-card')); ?>" alt="<?php echo esc_attr($tour->getTitle()); ?>" loading="lazy">
+            <?php $readscopeImage = $tour->getThumbnailImage('readscope-card', ['sizes' => \Readscope\Support\Images::CARD_SIZES]); ?>
+            <?php if ($readscopeImage !== '') : ?>
+                <?php echo $readscopeImage; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- <img> built and escaped by WordPress. ?>
             <?php else : ?>
                 <div class="readscope-placeholder-img"><span class="dashicons dashicons-palmtree"></span></div>
             <?php endif; ?>

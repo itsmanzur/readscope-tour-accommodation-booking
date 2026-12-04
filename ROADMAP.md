@@ -94,7 +94,9 @@
 - [ ] CSS ক্রিটিক্যাল/ডিফার্ড ভাগ; ব্যবহৃত ফন্ট সাবসেট ও `font-display: swap`
   - ফন্ট অংশ হয়েছে: সব `@font-face`-এ `font-display: swap`; unicode-range সাবসেট (latin 43 KB, bengali 155 KB, latin-ext 3 KB); যে পেজে ফন্ট লাগে সেখানে সাইটের ভাষার ফন্ট preload (ফিল্টার `readscope/fonts/preload`)। বাংলা ফন্ট আরও সাবসেট করা হয়নি (fonttools লাগবে)।
   - CSS ভাগ করা হয়নি: `frontend.css` 49 KB (8.9 KB gzip); সার্চ/ফিল্টার/লাইটবক্স আলাদা করলে বাঁচে বড়জোর ~৩ KB gzip, ঝুঁকি cascade ক্রম বদলে a11y focus স্টাইল ভাঙা, আর ভিজ্যুয়াল রিগ্রেশন টেস্ট নেই। Lighthouse মাপার পর (বেঞ্চমার্ক আইটেম) আবার সিদ্ধান্ত।
-- [ ] ইমেজ: `srcset`, `loading=lazy`, `fetchpriority` (হিরো), WebP/AVIF সাপোর্ট, কার্ডে ফিক্সড অ্যাসপেক্ট রেশিও (CLS ০)
+- [x] ইমেজ: `srcset`, `loading=lazy`, `fetchpriority` (হিরো), WebP/AVIF সাপোর্ট, কার্ডে ফিক্সড অ্যাসপেক্ট রেশিও (CLS ০)
+  - কার্ড ও রুমের ছবি WordPress দিয়ে তৈরি (`srcset`, `sizes`, width/height, lazy); কভার ফটো eager + `fetchpriority=high`, লাইটবক্সে ফুল সাইজ (`app/Support/Images.php`)। WebP/AVIF: আপলোড করা ফাইল যেমন আছে তেমন পরিবেশন; অটো-কনভার্ট করা হয় না।
+  - CLS (৩৭৫px, লোকাল): লিস্টিং ০, সিঙ্গেল ট্যুর ~০.০০১ (ছবি থেকে নয়)। E2E: `tests/e2e/images.spec.js`।
 - [ ] অ্যাভেইলেবিলিটি ও প্রাইসিং কোয়েরি ক্যাশ (object cache সচেতন), N+1 কোয়েরি অপসারণ, DB ইনডেক্স রিভিউ
 - [ ] বেঞ্চমার্ক স্ক্রিপ্ট: Query Monitor ও Lighthouse CI বাজেট (ফ্রন্ট পেজ লোডে ≤ ২০ কোয়েরি)
 **Exit gate (পরিমাপযোগ্য):** মোবাইল Lighthouse পারফরম্যান্স ≥ ৯০ সিঙ্গেল-ট্যুর পেজে (ডিফল্ট থিমে); INP < ২০০ ms; কনট্রোল পেজে প্লাগিন-অ্যাসেট ০; JS মোট ≤ ৪০ KB gzip প্রথম লোডে।

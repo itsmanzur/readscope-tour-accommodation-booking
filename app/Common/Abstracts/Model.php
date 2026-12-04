@@ -125,6 +125,20 @@ abstract class Model
     }
 
     /**
+     * Featured image as an <img> tag with srcset, width and height; '' when the item has none.
+     *
+     * @param array<string, string> $attr
+     */
+    public function getThumbnailImage(string $size = 'readscope-card', array $attr = []): string
+    {
+        if (!$this->post) {
+            return '';
+        }
+
+        return (string) get_the_post_thumbnail($this->post, $size, $attr + ['alt' => $this->getTitle()]);
+    }
+
+    /**
      * Get meta field value.
      *
      * @param string $key
