@@ -9,6 +9,7 @@ namespace Readscope\Tests\Integration;
 
 use Readscope\Shortcodes\CurrencySwitcherShortcode;
 use Readscope\Support\FrontendAssets;
+use Readscope\Support\Typography;
 use Readscope\Tests\TestCase;
 
 class FrontendAssetsTest extends TestCase
@@ -141,6 +142,28 @@ class FrontendAssetsTest extends TestCase
             $this->assertStringContainsString("api.loaded.{$name} = true;", $js, $name);
             $this->assertStringContainsString($module['selector'], FrontendAssets::moduleData()[$name]['selector']);
         }
+    }
+
+    public function test_the_font_of_the_site_language_is_preloaded_only_with_the_assets(): void
+    {
+        $this->assertEquals(['AnekBangla-latin.woff2'], Typography::preloadFiles('anek', false));
+        $this->assertEquals(['AnekBangla-bengali.woff2'], Typography::preloadFiles('anek', true));
+        $this->assertEquals(['AnekBangla-bengali.woff2'], Typography::preloadFiles('theme', true));
+        $this->assertEquals([], Typography::preloadFiles('theme', false), 'theme fonts: nothing of ours for Latin text');
+
+        $this->assertEquals([], Typography::preloadResources([]), 'no preload on a page without the fonts');
+
+        FrontendAssets::enqueue();
+        $resources = Typography::preloadResources([]);
+        $this->assertCount(1, $resources);
+        $this->assertEquals('font', $resources[0]['as']);
+        $this->assertStringContainsString('assets/fonts/AnekBangla-', $resources[0]['href']);
+
+        $css = (string) file_get_contents(dirname(__DIR__, 2) . '/assets/css/readscope-fonts.css');
+        foreach (['AnekBangla-latin.woff2', 'AnekBangla-bengali.woff2'] as $file) {
+            $this->assertStringContainsString("url('../fonts/{$file}')", $css, 'preloaded URL must match the stylesheet');
+        }
+        $this->assertEquals(substr_count($css, '@font-face'), substr_count($css, 'font-display: swap'));
     }
 
     public function test_every_shortcode_reports_that_it_renders_markup(): void

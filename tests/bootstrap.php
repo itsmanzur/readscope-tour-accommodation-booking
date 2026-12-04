@@ -1218,6 +1218,9 @@ if (file_exists($_tests_dir . '/includes/functions.php')) {
     if (!function_exists('selected')) {
         function selected(mixed $selected, mixed $current = true, bool $display = true): string { $o = (string) $selected === (string) $current ? ' selected="selected"' : ''; if ($display) { echo $o; } return $o; }
     }
+    if (!function_exists('is_admin')) {
+        function is_admin(): bool { return !empty($GLOBALS['readscope_test_query']['admin']); }
+    }
     // Asset registry: records what the plugin registers, enqueues and attaches as inline data.
     $GLOBALS['readscope_test_assets'] = ['registered' => [], 'enqueued' => [], 'inline' => []];
     if (!function_exists('wp_register_style')) {

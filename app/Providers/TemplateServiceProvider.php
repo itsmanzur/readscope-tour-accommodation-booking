@@ -52,6 +52,7 @@ class TemplateServiceProvider extends ServiceProvider
         add_action('readscope/assets/enqueue', [\Readscope\Support\FrontendAssets::class, 'need']);
         \Readscope\Support\PortalAssets::boot();
         \Readscope\Support\Typography::registerThemeFontScript();
+        add_filter('wp_preload_resources', [\Readscope\Support\Typography::class, 'preloadResources']);
         $this->addAction('pre_get_posts', [$this, 'filterTourSearch']);
         $this->addFilter('render_block', [$this, 'prependSearchSummary'], 10, 2);
         $this->addFilter('render_block', [$this, 'appendDestinationChips'], 10, 2);

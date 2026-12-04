@@ -42,3 +42,20 @@ for (const path of ['/e2e-listing/', TOUR, '/tours/']) {
         await expect(page.locator('head link#readscope-frontend-css')).toHaveCount(1);
     });
 }
+
+test('the body font is preloaded, used, and fetched once', async ({ page }) => {
+    const fonts = [];
+    page.on('request', (r) => {
+        if (r.url().includes('/assets/fonts/AnekBangla-latin.woff2')) {
+            fonts.push(r.url());
+        }
+    });
+    await page.goto(TOUR);
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('head link[rel="preload"][as="font"][href*="AnekBangla-latin.woff2"]')).toHaveCount(1);
+    expect(fonts).toHaveLength(1);
+    expect(await page.evaluate(() => document.fonts.check('16px "Readscope Anek"'))).toBe(true);
+
+    await page.goto('/e2e-plain/');
+    await expect(page.locator('link[rel="preload"][href*="AnekBangla"]')).toHaveCount(0);
+});

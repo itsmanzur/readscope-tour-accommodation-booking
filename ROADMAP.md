@@ -92,6 +92,8 @@
 - [x] `frontend-booking.js` (৭৫ KB) মডিউলে ভাগ: ক্যালেন্ডার, প্যানেল, সার্চ, wishlist আলাদা, ডিমান্ডে লোড (`wp_enqueue_script_module` বিবেচনা)
   - ভাগ: core `frontend-booking.js` (12 KB, 3.4 KB gzip; wishlist, রেটিং, কারেন্সি), `readscope-panel.js` (8.3 KB gzip; ক্যালেন্ডারসহ), `-search` (3.5), `-filters` (1.4), `-lightbox` (1.4)। সার্ভার দরকারি মডিউল enqueue করে; থিমের নিজস্ব মার্কআপে core নিজে মডিউল আনে। `wp_enqueue_script_module` নেওয়া হয়নি (WP 6.0 সাপোর্ট)।
 - [ ] CSS ক্রিটিক্যাল/ডিফার্ড ভাগ; ব্যবহৃত ফন্ট সাবসেট ও `font-display: swap`
+  - ফন্ট অংশ হয়েছে: সব `@font-face`-এ `font-display: swap`; unicode-range সাবসেট (latin 43 KB, bengali 155 KB, latin-ext 3 KB); যে পেজে ফন্ট লাগে সেখানে সাইটের ভাষার ফন্ট preload (ফিল্টার `readscope/fonts/preload`)। বাংলা ফন্ট আরও সাবসেট করা হয়নি (fonttools লাগবে)।
+  - CSS ভাগ করা হয়নি: `frontend.css` 49 KB (8.9 KB gzip); সার্চ/ফিল্টার/লাইটবক্স আলাদা করলে বাঁচে বড়জোর ~৩ KB gzip, ঝুঁকি cascade ক্রম বদলে a11y focus স্টাইল ভাঙা, আর ভিজ্যুয়াল রিগ্রেশন টেস্ট নেই। Lighthouse মাপার পর (বেঞ্চমার্ক আইটেম) আবার সিদ্ধান্ত।
 - [ ] ইমেজ: `srcset`, `loading=lazy`, `fetchpriority` (হিরো), WebP/AVIF সাপোর্ট, কার্ডে ফিক্সড অ্যাসপেক্ট রেশিও (CLS ০)
 - [ ] অ্যাভেইলেবিলিটি ও প্রাইসিং কোয়েরি ক্যাশ (object cache সচেতন), N+1 কোয়েরি অপসারণ, DB ইনডেক্স রিভিউ
 - [ ] বেঞ্চমার্ক স্ক্রিপ্ট: Query Monitor ও Lighthouse CI বাজেট (ফ্রন্ট পেজ লোডে ≤ ২০ কোয়েরি)

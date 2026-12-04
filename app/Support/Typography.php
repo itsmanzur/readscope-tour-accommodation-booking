@@ -85,6 +85,51 @@ class Typography
     }
 
     /**
+     * Font files worth fetching early on a page that uses them: the one that draws the site language's body text.
+     * With the theme's own fonts, Readscope Booking only adds Bengali.
+     *
+     * @return string[] File names in assets/fonts.
+     */
+    public static function preloadFiles(?string $mode = null, ?bool $bengali = null): array
+    {
+        $mode    = $mode ?? self::mode();
+        $bengali = $bengali ?? (function_exists('readscope_is_bengali') && readscope_is_bengali());
+
+        if ($bengali) {
+            $files = ['AnekBangla-bengali.woff2'];
+        } else {
+            $files = $mode === 'theme' ? [] : ['AnekBangla-latin.woff2'];
+        }
+
+        return array_values((array) apply_filters('readscope/fonts/preload', $files, $mode, $bengali));
+    }
+
+    /**
+     * wp_preload_resources (WordPress 6.1+): only when the fonts are queued in the head.
+     *
+     * @param array<int, array<string, string>> $resources
+     * @return array<int, array<string, string>>
+     */
+    public static function preloadResources(array $resources): array
+    {
+        if (is_admin() || !wp_style_is(self::HANDLE, 'enqueued')) {
+            return $resources;
+        }
+
+        foreach (self::preloadFiles() as $file) {
+            $resources[] = [
+                // Same URL as in readscope-fonts.css (no version query), or the browser would fetch it twice.
+                'href'        => READSCOPE_PLUGIN_URL . 'assets/fonts/' . basename((string) $file),
+                'as'          => 'font',
+                'type'        => 'font/woff2',
+                'crossorigin' => 'anonymous',
+            ];
+        }
+
+        return $resources;
+    }
+
+    /**
      * Hand the theme's text and heading families to Readscope Booking (--trv-font-theme, --trv-font-theme-heading).
      * CSS cannot put a fallback behind an inherited family, so the names are read once in the browser.
      */
