@@ -42,3 +42,7 @@ ehthumbs.db
 /test-results/
 /playwright-report/
 /blob-report/
+
+# Lighthouse CI
+/.lighthouseci/
+/lighthouse-report/

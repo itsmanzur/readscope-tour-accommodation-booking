@@ -9,7 +9,8 @@
     "env:start": "wp-env start",
     "env:stop": "wp-env stop",
     "bump": "bash bin/bump-version.sh",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "bench": "node tests/bench/budget.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.1",

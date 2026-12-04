@@ -51,6 +51,7 @@ class TourGridShortcode
             'posts_per_page' => (int) $attributes['count'],
             'orderby'        => sanitize_text_field((string) $attributes['orderby']),
             'order'          => sanitize_text_field((string) $attributes['order']),
+            'no_found_rows'  => true, // The grid has no pagination.
         ];
 
         // phpcs:disable WordPress.DB.SlowDBQuery.slow_db_query_tax_query
