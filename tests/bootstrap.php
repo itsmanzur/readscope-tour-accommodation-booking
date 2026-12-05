@@ -1930,7 +1930,13 @@ if (file_exists($_tests_dir . '/includes/functions.php')) {
         function get_posts(array $args): array {
             global $readscope_mock_posts, $readscope_mock_postmeta;
             $res = [];
-            foreach ($readscope_mock_posts as $id => $post) {
+            $posts = (array) $readscope_mock_posts;
+            if (($args['orderby'] ?? '') === 'meta_value_num' && isset($args['meta_key'])) {
+                $key = $args['meta_key'];
+                $posts = array_filter($posts, static fn ($id) => isset($readscope_mock_postmeta[$id][$key]), ARRAY_FILTER_USE_KEY);
+                uksort($posts, static fn ($a, $b) => (float) $readscope_mock_postmeta[$b][$key] <=> (float) $readscope_mock_postmeta[$a][$key]);
+            }
+            foreach ($posts as $id => $post) {
                 if (isset($args['post_type'])) {
                     $pts = (array) $args['post_type'];
                     if (!in_array($post->post_type, $pts, true)) continue;

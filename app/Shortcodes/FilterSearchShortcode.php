@@ -23,6 +23,11 @@ if (!defined('ABSPATH')) {
  */
 class FilterSearchShortcode
 {
+    private const PRICE_STEP = 50;
+
+    /** Top of the budget slider when nothing listed has a price. */
+    private const DEFAULT_PRICE_CEILING = 5000;
+
     public static function register(): void
     {
         add_shortcode('readscope_filter_search', [self::class, 'render']);
@@ -61,6 +66,7 @@ class FilterSearchShortcode
         ]) : [];
 
         $currency = (string) apply_filters('readscope/currency_symbol', '$');
+        $priceCeiling = self::priceCeiling($type);
 
         ob_start();
         ?>
@@ -128,9 +134,9 @@ class FilterSearchShortcode
                     <div class="readscope-filter-col filter-price">
                         <div class="price-header-labels">
                             <label>💰 <?php esc_html_e('Max Budget:', 'the-readscope-tour-and-accommodation-booking'); ?></label>
-                            <span class="readscope-price-display"><strong><?php echo esc_html($currency); ?><span class="price-val-indicator">2000</span></strong></span>
+                            <span class="readscope-price-display"><strong><?php echo esc_html($currency); ?><span class="price-val-indicator"><?php echo esc_html((string) $priceCeiling); ?></span></strong></span>
                         </div>
-                        <input type="range" name="max_price" class="readscope-filter-range" min="0" max="5000" step="50" value="5000">
+                        <input type="range" name="max_price" class="readscope-filter-range" min="0" max="<?php echo esc_attr((string) $priceCeiling); ?>" step="<?php echo esc_attr((string) self::PRICE_STEP); ?>" value="<?php echo esc_attr((string) $priceCeiling); ?>">
                     </div>
 
                     <!-- Sort Order -->
@@ -179,6 +185,34 @@ class FilterSearchShortcode
         </div>
         <?php
         return ob_get_clean() ?: '';
+    }
+
+    /**
+     * The highest price of the published tours or hotels, rounded up to the slider step.
+     *
+     * @param string $type 'tour' or 'hotel'.
+     * @return int
+     */
+    public static function priceCeiling(string $type): int
+    {
+        $isHotel = $type === 'hotel';
+        $key = $isHotel ? '_readscope_min_price' : '_readscope_base_price';
+
+        // phpcs:disable WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+        $dearest = get_posts([
+            'post_type'      => $isHotel ? HotelPostType::POST_TYPE : TourPostType::POST_TYPE,
+            'post_status'    => 'publish',
+            'posts_per_page' => 1,
+            'fields'         => 'ids',
+            'meta_key'       => $key,
+            'orderby'        => 'meta_value_num',
+            'order'          => 'DESC',
+        ]);
+        // phpcs:enable WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+
+        $highest = $dearest ? (float) get_post_meta((int) $dearest[0], $key, true) : 0.0;
+
+        return $highest > 0 ? (int) ceil($highest / self::PRICE_STEP) * self::PRICE_STEP : self::DEFAULT_PRICE_CEILING;
     }
 
     /**

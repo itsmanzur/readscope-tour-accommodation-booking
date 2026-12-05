@@ -82,6 +82,37 @@ test('reloaded filter results keep the count and saved hearts', async ({ page })
     await expect(wrap.locator('.readscope-live-results .readscope-wishlist-toggle.is-active')).toHaveCount(count);
 });
 
+test('the budget slider hides nothing until it is moved', async ({ page }) => {
+    await page.goto('/e2e-filter/');
+    const wrap = page.locator('.readscope-live-filter-wrapper');
+    const cards = wrap.locator('.readscope-live-results .readscope-card');
+    await expect(cards.first()).toBeVisible();
+    const listed = await cards.count();
+    const slider = wrap.locator('.readscope-filter-range');
+    const max = String(await slider.getAttribute('max'));
+    await expect(slider).toHaveValue(max);
+    await expect(wrap.locator('.price-val-indicator')).toHaveText(max);
+
+    const reload = async (act) => {
+        const reply = page.waitForResponse((r) => r.url().includes('action=readscope_filter_items'));
+        await act();
+        const response = await reply;
+        await expect(wrap.locator('.readscope-live-results')).toHaveCSS('opacity', '1');
+        return new URL(response.url()).searchParams;
+    };
+    const reset = () => wrap.locator('.readscope-btn-reset-filters').click();
+
+    expect((await reload(reset)).has('max_price')).toBe(false);
+    await expect(cards).toHaveCount(listed);
+
+    expect((await reload(() => slider.fill('50'))).get('max_price')).toBe('50');
+    await expect.poll(() => cards.count()).toBeLessThan(listed);
+
+    await reload(reset);
+    await expect(slider).toHaveValue(max);
+    await expect(cards).toHaveCount(listed);
+});
+
 test('a module the server did not queue is fetched for its markup', async ({ page }) => {
     const errors = collectErrors(page);
     // Markup that appears without any shortcode or template asking for the filters module.

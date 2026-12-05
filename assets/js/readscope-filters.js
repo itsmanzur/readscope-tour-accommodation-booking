@@ -56,6 +56,10 @@
 
                 const formData = new FormData(form);
                 const params = new URLSearchParams(formData);
+                // A slider left at its top means "any price"; sending it would drop trips that have no price yet.
+                if (rangeInput && Number(rangeInput.value) >= Number(rangeInput.max)) {
+                    params.delete('max_price');
+                }
                 params.set('action', 'readscope_filter_items');
                 params.set('nonce', window.readscopeData.frontendNonce || '');
                 params.set('type', type);
