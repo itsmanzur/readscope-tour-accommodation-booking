@@ -144,6 +144,8 @@ Readscope Booking is engineered from the ground up for strict privacy regulation
 * Images: tour, hotel and room photos use responsive sizes and keep their space while loading; the cover photo loads first, and the photo viewer opens it full size.
 * Speed: fewer database queries. The month calendar and multi-night prices read availability once, and hotel lists look up all rooms together.
 * The [readscope_tours] and [readscope_hotels] grids no longer count all matching items, as they have no page links.
+* Fixed: the live filter updates the "items found" number and keeps saved wishlist hearts after reloading results.
+* Fixed: the live filter budget slider now reaches your highest price and limits nothing until you move it. Before, trips priced above 5000 disappeared after any filter change.
 * Developers: if your theme or add-on uses Readscope classes on other pages, return true from the `readscope/assets/needed` filter or call `do_action('readscope/assets/enqueue')`. New: `readscope/assets/enqueued` action and `readscope/fonts/preload` filter.
 * Developers: performance budgets (database queries, script size, Lighthouse) now run in the public GitHub CI.
 
