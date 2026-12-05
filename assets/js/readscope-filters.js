@@ -9,7 +9,8 @@
         return;
     }
     api.loaded.filters = true;
-    const syncWishlistButtonStates = api.syncWishlistButtonStates;
+    // The core sets this on DOMContentLoaded, after this file has run, so look it up when it is called.
+    const syncWishlistButtonStates = () => api.syncWishlistButtonStates();
 
     /* =======================================================
        LIVE AJAX SEARCH & FILTER CONTROLLER

@@ -58,7 +58,28 @@ test('live filter grid reloads results', async ({ page }) => {
     await wrap.locator('input.readscope-filter-input').first().fill('zzzz-no-such-tour');
     expect((await reply).status()).toBe(200);
     await expect(wrap.locator('.readscope-live-results .readscope-card')).toHaveCount(0);
+    await expect(wrap.locator('.counter-num')).toHaveText('0');
     expect(errors).toEqual([]);
+});
+
+test('reloaded filter results keep the count and saved hearts', async ({ page }) => {
+    await page.goto('/e2e-filter/');
+    const wrap = page.locator('.readscope-live-filter-wrapper');
+    const hearts = wrap.locator('.readscope-live-results .readscope-wishlist-toggle');
+    await expect(hearts.first()).toBeVisible();
+    // Save every listed trip, so whichever cards come back must show a saved heart.
+    const ids = await hearts.evaluateAll((all) => all.map((b) => Number(b.getAttribute('data-id'))));
+    await page.evaluate((saved) => localStorage.setItem('readscope_traveler_wishlist', JSON.stringify(saved)), ids);
+    await page.reload();
+
+    const reply = page.waitForResponse((r) => r.url().includes('action=readscope_filter_items'));
+    await wrap.locator('.readscope-btn-reset-filters').click();
+    expect((await reply).status()).toBe(200);
+    await expect(wrap.locator('.readscope-live-results')).toHaveCSS('opacity', '1');
+    const count = await wrap.locator('.readscope-live-results .readscope-card').count();
+    expect(count).toBeGreaterThan(0);
+    await expect(wrap.locator('.counter-num')).toHaveText(String(count));
+    await expect(wrap.locator('.readscope-live-results .readscope-wishlist-toggle.is-active')).toHaveCount(count);
 });
 
 test('a module the server did not queue is fetched for its markup', async ({ page }) => {
