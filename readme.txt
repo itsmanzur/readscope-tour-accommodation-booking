@@ -4,7 +4,7 @@ Tags: travel, tour booking, hotel booking, booking engine, accommodation
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -137,6 +137,16 @@ Readscope Booking is engineered from the ground up for strict privacy regulation
 
 == Changelog ==
 
+= 1.3.0 =
+* Speed: the plugin's styles, scripts and fonts now load only on pages that show booking content. Other pages get nothing from Readscope.
+* Speed: the booking script is split into smaller parts (booking panel, search bar, live filter, photo viewer); each page loads only the ones it uses.
+* Speed: the font for your site language is preloaded on booking pages.
+* Images: tour, hotel and room photos use responsive sizes and keep their space while loading; the cover photo loads first, and the photo viewer opens it full size.
+* Speed: fewer database queries. The month calendar and multi-night prices read availability once, and hotel lists look up all rooms together.
+* The [readscope_tours] and [readscope_hotels] grids no longer count all matching items, as they have no page links.
+* Developers: if your theme or add-on uses Readscope classes on other pages, return true from the `readscope/assets/needed` filter or call `do_action('readscope/assets/enqueue')`. New: `readscope/assets/enqueued` action and `readscope/fonts/preload` filter.
+* Developers: performance budgets (database queries, script size, Lighthouse) now run in the public GitHub CI.
+
 = 1.2.0 =
 * Accessibility: the booking front end (search bar, listings, booking panel, inquiry form, thank-you, booking lookup, My Bookings) now aims at WCAG 2.2 AA. Calendars, guest counters and dialogs work fully with the keyboard, price changes are announced to screen readers, focus rings are visible, motion respects "reduce motion", and a brand colour too light for white text is darkened just enough.
 * New: Readscope → Activity Log. See who changed a booking status or payment, settings (secret values masked), exported data, handled inquiries or imported demo content. Filter by action, user, booking code and date.
@@ -175,6 +185,9 @@ Readscope Booking is engineered from the ground up for strict privacy regulation
 * Bundled Anek Bangla font for Bengali and Latin text.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Faster pages: Readscope files now load only where booking content appears. If your theme styles other pages with Readscope classes, see the changelog. No database changes.
 
 = 1.2.0 =
 Accessibility improvements to all booking pages, a new Activity Log for staff actions and new privacy settings. No database changes.
