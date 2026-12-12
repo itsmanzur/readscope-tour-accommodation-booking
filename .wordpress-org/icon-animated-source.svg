@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" data-duration="2800">
+	<style>
+		* { transform-box: view-box; }
+		.palm { transform-origin: 90px 206px; animation: sway 2.8s infinite ease-in-out; }
+		@keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2.5deg); } }
+		.fronds { transform-origin: 106px 90px; animation: fronds 1.4s infinite ease-in-out; }
+		@keyframes fronds { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-3deg); } }
+		.sea { animation: sea 1.4s infinite linear; }
+		@keyframes sea { from { transform: translateX(0); } to { transform: translateX(28px); } }
+		.pin { transform-origin: 178px 212px; animation: bounce 2.8s infinite; }
+		@keyframes bounce {
+			0%, 40%, 100% { transform: translateY(0) scale(1, 1); animation-timing-function: cubic-bezier(.3,0,.5,1); }
+			58% { transform: translateY(-16px) scale(.98, 1.02); animation-timing-function: cubic-bezier(.5,0,.7,1); }
+			74% { transform: translateY(0) scale(1.05, .95); }
+			82% { transform: translateY(0) scale(1, 1); }
+		}
+		.shadow { transform-origin: 178px 216px; animation: shadow 2.8s infinite; }
+		@keyframes shadow { 0%, 40%, 74%, 100% { transform: scale(1); opacity: .25; } 58% { transform: scale(.6); opacity: .12; } }
+	</style>
+	<defs>
+		<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#0d9488"/>
+			<stop offset="0.6" stop-color="#0284c7"/>
+			<stop offset="1" stop-color="#0369a1"/>
+		</linearGradient>
+		<clipPath id="seaClip"><rect x="38" y="190" width="124" height="30"/></clipPath>
+	</defs>
+	<rect width="256" height="256" rx="56" fill="url(#bg)"/>
+	<circle cx="128" cy="124" r="92" fill="#fff" fill-opacity="0.09"/>
+	<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+		<g clip-path="url(#seaClip)">
+			<path class="sea" d="M-12 206q14-9 28 0t28 0t28 0t28 0t28 0t28 0t28 0" stroke="#99f6e4" stroke-width="7"/>
+		</g>
+		<g class="palm">
+			<path d="M90 204C87 164 91 126 106 90" stroke="#fff" stroke-width="12"/>
+			<g class="fronds" stroke="#fff" stroke-width="11">
+				<path d="M106 90Q78 58 40 76"/>
+				<path d="M106 90Q70 90 52 124"/>
+				<path d="M106 90Q100 52 66 38"/>
+				<path d="M106 90Q122 50 158 44"/>
+				<path d="M106 90Q142 68 170 88"/>
+			</g>
+			<circle cx="106" cy="90" r="8" fill="#99f6e4" stroke="none"/>
+		</g>
+		<ellipse class="shadow" cx="178" cy="216" rx="18" ry="4" fill="#063a5a" stroke="none"/>
+		<g class="pin">
+			<path d="M178 212C156 182 144 162 144 142A34 34 0 1 1 212 142C212 162 200 182 178 212Z" fill="#fff" stroke="#fff" stroke-width="6"/>
+			<circle cx="178" cy="141" r="13" fill="#0284c7" stroke="none"/>
+		</g>
+	</g>
+</svg>
