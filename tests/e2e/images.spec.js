@@ -8,18 +8,21 @@ const { TOUR } = require('./helpers');
 async function pluginLayoutShift(page, path) {
     await page.addInitScript(() => {
         window.__shift = 0;
+        window.__shifts = [];
+        const describe = (s) => `${s.node && s.node.nodeName}.${(s.node && s.node.className) || ''} y${Math.round(s.previousRect.y)}>${Math.round(s.currentRect.y)} h${Math.round(s.previousRect.height)}>${Math.round(s.currentRect.height)}`;
         new PerformanceObserver((list) => {
             for (const entry of /** @type {any[]} */ (list.getEntries())) {
                 const ours = (entry.sources || []).some((s) => s.node && s.node.nodeType === 1 && s.node.closest('[class*="readscope-"]'));
                 if (!entry.hadRecentInput && ours) {
                     window.__shift += entry.value;
+                    window.__shifts.push(`${entry.value.toFixed(4)} at ${Math.round(entry.startTime)}ms: ${(entry.sources || []).map(describe).join(' | ')}`);
                 }
             }
         }).observe({ type: 'layout-shift', buffered: true });
     });
     await page.goto(path);
     await page.waitForLoadState('networkidle');
-    return page.evaluate(() => window.__shift);
+    return page.evaluate(() => ({ total: window.__shift, entries: window.__shifts.join(' ;; ') }));
 }
 
 test('tour cover photo is responsive and fetched first', async ({ page }) => {
@@ -46,10 +49,12 @@ test('card photos have srcset, dimensions and the card width', async ({ page }) 
 
 test('photos do not shift the layout on a phone', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
-    expect(await pluginLayoutShift(page, TOUR)).toBeLessThan(0.02);
+    const tour = await pluginLayoutShift(page, TOUR);
+    expect(tour.total, tour.entries).toBeLessThan(0.02);
     const other = await page.context().newPage();
     await other.setViewportSize({ width: 375, height: 812 });
-    expect(await pluginLayoutShift(other, '/e2e-listing/')).toBeLessThan(0.02);
+    const listing = await pluginLayoutShift(other, '/e2e-listing/');
+    expect(listing.total, listing.entries).toBeLessThan(0.02);
 });
 
 test('lightbox shows the full size cover photo', async ({ page }) => {

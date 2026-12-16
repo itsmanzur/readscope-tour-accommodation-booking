@@ -13,3 +13,11 @@ console.log(`::notice title=Lighthouse, single tour page::${line}`);
 if (process.env.GITHUB_STEP_SUMMARY) {
     appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Lighthouse (single tour page)\n\n${line}\n`);
 }
+
+// Why the score is what it is, readable without downloading the report.
+const items = (id) => report.audits[id]?.details?.items ?? [];
+const [lcpNode, lcpPhases] = items('largest-contentful-paint-element');
+const element = lcpNode?.items?.[0]?.node?.snippet ?? 'n/a';
+const phases = (lcpPhases?.items ?? []).map((p) => `${p.phase} ${Math.round(p.timing)}ms`).join(', ');
+const blocking = items('render-blocking-resources').map((r) => `${r.url.split('/').pop().split('?')[0]} ${Math.round(r.wastedMs)}ms`).join(', ');
+console.log(`::notice title=Lighthouse detail::LCP element ${element.replace(/\s+/g, ' ').slice(0, 160)}; ${phases}; server ${value('server-response-time')}; FCP ${value('first-contentful-paint')}; render-blocking: ${blocking || 'none'}`);
