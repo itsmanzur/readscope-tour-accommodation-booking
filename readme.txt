@@ -2,9 +2,9 @@
 Contributors: itsmanzur, readscope
 Tags: travel, tour booking, hotel booking, booking engine, accommodation
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -137,6 +137,10 @@ Readscope Booking is engineered from the ground up for strict privacy regulation
 
 == Changelog ==
 
+= 1.3.1 =
+* Fixed: on block themes, the site menu on single tour and hotel pages could appear unstyled at first and then jump into place, most visibly on slow connections with WordPress 7.2.
+* Tested up to WordPress 7.2.
+
 = 1.3.0 =
 * Speed: the plugin's styles, scripts and fonts now load only on pages that show booking content. Other pages get nothing from Readscope.
 * Speed: the booking script is split into smaller parts (booking panel, search bar, live filter, photo viewer); each page loads only the ones it uses.
@@ -187,6 +191,9 @@ Readscope Booking is engineered from the ground up for strict privacy regulation
 * Bundled Anek Bangla font for Bengali and Latin text.
 
 == Upgrade Notice ==
+
+= 1.3.1 =
+Fixes a layout jump on single tour and hotel pages with block themes. No database changes.
 
 = 1.3.0 =
 Faster pages: Readscope files now load only where booking content appears. If your theme styles other pages with Readscope classes, see the changelog. No database changes.

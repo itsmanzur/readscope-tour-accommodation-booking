@@ -35,6 +35,16 @@ if (!function_exists('readscope_template_header')) {
             return;
         }
 
+        // Render both template parts before wp_head(), as core's block template canvas does: their blocks then queue
+        // their CSS for the head. Printed late, it left the site menu unstyled at first and the page jumped.
+        ob_start();
+        block_header_area();
+        $header = (string) ob_get_clean();
+
+        ob_start();
+        block_footer_area();
+        $GLOBALS['readscope_block_footer'] = (string) ob_get_clean();
+
         echo '<!DOCTYPE html><html ';
         language_attributes();
         echo '><head><meta charset="' . esc_attr(get_bloginfo('charset')) . '">';
@@ -44,7 +54,8 @@ if (!function_exists('readscope_template_header')) {
         body_class();
         echo '>';
         wp_body_open();
-        block_header_area();
+        // Block markup rendered by core, printed unchanged as core does.
+        echo $header; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         echo '<main class="wp-block-group readscope-block-main">';
     }
 }
@@ -64,7 +75,13 @@ if (!function_exists('readscope_template_footer')) {
         }
 
         echo '</main>';
-        block_footer_area();
+        if (isset($GLOBALS['readscope_block_footer'])) {
+            // Rendered in readscope_template_header().
+            echo $GLOBALS['readscope_block_footer']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+        } else {
+            // A theme's copy of the template that opens the page its own way.
+            block_footer_area();
+        }
         wp_footer();
         echo '</body></html>';
     }

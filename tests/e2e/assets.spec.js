@@ -59,3 +59,15 @@ test('the body font is preloaded, used, and fetched once', async ({ page }) => {
     await page.goto('/e2e-plain/');
     await expect(page.locator('link[rel="preload"][href*="AnekBangla"]')).toHaveCount(0);
 });
+
+// Block themes print a block's CSS late when the header is rendered after wp_head(); the menu then jumps.
+for (const path of [TOUR, '/hotels/alpine-panorama-grand-lodge/']) {
+    test(`theme block styles are in the head of ${path}`, async ({ page }) => {
+        const response = await page.goto(path);
+        const html = String(await response?.text());
+        const headEnd = html.indexOf('</head>');
+        const blockStyle = /<(?:style|link)[^>]+id=['"]wp-block-[^'"]+['"]/g;
+        expect(html.slice(0, headEnd)).toContain('wp-block-navigation');
+        expect(html.slice(headEnd).match(blockStyle) || []).toEqual([]);
+    });
+}
