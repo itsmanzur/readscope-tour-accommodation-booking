@@ -46,3 +46,6 @@ ehthumbs.db
 # Lighthouse CI
 /.lighthouseci/
 /lighthouse-report/
+# Visual regression baselines depend on the machine (roadmap 1.4.0)
+/tests/visual/__screenshots__/
+/visual-report/

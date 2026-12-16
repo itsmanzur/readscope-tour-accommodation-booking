@@ -456,6 +456,77 @@ jobs:
           exit $status
 
   # ---------------------------------------------------------------------------
+  # Visual report (roadmap 1.4.0): screenshots of the plugin's blocks in six themes, the base code against this
+  # build. A difference is reported, not failed: design work changes pixels on purpose. Read the artifact.
+  # ---------------------------------------------------------------------------
+  visual:
+    name: Visual report (6 themes)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Pick the code to compare with
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            base="origin/${{ github.base_ref }}"
+          elif [ "$GITHUB_REF_NAME" = "main" ]; then
+            base="HEAD^"
+          else
+            base="origin/main"
+          fi
+          echo "BASE_SHA=$(git rev-parse "$base")" >> "$GITHUB_ENV"
+          echo "HEAD_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Start WordPress (wp-env)
+        run: npx wp-env start
+
+      - name: Baseline from the base code
+        run: |
+          git checkout -q -f "$BASE_SHA"
+          # The tests and their setup always come from this build.
+          git checkout -q "$HEAD_SHA" -- tests playwright.visual.config.js package.json package-lock.json .wp-env.json
+          npx wp-env run cli wp rewrite structure '/%postname%/' --hard
+          npx wp-env run cli --env-cwd="wp-content/plugins/$(basename "$PWD")" wp eval-file tests/e2e/seed.php
+          bash tests/visual/themes.sh update
+
+      - name: Compare this build
+        id: compare
+        continue-on-error: true
+        run: |
+          git checkout -q -f "$HEAD_SHA"
+          bash tests/visual/themes.sh compare
+
+      - name: Point to the differences
+        if: steps.compare.outcome == 'failure'
+        run: echo "::warning::Screenshots differ from the base code. See the visual-report artifact."
+
+      - name: Upload report
+        if: steps.compare.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-report
+          path: |
+            visual-report
+            test-results/visual
+          retention-days: 7
+
+  # ---------------------------------------------------------------------------
   # Single required check for branch protection.
   # ---------------------------------------------------------------------------
   ci-success:

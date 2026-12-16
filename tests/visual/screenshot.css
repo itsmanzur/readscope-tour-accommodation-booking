@@ -1,0 +1,8 @@
+/* Applied only while a screenshot is taken: keep floating elements out of element shots. */
+#wpadminbar {
+    display: none !important;
+}
+
+.readscope-sticky-box {
+    position: static !important;
+}
