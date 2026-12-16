@@ -12,7 +12,10 @@ async function pluginLayoutShift(page, path) {
         const describe = (s) => `${s.node && s.node.nodeName}.${(s.node && s.node.className) || ''} y${Math.round(s.previousRect.y)}>${Math.round(s.currentRect.y)} h${Math.round(s.previousRect.height)}>${Math.round(s.currentRect.height)}`;
         new PerformanceObserver((list) => {
             for (const entry of /** @type {any[]} */ (list.getEntries())) {
-                const ours = (entry.sources || []).some((s) => s.node && s.node.nodeType === 1 && s.node.closest('[class*="readscope-"]'));
+                // The theme's <main> carries a readscope class. When it moves as a whole, something above it
+                // grew (the theme's header); anything moving inside it is still counted.
+                const ours = (entry.sources || []).some((s) => s.node && s.node.nodeType === 1
+                    && !s.node.classList.contains('readscope-block-main') && s.node.closest('[class*="readscope-"]:not(main)'));
                 if (!entry.hadRecentInput && ours) {
                     window.__shift += entry.value;
                     window.__shifts.push(`${entry.value.toFixed(4)} at ${Math.round(entry.startTime)}ms: ${(entry.sources || []).map(describe).join(' | ')}`);
