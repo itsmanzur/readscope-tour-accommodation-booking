@@ -10,6 +10,12 @@ if (!defined('ABSPATH')) {
 }
 
 update_option('permalink_structure', '/%postname%/');
+
+// WordPress changes its default theme between releases (7.2 ships Ipsum). Pin the theme the budgets and layout
+// tests were written against, so a new WordPress release cannot move the numbers without a plugin change.
+if (wp_get_theme('twentytwentyfive')->exists()) {
+    switch_theme('twentytwentyfive');
+}
 \Readscope\Database\Seeder::run();
 
 $readscopeE2ePages = [

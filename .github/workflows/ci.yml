@@ -356,7 +356,7 @@ jobs:
 
   # ---------------------------------------------------------------------------
   # Front-end budgets (roadmap 1.3.0): database queries and JavaScript the plugin adds per page, and Lighthouse
-  # on a single tour page with the default theme.
+  # on a single tour page with Twenty Twenty-Five (pinned in tests/e2e/seed.php).
   # ---------------------------------------------------------------------------
   performance:
     name: Performance budgets
