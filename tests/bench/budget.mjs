@@ -85,6 +85,10 @@ if (process.env.GITHUB_STEP_SUMMARY) {
 }
 if (failures.length) {
     console.error(`\nOver budget:\n- ${failures.join('\n- ')}`);
+    if (process.env.GITHUB_ACTIONS) {
+        // Annotations are readable without signing in to GitHub; the step log is not.
+        console.log(`::error title=Over budget::${failures.join(' ;; ')} (baseline ${baseline} queries)`);
+    }
     process.exit(1);
 }
 console.log('\nAll budgets met.');
