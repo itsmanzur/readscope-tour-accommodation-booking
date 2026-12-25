@@ -6,6 +6,18 @@
 import { gzipSync } from 'node:zlib';
 import { appendFileSync } from 'node:fs';
 
+// A crash (a page that answers 500, an unreachable site) is reported as an annotation too: the step log needs a
+// GitHub sign-in to read.
+for (const event of ['uncaughtException', 'unhandledRejection']) {
+    process.on(event, (error) => {
+        console.error(error);
+        if (process.env.GITHUB_ACTIONS) {
+            console.log(`::error title=Budget script crashed::${String(`${(error && error.message) || error} ${(error && error.cause && (error.cause.code || error.cause.message)) || ''}`).replace(/\s+/g, ' ')}`);
+        }
+        process.exit(1);
+    });
+}
+
 const BASE = (process.env.BENCH_BASE_URL || 'http://localhost:8888').replace(/\/$/, '');
 const SKIP = process.env.BENCH_SKIP ? `&rsskip=${encodeURIComponent(process.env.BENCH_SKIP)}` : '';
 
