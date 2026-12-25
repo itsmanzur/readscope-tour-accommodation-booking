@@ -15,6 +15,10 @@ update_option('permalink_structure', '/%postname%/');
 // tests were written against, so a new WordPress release cannot move the numbers without a plugin change.
 if (wp_get_theme('twentytwentyfive')->exists()) {
     switch_theme('twentytwentyfive');
+    // WordPress hard-flushes the rewrite rules on the next request after a switch. The performance job's first request
+    // runs with this plugin off, which would save rules without the tour and hotel URLs. The flush at the end of this
+    // seed already writes the right rules.
+    update_option('theme_switched', false);
 }
 \Readscope\Database\Seeder::run();
 
