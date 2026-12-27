@@ -786,7 +786,7 @@ class Seeder
         $deadline = microtime(true) + self::PHOTO_SECONDS;
         $store    = static function (string $name) use (&$stored, $deadline): int {
             if (!isset($stored[$name]) && microtime(true) < $deadline) {
-                $stored[$name] = self::storePhoto($name);
+                $stored[$name] = self::photoId($name);
             }
 
             return $stored[$name] ?? 0;
@@ -805,6 +805,25 @@ class Seeder
                 update_post_meta($postId, Gallery::META, implode(',', $ids));
             }
         }
+    }
+
+    /**
+     * A bundled photo in the media library. It is added the first time it is asked for.
+     *
+     * @param string $name File name in assets/demo without .webp.
+     * @return int Attachment ID, 0 when the photo could not be stored.
+     */
+    public static function photoId(string $name): int
+    {
+        $existing = get_posts([
+            'post_type'      => 'attachment',
+            'post_status'    => 'inherit',
+            'title'          => 'Readscope demo ' . $name,
+            'posts_per_page' => 1,
+            'fields'         => 'ids',
+        ]);
+
+        return $existing ? (int) $existing[0] : self::storePhoto($name);
     }
 
     /**

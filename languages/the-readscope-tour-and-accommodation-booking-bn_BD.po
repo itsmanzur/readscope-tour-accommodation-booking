@@ -168,7 +168,7 @@ msgstr "৬. অর্ডার ও বুকিং পরিচালনা"
 msgid "8+ Days"
 msgstr "৮+ দিন"
 
-#: templates/single-hotel.php:91
+#: templates/single-hotel.php:90
 msgid "About this Property"
 msgstr "এই প্রপার্টি সম্পর্কে"
 
@@ -180,7 +180,7 @@ msgstr "অ্যাকসেন্ট / ব্যাজের রঙ"
 msgid "Accept Stripe, PayPal, bKash, Nagad, Mollie, Razorpay, Authorize.net, and COD with automated inventory commit on payment."
 msgstr "Stripe, PayPal, বিকাশ, নগদ, Mollie, Razorpay, Authorize.net এবং ক্যাশ অন ডেলিভারির মাধ্যমে পেমেন্ট গ্রহণ করুন।"
 
-#: app/Providers/AdminServiceProvider.php:983
+#: app/Providers/AdminServiceProvider.php:1001
 msgid "Access denied. Invalid voucher security token."
 msgstr "প্রবেশাধিকার প্রত্যাখ্যাত। অবৈধ ভাউচার সিকিউরিটি টোকেন।"
 
@@ -416,7 +416,7 @@ msgstr "ডাটাবেসে কনফার্মড বুকিং স্
 msgid "Available (%d spots left)"
 msgstr "উপলব্ধ (%d টি আসন বাকি)"
 
-#: templates/single-hotel.php:99
+#: templates/single-hotel.php:98
 msgid "Available Room Types & Rates"
 msgstr "উপলব্ধ রুমের ধরন ও ভাড়ার তালিকা"
 
@@ -426,7 +426,7 @@ msgstr "উপলব্ধ রুমের ধরন ও ভাড়ার তা�
 msgid "Available! Remaining capacity: %d spots."
 msgstr "উপলব্ধ! অবশিষ্ট আসন: %d টি।"
 
-#: app/Admin/SetupWizard.php:443
+#: app/Admin/SetupWizard.php:464
 msgid "Back"
 msgstr "পেছনে"
 
@@ -470,7 +470,7 @@ msgstr "বাংলা সংখ্যা"
 msgid "Book Now (Pay Offline)"
 msgstr "এখনই বুক করুন (অফলাইনে পরিশোধ)"
 
-#: app/Providers/TemplateServiceProvider.php:374
+#: app/Providers/TemplateServiceProvider.php:386
 msgid "Book tours and hotels"
 msgstr "ট্যুর ও হোটেল বুক করুন"
 
@@ -569,8 +569,8 @@ msgstr "বুকিং ভাউচার #%1$s — %2$s"
 msgid "Booking created successfully! Your booking code is #%s."
 msgstr "বুকিং সফলভাবে সম্পন্ন হয়েছে! আপনার বুকিং কোড হলো #%s।"
 
-#: app/Providers/AdminServiceProvider.php:969
-#: app/Providers/AdminServiceProvider.php:1032
+#: app/Providers/AdminServiceProvider.php:987
+#: app/Providers/AdminServiceProvider.php:1050
 #: app/Services/BookingService.php:626
 #: app/Shortcodes/MyBookingsShortcode.php:336
 #: app/Shortcodes/MyBookingsShortcode.php:391
@@ -597,12 +597,12 @@ msgstr "বুকিং স্ট্যাটাস ইতিমধ্যে প
 msgid "Booking status unchanged."
 msgstr "বুকিং স্ট্যাটাস অপরিবর্তিত রয়েছে।"
 
-#: app/Providers/TemplateServiceProvider.php:693
+#: app/Providers/TemplateServiceProvider.php:683
 msgid "Booking successful!"
 msgstr "বুকিং সফল হয়েছে!"
 
-#: app/Providers/AdminServiceProvider.php:194
-#: app/Providers/AdminServiceProvider.php:195
+#: app/Providers/AdminServiceProvider.php:200
+#: app/Providers/AdminServiceProvider.php:201
 msgid "Bookings"
 msgstr "বুকিং তালিকা"
 
@@ -622,6 +622,7 @@ msgstr "বাটনের লেখার রঙ"
 #: app/Admin/BookingsTable.php:406
 #: app/Admin/BookingsTable.php:603
 #: app/Admin/BookingsTable.php:698
+#: app/Admin/TemplatesPage.php:123
 msgid "Cancel"
 msgstr "বাতিল করুন"
 
@@ -665,8 +666,8 @@ msgstr "চেক-ইন তারিখ:"
 
 #. translators: 1: check-in date, 2: check-out date
 #. translators: 1: Check-in time, 2: Check-out time
-#: app/Providers/TemplateServiceProvider.php:760
-#: templates/single-hotel.php:49
+#: app/Providers/TemplateServiceProvider.php:750
+#: templates/single-hotel.php:48
 #, php-format
 msgid "Check-in: %1$s | Check-out: %2$s"
 msgstr "চেক-ইন: %1$s | চেক-আউট: %2$s"
@@ -736,7 +737,7 @@ msgid "Click \"Details\" to read history and record staff notes."
 msgstr "হিস্ট্রি দেখতে এবং কর্মীদের নোট সংরক্ষণ করতে \"Details\"-এ ক্লিক করুন।"
 
 #: app/Admin/BookingsTable.php:454
-#: app/Providers/TemplateServiceProvider.php:718
+#: app/Providers/TemplateServiceProvider.php:708
 #: templates/booking-panel.php:283
 #: templates/booking-voucher.php:45
 #: templates/my-bookings.php:296
@@ -758,7 +759,7 @@ msgstr "ক্লাউডফ্লেয়ার (শুধুমাত্র 
 msgid "Code"
 msgstr "কোড"
 
-#: app/Blocks/BlockManager.php:52
+#: app/Blocks/BlockManager.php:55
 #: app/Elementor/Widgets/HotelGridWidget.php:74
 #: app/Elementor/Widgets/TourGridWidget.php:74
 msgid "Columns"
@@ -861,7 +862,7 @@ msgid "Create parent hotels/resorts and attach unlimited individual room types (
 msgstr "প্রধান হোটেল/রিসোর্ট তৈরি করুন এবং এর অধীনে স্বতন্ত্র স্পেসিফিকেশন সহ একাধিক রুমের ধরন (ডিলাক্স সুইট, ওশান ভিলা, স্ট্যান্ডার্ড রুম) যুক্ত করুন।"
 
 #: app/Admin/SettingsPage.php:535
-#: app/Admin/SetupWizard.php:241
+#: app/Admin/SetupWizard.php:248
 #: app/Services/ExportService.php:339
 msgid "Currency"
 msgstr "মুদ্রা / কারেন্সি"
@@ -931,8 +932,8 @@ msgstr "গ্রাহক রেটিং"
 msgid "Customer:"
 msgstr "গ্রাহক:"
 
-#: app/Providers/AdminServiceProvider.php:185
-#: app/Providers/AdminServiceProvider.php:186
+#: app/Providers/AdminServiceProvider.php:191
+#: app/Providers/AdminServiceProvider.php:192
 msgid "Dashboard"
 msgstr "ড্যাশবোর্ড"
 
@@ -987,7 +988,7 @@ msgstr "দিনের শিরোনাম"
 msgid "Day Title:"
 msgstr "দিনের শিরোনাম:"
 
-#: templates/single-tour.php:93
+#: templates/single-tour.php:92
 msgid "Day by Day Itinerary"
 msgstr "দৈনিক ভ্রমণসূচি"
 
@@ -1003,7 +1004,7 @@ msgstr "ডিফল্ট বুকিং স্ট্যাটাস"
 msgid "Define exact departure points, return drop-offs, and GPS Latitude/Longitude for interactive map pinpoints."
 msgstr "ইন্টারেক্টিভ ম্যাপ পিনপয়েন্টের জন্য সঠিক যাত্রা শুরুর স্থান, ড্রপ-অফ স্থান এবং জিপিএস অক্ষাংশ/দ্রাঘিমাংশ নির্ধারণ করুন।"
 
-#: app/Database/Seeder.php:657
+#: app/Database/Seeder.php:660
 msgid "Demo content is already imported. Skipping duplicate generation."
 msgstr "ডেমো কন্টেন্ট ইতিমধ্যে ইমপোর্ট করা আছে। ডুপ্লিকেট তৈরি এড়িয়ে যাওয়া হয়েছে।"
 
@@ -1024,12 +1025,13 @@ msgstr "গন্তব্য"
 msgid "Destination dropdown, date picker, and traveler counter bar."
 msgstr "গন্তব্য ড্রপডাউন, তারিখ নির্বাচন এবং যাত্রী কাউন্টার বার।"
 
-#: app/Blocks/BlockManager.php:145
+#: app/Blocks/BlockManager.php:149
 msgid "Destination, date and traveler search filter bar."
 msgstr "গন্তব্য, তারিখ ও ভ্রমণকারী অনুসন্ধানের ফিল্টার বার।"
 
 #: app/PostTypes/TourPostType.php:103
-#: app/Providers/TemplateServiceProvider.php:1067
+#: app/Providers/TemplateServiceProvider.php:1057
+#: app/Templates/Designs/Design.php:63
 msgid "Destinations"
 msgstr "গন্তব্যসমূহ"
 
@@ -1050,15 +1052,15 @@ msgstr "নিষ্ক্রিয় (সরাসরি সাধারণ �
 msgid "Display 1 to 5 star rating badges, property check-in/out times, and assign custom amenities (Free WiFi, Pool, Spa)."
 msgstr "১ থেকে ৫ স্টার রেটিং ব্যাজ, চেক-ইন/আউট সময় প্রদর্শন করুন এবং সুযোগ-সুবিধা (ফ্রি ওয়াইফাই, সুইমিং পুল, স্পা) যুক্ত করুন।"
 
-#: app/Blocks/BlockManager.php:128
+#: app/Blocks/BlockManager.php:132
 msgid "Display hotels and resorts in a responsive grid."
 msgstr "রেসপনসিভ গ্রিডে হোটেল ও রিসোর্টগুলো প্রদর্শন করুন।"
 
-#: app/Blocks/BlockManager.php:201
+#: app/Blocks/BlockManager.php:205
 msgid "Display saved favorite tours and hotels for the traveler."
 msgstr "ভ্রমণকারীর পছন্দের সংরক্ষিত ট্যুর ও হোটেলসমূহ প্রদর্শন করুন।"
 
-#: app/Blocks/BlockManager.php:110
+#: app/Blocks/BlockManager.php:114
 msgid "Display tours in a modern responsive grid layout."
 msgstr "আধুনিক রেসপনসিভ গ্রিড লেআউটে ট্যুরগুলো প্রদর্শন করুন।"
 
@@ -1078,12 +1080,12 @@ msgstr "উইশলিস্টে সংরক্ষিত সমস্ত ট
 msgid "Displays your luxury hotels with star ratings and starting prices."
 msgstr "স্টার রেটিং এবং প্রারম্ভিক মূল্য সহ আপনার লাক্সারি হোটেলগুলো প্রদর্শন করে।"
 
-#: app/Providers/AdminServiceProvider.php:230
-#: app/Providers/AdminServiceProvider.php:231
+#: app/Providers/AdminServiceProvider.php:236
+#: app/Providers/AdminServiceProvider.php:237
 msgid "Docs & Features"
 msgstr "ডকুমেন্টেশন ও ফিচার"
 
-#: app/Providers/AdminServiceProvider.php:404
+#: app/Providers/AdminServiceProvider.php:422
 msgid "Docs & Features Hub"
 msgstr "ডকুমেন্টেশন ও ফিচার হাব"
 
@@ -1095,7 +1097,7 @@ msgstr "মাইক্রোসফট এক্সেল ও গুগল শ�
 msgid "Drop-off Location"
 msgstr "ড্রপ-অফ লোকেশন"
 
-#: templates/single-tour.php:158
+#: templates/single-tour.php:157
 msgid "Drop-off Point:"
 msgstr "ড্রপ-অফ স্থান:"
 
@@ -1216,7 +1218,7 @@ msgstr "প্লাগইন মুছে ফেলার সাথে ডা�
 msgid "Exchange Rate (vs 1 Base)"
 msgstr "বিনিময় হার (১ মূল মুদ্রার সাপেক্ষে)"
 
-#: templates/single-tour.php:133
+#: templates/single-tour.php:132
 msgid "Excluded"
 msgstr "বহির্ভূত"
 
@@ -1236,6 +1238,7 @@ msgstr "সম্ভাব্য ভ্রমণের তারিখ"
 msgid "Expected Travel Date:"
 msgstr "সম্ভাব্য ভ্রমণের তারিখ:"
 
+#: app/Templates/SampleListings.php:76
 #: templates/cards/tour-card.php:86
 msgid "Explore"
 msgstr "ঘুরে দেখুন"
@@ -1286,15 +1289,15 @@ msgstr "ফ্রি কোর"
 msgid "Failed to commit inventory. Selected slots are no longer available."
 msgstr "ইনভেন্টরি নিশ্চিত করতে ব্যর্থ হয়েছে। নির্বাচিত স্লটগুলো আর ফাঁকা নেই।"
 
-#: app/Providers/AdminServiceProvider.php:716
+#: app/Providers/AdminServiceProvider.php:734
 msgid "Failed to create manual booking."
 msgstr "ম্যানুয়াল বুকিং তৈরি করতে ব্যর্থ হয়েছে।"
 
-#: app/Providers/AdminServiceProvider.php:791
+#: app/Providers/AdminServiceProvider.php:809
 msgid "Failed to delete inquiry."
 msgstr "ইনকোয়ারি মুছতে ব্যর্থ হয়েছে।"
 
-#: app/Providers/AdminServiceProvider.php:929
+#: app/Providers/AdminServiceProvider.php:947
 msgid "Failed to record note."
 msgstr "নোট সংরক্ষণ করতে ব্যর্থ হয়েছে।"
 
@@ -1302,7 +1305,7 @@ msgstr "নোট সংরক্ষণ করতে ব্যর্থ হয়�
 msgid "Failed to save your inquiry. Please try again later."
 msgstr "আপনার অনুসন্ধান সংরক্ষণ করা যায়নি। অনুগ্রহ করে পরবর্তীতে আবার চেষ্টা করুন।"
 
-#: app/Providers/AdminServiceProvider.php:770
+#: app/Providers/AdminServiceProvider.php:788
 msgid "Failed to update inquiry status."
 msgstr "ইনকোয়ারি স্ট্যাটাস আপডেট করতে ব্যর্থ হয়েছে।"
 
@@ -1319,7 +1322,7 @@ msgstr "নতুন, উত্তর দেওয়া হয়েছে, বা �
 msgid "Filters tours belonging only to a specific destination slug."
 msgstr "শুধুমাত্র একটি নির্দিষ্ট গন্তব্যের ট্যুরগুলো ফিল্টার করে দেখায়।"
 
-#: app/Providers/TemplateServiceProvider.php:1004
+#: app/Providers/TemplateServiceProvider.php:994
 msgid "Find your next tour or hotel."
 msgstr "আপনার পরের ট্যুর বা হোটেল খুঁজুন।"
 
@@ -1352,7 +1355,7 @@ msgstr "৫০ জনের অধিক গ্রুপের বুকিং�
 msgid "For inquiries, date changes, or support, please contact our team with your Booking Reference Code."
 msgstr "যেকোনো অনুসন্ধান, তারিখ পরিবর্তন বা সহায়তার জন্য আপনার বুকিং রেফারেন্স কোড সহ যোগাযোগ করুন।"
 
-#: templates/single-tour.php:172
+#: templates/single-tour.php:171
 msgid "Frequently Asked Questions"
 msgstr "সচরাচর জিজ্ঞাসিত প্রশ্নাবলী (FAQs)"
 
@@ -1361,6 +1364,7 @@ msgid "Frequently Asked Questions (FAQs)"
 msgstr "সচরাচর জিজ্ঞাসিত প্রশ্নাবলী (FAQ)"
 
 #: app/Admin/ActivityLogPage.php:83
+#: app/Templates/SampleListings.php:75
 #: templates/cards/tour-card.php:80
 #: templates/mobile-book-bar.php:21
 msgid "From"
@@ -1546,7 +1550,7 @@ msgid "How to Create & Configure Tour Packages"
 msgstr "কীভাবে ট্যুর প্যাকেজ তৈরি ও কনফিগার করবেন"
 
 #: app/Admin/AdminDashboard.php:175
-#: app/Providers/AdminServiceProvider.php:401
+#: app/Providers/AdminServiceProvider.php:419
 msgid "Import Demo Data"
 msgstr "ডেমো ডাটা ইমপোর্ট করুন"
 
@@ -1558,7 +1562,7 @@ msgstr "স্টার্টার ডেমো ডাটা ইমপোর্
 msgid "Important Instructions for Travelers:"
 msgstr "ভ্রমণকারীদের জন্য গুরুত্বপূর্ণ নির্দেশাবলী:"
 
-#: templates/single-tour.php:122
+#: templates/single-tour.php:121
 msgid "Included"
 msgstr "অন্তর্ভুক্ত"
 
@@ -1599,8 +1603,8 @@ msgid "Infants"
 msgstr "নবজাতক"
 
 #: app/Admin/InquiriesTable.php:57
-#: app/Providers/AdminServiceProvider.php:203
-#: app/Providers/AdminServiceProvider.php:204
+#: app/Providers/AdminServiceProvider.php:209
+#: app/Providers/AdminServiceProvider.php:210
 msgid "Inquiries"
 msgstr "জিজ্ঞাসা / ইনকোয়ারি"
 
@@ -1608,11 +1612,11 @@ msgstr "জিজ্ঞাসা / ইনকোয়ারি"
 msgid "Inquiry Message"
 msgstr "অনুসন্ধানের বার্তা"
 
-#: app/Providers/AdminServiceProvider.php:789
+#: app/Providers/AdminServiceProvider.php:807
 msgid "Inquiry deleted."
 msgstr "ইনকোয়ারি মুছে ফেলা হয়েছে।"
 
-#: app/Providers/AdminServiceProvider.php:768
+#: app/Providers/AdminServiceProvider.php:786
 msgid "Inquiry status updated."
 msgstr "ইনকোয়ারি স্ট্যাটাস আপডেট হয়েছে।"
 
@@ -1644,7 +1648,7 @@ msgstr "তাৎক্ষণিক ট্রাভেলার সার্চ 
 msgid "Interactive Itinerary Builder"
 msgstr "ইন্টারেক্টিভ আইটিনারারি বিল্ডার"
 
-#: app/Blocks/BlockManager.php:173
+#: app/Blocks/BlockManager.php:177
 msgid "Interactive booking panel with instant pricing and checkout."
 msgstr "তাৎক্ষণিক মূল্য গণনা ও চেকআউট সহ ইন্টারঅ্যাকটিভ বুকিং প্যানেল।"
 
@@ -1656,20 +1660,20 @@ msgstr "একক পেজে বিস্তারিত ৫★ থেকে �
 msgid "Internal Notes"
 msgstr "অভ্যন্তরীণ নোট"
 
-#: app/Providers/AdminServiceProvider.php:882
+#: app/Providers/AdminServiceProvider.php:900
 msgid "Internal Staff Note"
 msgstr "অভ্যন্তরীণ স্টাফ নোট"
 
-#: app/Providers/AdminServiceProvider.php:927
+#: app/Providers/AdminServiceProvider.php:945
 msgid "Internal note added successfully."
 msgstr "অভ্যন্তরীণ নোট সফলভাবে যুক্ত করা হয়েছে।"
 
-#: app/Providers/AdminServiceProvider.php:614
+#: app/Providers/AdminServiceProvider.php:632
 msgid "Invalid booking ID or status."
 msgstr "অবৈধ বুকিং আইডি বা স্ট্যাটাস।"
 
-#: app/Providers/AdminServiceProvider.php:867
-#: app/Providers/AdminServiceProvider.php:1251
+#: app/Providers/AdminServiceProvider.php:885
+#: app/Providers/AdminServiceProvider.php:1269
 #: app/Services/BookingService.php:605
 #: app/Services/PaymentService.php:326
 #: app/Shortcodes/MyBookingsShortcode.php:506
@@ -1685,8 +1689,8 @@ msgstr "অবৈধ বুকিং আইটেমের ধরন।"
 msgid "Invalid date range specified."
 msgstr "অবৈধ তারিখের পরিসীমা উল্লেখ করা হয়েছে।"
 
-#: app/Providers/AdminServiceProvider.php:955
-#: app/Providers/AdminServiceProvider.php:1018
+#: app/Providers/AdminServiceProvider.php:973
+#: app/Providers/AdminServiceProvider.php:1036
 msgid "Invalid or missing booking reference code."
 msgstr "অবৈধ বা অনুপস্থিত বুকিং রেফারেন্স কোড।"
 
@@ -1786,7 +1790,7 @@ msgstr "লাইভ AJAX ফিল্টার ও সার্চ গ্রি
 msgid "Live AJAX Filter & Search [readscope_filter_search]"
 msgstr "লাইভ AJAX ফিল্টার ও সার্চ [readscope_filter_search]"
 
-#: app/Blocks/BlockManager.php:157
+#: app/Blocks/BlockManager.php:161
 msgid "Live AJAX filtering by destination, price slider, and duration."
 msgstr "গন্তব্য, প্রাইস স্লাইডার ও সময়কাল অনুযায়ী লাইভ AJAX ফিল্টারিং।"
 
@@ -1815,7 +1819,7 @@ msgid "Log phone, WhatsApp, and walk-in offline bookings with inventory lock enf
 msgstr "ফোন, হোয়াটসঅ্যাপ এবং সরাসরি আসা অফলাইন বুকিং ইনভেন্টরি লক ও রেফারেন্স কোড সহ এন্ট্রি করুন।"
 
 #. translators: %s: Staff or user display name
-#: app/Providers/AdminServiceProvider.php:890
+#: app/Providers/AdminServiceProvider.php:908
 #, php-format
 msgid "Logged by: %s"
 msgstr "লগ করেছেন: %s"
@@ -1824,7 +1828,7 @@ msgstr "লগ করেছেন: %s"
 msgid "Longitude (GPS)"
 msgstr "দ্রাঘিমাংশ (Longitude)"
 
-#: app/Providers/AdminServiceProvider.php:826
+#: app/Providers/AdminServiceProvider.php:844
 msgid "Mail sending failed. Please verify your WordPress SMTP settings."
 msgstr "ইমেইল পাঠানো ব্যর্থ হয়েছে। অনুগ্রহ করে আপনার ওয়ার্ডপ্রেস SMTP সেটিংস যাচাই করুন।"
 
@@ -1837,7 +1841,7 @@ msgid "Managing Traveler Bookings & Inquiries"
 msgstr "ভ্রমণকারীদের বুকিং ও অনুসন্ধান পরিচালনা"
 
 #. translators: %s: Booking Reference Code
-#: app/Providers/AdminServiceProvider.php:712
+#: app/Providers/AdminServiceProvider.php:730
 #, php-format
 msgid "Manual booking created successfully! Reference Code: #%s"
 msgstr "ম্যানুয়াল বুকিং সফলভাবে তৈরি হয়েছে! রেফারেন্স কোড: #%s"
@@ -1876,11 +1880,11 @@ msgstr "সর্বোচ্চ গ্রুপের আকার"
 msgid "Max: %d"
 msgstr "সর্বোচ্চ: %d"
 
-#: templates/single-tour.php:101
+#: templates/single-tour.php:100
 msgid "Meals:"
 msgstr "খাবার:"
 
-#: templates/single-tour.php:148
+#: templates/single-tour.php:147
 msgid "Meeting & Logistics"
 msgstr "মিলিত হওয়ার স্থান ও যাতায়াত"
 
@@ -1893,7 +1897,7 @@ msgid "Min Guests"
 msgstr "সর্বনিম্ন অতিথি"
 
 #. translators: 1: Minimum guests, 2: Maximum guests
-#: templates/single-tour.php:49
+#: templates/single-tour.php:48
 #, php-format
 msgid "Min: %1$d | Max: %2$d Pax"
 msgstr "সর্বনিম্ন: %1$d | সর্বোচ্চ: %2$d জন"
@@ -1970,12 +1974,12 @@ msgstr "নতুন ট্যুর"
 msgid "Newest First"
 msgstr "নতুনগুলো আগে"
 
-#: app/Admin/SetupWizard.php:162
+#: app/Admin/SetupWizard.php:168
 #: templates/booking-panel.php:168
 msgid "Night"
 msgstr "রাত"
 
-#: app/Providers/AdminServiceProvider.php:899
+#: app/Providers/AdminServiceProvider.php:917
 msgid "No activity logs recorded yet for this booking."
 msgstr "এই বুকিংয়ের জন্য এখনও কোনো অ্যাক্টিভিটি লগ নেই।"
 
@@ -2011,7 +2015,7 @@ msgstr "কোনো অনুসন্ধান পাওয়া যায়নি
 msgid "No reservation found matching the provided Booking Code and Email Address. Please check your confirmation details."
 msgstr "প্রদত্ত বুকিং কোড ও ইমেইলের সাথে কোনো বুকিং মেলেনি। অনুগ্রহ করে আপনার নিশ্চিতকরণ তথ্য পরীক্ষা করুন।"
 
-#: app/Shortcodes/FilterSearchShortcode.php:375
+#: app/Shortcodes/FilterSearchShortcode.php:374
 msgid "No results found matching your filters."
 msgstr "আপনার ফিল্টারের সাথে কোনো ফলাফল মেলেনি।"
 
@@ -2019,7 +2023,7 @@ msgstr "আপনার ফিল্টারের সাথে কোনো �
 msgid "No reviews yet. Be the first to share your travel experience!"
 msgstr "এখনও কোনো রিভিউ নেই। আপনার ভ্রমণ অভিজ্ঞতা সবার সাথে শেয়ার করুন!"
 
-#: templates/single-hotel.php:178
+#: templates/single-hotel.php:177
 msgid "No rooms currently available for this property."
 msgstr "এই প্রপার্টিতে বর্তমানে কোনো রুম খালি নেই।"
 
@@ -2043,7 +2047,7 @@ msgstr "কোনো ট্যুর পাওয়া যায়নি।"
 msgid "No tours found."
 msgstr "কোনো ট্যুর পাওয়া যায়নি।"
 
-#: app/Providers/AdminServiceProvider.php:921
+#: app/Providers/AdminServiceProvider.php:939
 msgid "Note content cannot be empty."
 msgstr "নোটের বিষয়বস্তু খালি রাখা যাবে না।"
 
@@ -2130,7 +2134,7 @@ msgstr "যেকোনো পেজে [readscope_tours] বা [readscope_filt
 
 #: app/Admin/BookingsTable.php:185
 #: app/Admin/BookingsTable.php:266
-#: app/Admin/SetupWizard.php:148
+#: app/Admin/SetupWizard.php:154
 msgid "Payment"
 msgstr "পেমেন্ট"
 
@@ -2211,7 +2215,7 @@ msgstr "ফোন:"
 msgid "Pickup & Drop-off Points:"
 msgstr "পিকআপ ও ড্রপ-অফ পয়েন্ট:"
 
-#: templates/single-tour.php:152
+#: templates/single-tour.php:151
 msgid "Pickup / Meeting Point:"
 msgstr "পিকআপ / সাক্ষাতের স্থান:"
 
@@ -2227,7 +2231,7 @@ msgstr "পিল কার্ভড (১৬ পিক্সেল)"
 msgid "Please enter a valid Booking Reference Code and Email Address."
 msgstr "অনুগ্রহ করে একটি সঠিক বুকিং রেফারেন্স কোড ও ইমেইল ঠিকানা লিখুন।"
 
-#: app/Providers/AdminServiceProvider.php:814
+#: app/Providers/AdminServiceProvider.php:832
 msgid "Please enter a valid email address."
 msgstr "একটি সঠিক ইমেইল ঠিকানা লিখুন।"
 
@@ -2239,7 +2243,7 @@ msgstr "অনুগ্রহ করে আপনার বুকিং কো�
 msgid "Please fill in all required fields (Name, Email, Message)."
 msgstr "অনুগ্রহ করে সকল প্রয়োজনীয় ঘর পূরণ করুন (নাম, ইমেইল, বার্তা)।"
 
-#: app/Providers/AdminServiceProvider.php:679
+#: app/Providers/AdminServiceProvider.php:697
 msgid "Please fill in all required fields."
 msgstr "অনুগ্রহ করে সকল প্রয়োজনীয় ঘর পূরণ করুন।"
 
@@ -2331,13 +2335,13 @@ msgstr "বুকিং ভাউচার প্রিন্ট করুন"
 msgid "Printable PDF Tickets & QR Check-in"
 msgstr "প্রিন্টযোগ্য পিডিএফ টিকিট ও কিউআর কোড চেক-ইন"
 
-#: app/Providers/TemplateServiceProvider.php:692
+#: app/Providers/TemplateServiceProvider.php:682
 #: templates/booking-lookup.php:27
 #: templates/my-bookings.php:77
 msgid "Processing..."
 msgstr "প্রক্রিয়াধীন..."
 
-#: templates/single-hotel.php:80
+#: templates/single-hotel.php:79
 msgid "Property Amenities & Highlights"
 msgstr "হোটেলের সুযোগ-সুবিধা ও আকর্ষণ"
 
@@ -2419,7 +2423,7 @@ msgstr "উত্তর দিন"
 msgid "Reservation Status"
 msgstr "বুকিংয়ের স্ট্যাটাস"
 
-#: templates/single-hotel.php:162
+#: templates/single-hotel.php:161
 msgid "Reserve Room"
 msgstr "রুম বুক করুন"
 
@@ -2461,6 +2465,8 @@ msgid "Room Types"
 msgstr "রুমের ধরন"
 
 #: app/Providers/MetaBoxServiceProvider.php:227
+#: app/Templates/Designs/BoutiqueHotel.php:53
+#: app/Templates/Designs/BoutiqueHotel.php:82
 #: templates/booking-panel.php:99
 #: templates/booking-panel.php:112
 msgid "Rooms"
@@ -2471,15 +2477,15 @@ msgid "Running Readscope Booking database migrations..."
 msgstr "রিডস্কোপ বুকিং ডাটাবেজ মাইগ্রেশন চালানো হচ্ছে..."
 
 #. translators: 1: Tours count, 2: Hotels count, 3: Rooms count
-#: app/Database/Seeder.php:765
-#: app/Providers/AdminServiceProvider.php:588
+#: app/Database/Seeder.php:768
+#: app/Providers/AdminServiceProvider.php:606
 #, php-format
 msgid "Sample data successfully imported! Created %1$d Tours, %2$d Hotels, and %3$d Rooms."
 msgstr "ডেমো ডাটা সফলভাবে ইমপোর্ট হয়েছে! %1$d টি ট্যুর, %2$d টি হোটেল এবং %3$d টি রুম তৈরি হয়েছে।"
 
-#: app/Providers/TemplateServiceProvider.php:701
-#: templates/single-hotel.php:61
-#: templates/single-tour.php:62
+#: app/Providers/TemplateServiceProvider.php:691
+#: templates/single-hotel.php:60
+#: templates/single-tour.php:61
 msgid "Save"
 msgstr "সংরক্ষণ করুন"
 
@@ -2492,18 +2498,18 @@ msgstr "পরিবর্তন সংরক্ষণ করুন"
 msgid "Save to Wishlist"
 msgstr "উইশলিস্টে রাখুন"
 
-#: app/Providers/TemplateServiceProvider.php:695
+#: app/Providers/TemplateServiceProvider.php:685
 #: app/Support/functions.php:429
 #: app/Support/functions.php:430
 msgid "Save to wishlist"
 msgstr "উইশলিস্টে রাখুন"
 
-#: app/Providers/TemplateServiceProvider.php:694
+#: app/Providers/TemplateServiceProvider.php:684
 msgid "Saved to wishlist"
 msgstr "উইশলিস্টে সংরক্ষিত"
 
 #: app/Admin/ScriptTexts.php:76
-#: app/Admin/SetupWizard.php:53
+#: app/Admin/SetupWizard.php:57
 msgid "Saving..."
 msgstr "সংরক্ষণ করা হচ্ছে..."
 
@@ -2553,7 +2559,7 @@ msgstr "সার্চ ইঞ্জিন অপটিমাইজেশন (SE
 msgid "Search Hotels"
 msgstr "হোটেল খুঁজুন"
 
-#: app/Providers/TemplateServiceProvider.php:296
+#: app/Providers/TemplateServiceProvider.php:304
 msgid "Search trips"
 msgstr "ট্রিপ খুঁজুন"
 
@@ -2639,7 +2645,7 @@ msgstr "নির্বাচিত তারিখ বা পরিমাণ �
 msgid "Selected item is invalid or no longer available."
 msgstr "নির্বাচিত আইটেমটি অবৈধ বা আর উপলব্ধ নেই।"
 
-#: app/Blocks/BlockManager.php:189
+#: app/Blocks/BlockManager.php:193
 msgid "Self-service portal for travelers to check reservation status and download vouchers."
 msgstr "ভ্রমণকারীদের জন্য বুকিং স্ট্যাটাস ও ভাউচার ডাউনলোডের সেলফ-সার্ভিস পোর্টাল।"
 
@@ -2719,21 +2725,21 @@ msgstr "সাধারণ মূল্য এবং ডিসকাউন্ট
 msgid "Set the Base Nightly Price (e.g., $180/night)."
 msgstr "রাতপ্রতি মূল ভাড়া নির্ধারণ করুন (যেমন $১৮০/রাত)।"
 
-#: app/Blocks/BlockManager.php:50
-#: app/Providers/AdminServiceProvider.php:248
-#: app/Providers/AdminServiceProvider.php:249
+#: app/Blocks/BlockManager.php:53
+#: app/Providers/AdminServiceProvider.php:263
+#: app/Providers/AdminServiceProvider.php:264
 msgid "Settings"
 msgstr "সেটিংস"
 
 #: app/Admin/SettingsPage.php:223
-#: app/Admin/SetupWizard.php:521
+#: app/Admin/SetupWizard.php:542
 msgid "Settings saved successfully."
 msgstr "সেটিংস সফলভাবে সংরক্ষিত হয়েছে।"
 
 #: app/Admin/AdminDashboard.php:162
 #: app/Admin/DocumentationPage.php:103
-#: app/Providers/AdminServiceProvider.php:239
-#: app/Providers/AdminServiceProvider.php:240
+#: app/Providers/AdminServiceProvider.php:254
+#: app/Providers/AdminServiceProvider.php:255
 msgid "Setup Wizard"
 msgstr "সেটআপ উইজার্ড"
 
@@ -2839,7 +2845,7 @@ msgstr "জমা দেওয়া অবরুদ্ধ করা হয়েছ�
 msgid "Submit Review"
 msgstr "রিভিউ জমা দিন"
 
-#: app/Providers/TemplateServiceProvider.php:696
+#: app/Providers/TemplateServiceProvider.php:686
 #: templates/thank-you.php:38
 msgid "Submitting..."
 msgstr "জমা দেওয়া হচ্ছে..."
@@ -2865,7 +2871,7 @@ msgstr "প্রতীক"
 msgid "Symbol Position"
 msgstr "প্রতীকের অবস্থান"
 
-#: app/Providers/AdminServiceProvider.php:877
+#: app/Providers/AdminServiceProvider.php:895
 msgid "System / Guest"
 msgstr "সিস্টেম / অতিথি"
 
@@ -2890,7 +2896,7 @@ msgid "Test Webhook Dispatcher"
 msgstr "টেস্ট ওয়েবহুক প্রেরক"
 
 #. translators: %s: Email address
-#: app/Providers/AdminServiceProvider.php:823
+#: app/Providers/AdminServiceProvider.php:841
 #, php-format
 msgid "Test email successfully dispatched to %s!"
 msgstr "%s ঠিকানায় টেস্ট ইমেইল সফলভাবে পাঠানো হয়েছে!"
@@ -3026,7 +3032,7 @@ msgstr "ট্যুর গ্রিড"
 msgid "Tour Grid:"
 msgstr "ট্যুর গ্রিড:"
 
-#: templates/single-tour.php:81
+#: templates/single-tour.php:80
 msgid "Tour Overview & Description"
 msgstr "ট্যুরের সার্বিক বিবরণ"
 
@@ -3057,13 +3063,13 @@ msgstr "ট্যুরের ধরন"
 msgid "Tour Type:"
 msgstr "ট্যুরের ধরন:"
 
-#: app/Providers/AdminServiceProvider.php:175
+#: app/Providers/AdminServiceProvider.php:181
 msgid "Readscope"
 msgstr "রিডস্কোপ"
 
 #. Plugin Name of the plugin
 #: the-readscope-tour-and-accommodation-booking.php
-#: app/Providers/AdminServiceProvider.php:174
+#: app/Providers/AdminServiceProvider.php:180
 msgid "The Readscope Tour and Accommodation Booking"
 msgstr "দ্য রিডস্কোপ ট্যুর অ্যান্ড অ্যাকোমোডেশন বুকিং"
 
@@ -3071,7 +3077,7 @@ msgstr "দ্য রিডস্কোপ ট্যুর অ্যান্ড
 msgid "Readscope Booking"
 msgstr "রিডস্কোপ বুকিং"
 
-#: app/Blocks/BlockManager.php:170
+#: app/Blocks/BlockManager.php:174
 msgid "Readscope Booking Panel"
 msgstr "রিডস্কোপ বুকিং বুকিং প্যানেল"
 
@@ -3095,11 +3101,11 @@ msgstr "রিডস্কোপ বুকিং ডকুমেন্টেশ�
 msgid "Readscope Booking Elements"
 msgstr "রিডস্কোপ বুকিং এলিমেন্টস"
 
-#: app/Blocks/BlockManager.php:154
+#: app/Blocks/BlockManager.php:158
 msgid "Readscope Filter & Search Grid"
 msgstr "রিডস্কোপ বুকিং ফিল্টার ও সার্চ গ্রিড"
 
-#: app/Blocks/BlockManager.php:125
+#: app/Blocks/BlockManager.php:129
 msgid "Readscope Hotel Grid"
 msgstr "রিডস্কোপ বুকিং হোটেল গ্রিড"
 
@@ -3115,7 +3121,7 @@ msgstr "রিডস্কোপ বুকিং প্রো এন্টার
 msgid "Readscope Booking Pro upgrades your booking engine into a fully automated travel marketplace with WooCommerce payments, calendar sync, and ticket check-in."
 msgstr "রিডস্কোপ বুকিং প্রো আপনার বুকিং ইঞ্জিনকে উকমার্স পেমেন্ট, ক্যালেন্ডার সিঙ্ক এবং টিকিট চেক-ইন সহ একটি সম্পূর্ণ স্বয়ংক্রিয় ট্রাভেল মার্কেটপ্লেসে রূপান্তর করে।"
 
-#: app/Blocks/BlockManager.php:142
+#: app/Blocks/BlockManager.php:146
 msgid "Readscope Search Bar"
 msgstr "রিডস্কোপ বুকিং সার্চ বার"
 
@@ -3127,7 +3133,7 @@ msgstr "রিডস্কোপ বুকিং সার্চ বার:"
 msgid "Readscope Booking Settings"
 msgstr "রিডস্কোপ বুকিং সেটিংস"
 
-#: app/Blocks/BlockManager.php:107
+#: app/Blocks/BlockManager.php:111
 msgid "Readscope Tour Grid"
 msgstr "রিডস্কোপ বুকিং ট্যুর গ্রিড"
 
@@ -3135,15 +3141,15 @@ msgstr "রিডস্কোপ বুকিং ট্যুর গ্রিড
 msgid "Readscope Tour Grid:"
 msgstr "রিডস্কোপ বুকিং ট্যুর গ্রিড:"
 
-#: app/Blocks/BlockManager.php:186
+#: app/Blocks/BlockManager.php:190
 msgid "Readscope Track My Booking"
 msgstr "রিডস্কোপ বুকিং আমার বুকিং ট্র্যাক করুন"
 
-#: app/Blocks/BlockManager.php:80
+#: app/Blocks/BlockManager.php:84
 msgid "Readscope Travel Engine"
 msgstr "রিডস্কোপ বুকিং ট্রাভেল ইঞ্জিন"
 
-#: app/Blocks/BlockManager.php:198
+#: app/Blocks/BlockManager.php:202
 msgid "Readscope Traveler Wishlist"
 msgstr "রিডস্কোপ বুকিং ভ্রমণকারী উইশলিস্ট"
 
@@ -3163,16 +3169,16 @@ msgstr "রিডস্কোপ বুকিং আন্তর্জাতি�
 msgid "Readscope Booking is your all-in-one travel booking engine and tour management powerhouse for WordPress. Explore our complete feature catalog, step-by-step guides, and copyable shortcodes to launch your booking website effortlessly—no coding required!"
 msgstr "রিডস্কোপ বুকিং হল ওয়ার্ডপ্রেসের জন্য একটি অল-ইন-ওয়ান ট্রাভেল বুকিং ইঞ্জিন ও ট্যুর ম্যানেজমেন্ট পাওয়ারহাউস। কোনো কোডিং ছাড়াই সহজে আপনার বুকিং ওয়েবসাইট চালু করতে আমাদের সম্পূর্ণ ফিচার ক্যাটালগ, নির্দেশিকা ও শর্টকোডগুলো দেখুন!"
 
-#: app/Providers/TemplateServiceProvider.php:140
-#: app/Providers/TemplateServiceProvider.php:196
-#: templates/single-tour.php:25
+#: app/Providers/TemplateServiceProvider.php:147
+#: app/Providers/TemplateServiceProvider.php:204
+#: templates/single-tour.php:24
 msgctxt "public archive title"
 msgid "Tours"
 msgstr "ট্যুর"
 
-#: app/Providers/TemplateServiceProvider.php:143
-#: app/Providers/TemplateServiceProvider.php:197
-#: templates/single-hotel.php:28
+#: app/Providers/TemplateServiceProvider.php:150
+#: app/Providers/TemplateServiceProvider.php:205
+#: templates/single-hotel.php:27
 msgctxt "public archive title"
 msgid "Hotels"
 msgstr "হোটেল"
@@ -3197,8 +3203,8 @@ msgstr "বুকিং ট্র্যাকিং ও ভাউচার প�
 msgid "Track Reservation"
 msgstr "বুকিং ট্র্যাক করুন"
 
-#: app/Admin/SetupWizard.php:654
-#: app/Providers/TemplateServiceProvider.php:198
+#: app/Admin/SetupWizard.php:675
+#: app/Providers/TemplateServiceProvider.php:206
 #: templates/thank-you.php:257
 msgid "Track My Booking"
 msgstr "আমার বুকিং ট্র্যাক করুন"
@@ -3319,7 +3325,7 @@ msgstr "ট্রিপ অনুসন্ধান ও লিডস টেব�
 msgid "Trust, Reviews & Lead Management"
 msgstr "আস্থা, রিভিউ ও কাস্টমার লিড পরিচালনা"
 
-#: app/Shortcodes/FilterSearchShortcode.php:376
+#: app/Shortcodes/FilterSearchShortcode.php:375
 msgid "Try adjusting your keywords, budget, or destination criteria."
 msgstr "আপনার কিওয়ার্ড, বাজেট বা গন্তব্য পরিবর্তন করে দেখুন।"
 
@@ -3334,30 +3340,32 @@ msgstr "অনির্ধারিত"
 
 #: app/Admin/SettingsPage.php:74
 #: app/Admin/SetupGuide.php:196
-#: app/Admin/SetupWizard.php:463
-#: app/Admin/SetupWizard.php:496
-#: app/Admin/SetupWizard.php:532
-#: app/Admin/SetupWizard.php:628
-#: app/Admin/SetupWizard.php:747
-#: app/Providers/AdminServiceProvider.php:485
-#: app/Providers/AdminServiceProvider.php:803
-#: app/Providers/AdminServiceProvider.php:838
-#: app/Providers/AdminServiceProvider.php:862
-#: app/Providers/AdminServiceProvider.php:914
+#: app/Admin/SetupWizard.php:484
+#: app/Admin/SetupWizard.php:517
+#: app/Admin/SetupWizard.php:553
+#: app/Admin/SetupWizard.php:649
+#: app/Admin/SetupWizard.php:768
+#: app/Admin/TemplatesPage.php:65
+#: app/Admin/TemplatesPage.php:175
+#: app/Providers/AdminServiceProvider.php:503
+#: app/Providers/AdminServiceProvider.php:821
+#: app/Providers/AdminServiceProvider.php:856
+#: app/Providers/AdminServiceProvider.php:880
+#: app/Providers/AdminServiceProvider.php:932
 #: app/Services/ExportService.php:482
 #: app/Services/ExportService.php:537
 msgid "Unauthorized access."
 msgstr "অননুমোদিত প্রবেশাধিকার।"
 
-#: app/Providers/AdminServiceProvider.php:548
-#: app/Providers/AdminServiceProvider.php:564
-#: app/Providers/AdminServiceProvider.php:607
-#: app/Providers/AdminServiceProvider.php:635
-#: app/Providers/AdminServiceProvider.php:658
-#: app/Providers/AdminServiceProvider.php:760
-#: app/Providers/AdminServiceProvider.php:782
-#: app/Providers/AdminServiceProvider.php:1088
-#: app/Providers/AdminServiceProvider.php:1201
+#: app/Providers/AdminServiceProvider.php:566
+#: app/Providers/AdminServiceProvider.php:582
+#: app/Providers/AdminServiceProvider.php:625
+#: app/Providers/AdminServiceProvider.php:653
+#: app/Providers/AdminServiceProvider.php:676
+#: app/Providers/AdminServiceProvider.php:778
+#: app/Providers/AdminServiceProvider.php:800
+#: app/Providers/AdminServiceProvider.php:1106
+#: app/Providers/AdminServiceProvider.php:1219
 msgid "Unauthorized permission."
 msgstr "অননুমোদিত পারমিশন।"
 
@@ -3391,8 +3399,10 @@ msgstr "অজানা ডাটাবেজ কমান্ড \"%s\"। ব�
 msgid "Unlock the Full Potential with Readscope Booking Pro"
 msgstr "রিডস্কোপ বুকিং প্রো দিয়ে সম্পূর্ণ সক্ষমতা উন্মোচন করুন"
 
+#. translators: %d: guests who fit in the room
 #. translators: %d: Maximum guests
-#: templates/single-hotel.php:138
+#: templates/cards/room-card.php:32
+#: templates/single-hotel.php:137
 #, php-format
 msgid "Up to %d Guests"
 msgstr "সর্বোচ্চ %d জন অতিথি"
@@ -3524,7 +3534,7 @@ msgstr "এই ট্যুরের কোন বিষয়টি আপনা�
 msgid "What is Readscope Booking and How Does it Work?"
 msgstr "রিডস্কোপ বুকিং কী এবং এটি কীভাবে কাজ করে?"
 
-#: templates/single-tour.php:118
+#: templates/single-tour.php:117
 msgid "What's Included & Excluded"
 msgstr "কী কী অন্তর্ভুক্ত ও অন্তর্ভুক্ত নয়"
 
@@ -3561,7 +3571,7 @@ msgstr "একটি রিভিউ লিখুন"
 msgid "You can embed Readscope Booking elements on your Homepage, Destination pages, or any Custom page using Gutenberg, Elementor, or simple Shortcodes."
 msgstr "আপনি গুটেনবার্গ, এলিমেন্টর বা সহজ শর্টকোড ব্যবহার করে হোমপেজ, গন্তব্য পেজ বা যেকোনো কাস্টম পেজে রিডস্কোপ বুকিং উপাদানগুলো যুক্ত করতে পারেন।"
 
-#: app/Admin/SetupWizard.php:117
+#: app/Admin/SetupWizard.php:122
 msgid "You do not have permission to access the setup wizard."
 msgstr "সেটআপ উইজার্ডে প্রবেশ করার অনুমতি আপনার নেই।"
 
@@ -3645,18 +3655,19 @@ msgstr "টি আইটেম পাওয়া গেছে"
 msgid "items saved"
 msgstr "টি সংরক্ষিত"
 
-#: app/Providers/TemplateServiceProvider.php:697
+#: app/Providers/TemplateServiceProvider.php:687
 #: templates/cards/hotel-card.php:82
-#: templates/single-hotel.php:158
+#: templates/cards/room-card.php:49
+#: templates/single-hotel.php:157
 msgid "night"
 msgstr "রাত"
 
-#: app/Providers/TemplateServiceProvider.php:698
+#: app/Providers/TemplateServiceProvider.php:688
 msgid "person"
 msgstr "জন"
 
-#: templates/single-hotel.php:57
-#: templates/single-tour.php:58
+#: templates/single-hotel.php:56
+#: templates/single-tour.php:57
 msgid "reviews"
 msgstr "রিভিউসমূহ"
 
@@ -4329,11 +4340,11 @@ msgid "Suggested disclosures are automatically registered in the WordPress Priva
 msgstr "প্রস্তাবিত প্রকাশনা সেটিংস → গোপনীয়তার নীতি গাইডে স্বয়ংক্রিয়ভাবে যুক্ত হয়।"
 
 #: app/Admin/AdminDashboard.php:62
-#: app/Providers/AdminServiceProvider.php:213
+#: app/Providers/AdminServiceProvider.php:219
 msgid "Reports"
 msgstr "রিপোর্ট"
 
-#: app/Providers/AdminServiceProvider.php:212
+#: app/Providers/AdminServiceProvider.php:218
 msgid "Reports & Analytics"
 msgstr "রিপোর্ট ও বিশ্লেষণ"
 
@@ -4346,11 +4357,11 @@ msgstr "বুকিং এক্সপোর্ট"
 msgid "Export Bookings & Generate Reports"
 msgstr "বুকিং এক্সপোর্ট ও রিপোর্ট"
 
-#: app/Providers/AdminServiceProvider.php:449
+#: app/Providers/AdminServiceProvider.php:467
 msgid "Your site sits behind another server. Without a quick fix, real customers can get blocked after only a few bookings."
 msgstr "আপনার সাইট আরেকটি সার্ভারের আড়ালে চলছে। একবার ঠিক না করলে অল্প কিছু বুকিংয়ের পর আসল গ্রাহকও আটকে যেতে পারেন।"
 
-#: app/Providers/AdminServiceProvider.php:454
+#: app/Providers/AdminServiceProvider.php:472
 msgid "Fix this for me"
 msgstr "এক ক্লিকে ঠিক করুন"
 
@@ -4369,167 +4380,167 @@ msgid "Next month"
 msgstr "পরের মাস"
 
 #: app/Providers/MetaBoxServiceProvider.php:148
-#: app/Providers/TemplateServiceProvider.php:725
+#: app/Providers/TemplateServiceProvider.php:715
 #: views/admin/metaboxes/availability-metabox.php:59
 msgid "Sun"
 msgstr "রবি"
 
 #: app/Providers/MetaBoxServiceProvider.php:142
-#: app/Providers/TemplateServiceProvider.php:726
+#: app/Providers/TemplateServiceProvider.php:716
 #: views/admin/metaboxes/availability-metabox.php:53
 msgid "Mon"
 msgstr "সোম"
 
 #: app/Providers/MetaBoxServiceProvider.php:143
-#: app/Providers/TemplateServiceProvider.php:727
+#: app/Providers/TemplateServiceProvider.php:717
 #: views/admin/metaboxes/availability-metabox.php:54
 msgid "Tue"
 msgstr "মঙ্গল"
 
 #: app/Providers/MetaBoxServiceProvider.php:144
-#: app/Providers/TemplateServiceProvider.php:728
+#: app/Providers/TemplateServiceProvider.php:718
 #: views/admin/metaboxes/availability-metabox.php:55
 msgid "Wed"
 msgstr "বুধ"
 
 #: app/Providers/MetaBoxServiceProvider.php:145
-#: app/Providers/TemplateServiceProvider.php:729
+#: app/Providers/TemplateServiceProvider.php:719
 #: views/admin/metaboxes/availability-metabox.php:56
 msgid "Thu"
 msgstr "বৃহঃ"
 
 #: app/Providers/MetaBoxServiceProvider.php:146
-#: app/Providers/TemplateServiceProvider.php:730
+#: app/Providers/TemplateServiceProvider.php:720
 #: views/admin/metaboxes/availability-metabox.php:57
 msgid "Fri"
 msgstr "শুক্র"
 
 #: app/Providers/MetaBoxServiceProvider.php:147
-#: app/Providers/TemplateServiceProvider.php:731
+#: app/Providers/TemplateServiceProvider.php:721
 #: views/admin/metaboxes/availability-metabox.php:58
 msgid "Sat"
 msgstr "শনি"
 
 #: app/Providers/MetaBoxServiceProvider.php:128
-#: app/Providers/TemplateServiceProvider.php:734
-#: app/Providers/TemplateServiceProvider.php:1463
+#: app/Providers/TemplateServiceProvider.php:724
+#: app/Providers/TemplateServiceProvider.php:1453
 #: app/Support/functions.php:469
 #: templates/search-bar.php:46
 msgid "January"
 msgstr "জানুয়ারি"
 
 #: app/Providers/MetaBoxServiceProvider.php:129
-#: app/Providers/TemplateServiceProvider.php:735
-#: app/Providers/TemplateServiceProvider.php:1463
+#: app/Providers/TemplateServiceProvider.php:725
+#: app/Providers/TemplateServiceProvider.php:1453
 #: app/Support/functions.php:469
 #: templates/search-bar.php:46
 msgid "February"
 msgstr "ফেব্রুয়ারি"
 
 #: app/Providers/MetaBoxServiceProvider.php:130
-#: app/Providers/TemplateServiceProvider.php:736
-#: app/Providers/TemplateServiceProvider.php:1463
+#: app/Providers/TemplateServiceProvider.php:726
+#: app/Providers/TemplateServiceProvider.php:1453
 #: app/Support/functions.php:469
 #: templates/search-bar.php:46
 msgid "March"
 msgstr "মার্চ"
 
 #: app/Providers/MetaBoxServiceProvider.php:131
-#: app/Providers/TemplateServiceProvider.php:737
-#: app/Providers/TemplateServiceProvider.php:1464
+#: app/Providers/TemplateServiceProvider.php:727
+#: app/Providers/TemplateServiceProvider.php:1454
 #: app/Support/functions.php:470
 #: templates/search-bar.php:47
 msgid "April"
 msgstr "এপ্রিল"
 
 #: app/Providers/MetaBoxServiceProvider.php:132
-#: app/Providers/TemplateServiceProvider.php:738
-#: app/Providers/TemplateServiceProvider.php:1464
+#: app/Providers/TemplateServiceProvider.php:728
+#: app/Providers/TemplateServiceProvider.php:1454
 #: app/Support/functions.php:470
 #: templates/search-bar.php:47
 msgid "May"
 msgstr "মে"
 
 #: app/Providers/MetaBoxServiceProvider.php:133
-#: app/Providers/TemplateServiceProvider.php:739
-#: app/Providers/TemplateServiceProvider.php:1464
+#: app/Providers/TemplateServiceProvider.php:729
+#: app/Providers/TemplateServiceProvider.php:1454
 #: app/Support/functions.php:470
 #: templates/search-bar.php:47
 msgid "June"
 msgstr "জুন"
 
 #: app/Providers/MetaBoxServiceProvider.php:134
-#: app/Providers/TemplateServiceProvider.php:740
-#: app/Providers/TemplateServiceProvider.php:1465
+#: app/Providers/TemplateServiceProvider.php:730
+#: app/Providers/TemplateServiceProvider.php:1455
 #: app/Support/functions.php:471
 #: templates/search-bar.php:48
 msgid "July"
 msgstr "জুলাই"
 
 #: app/Providers/MetaBoxServiceProvider.php:135
-#: app/Providers/TemplateServiceProvider.php:741
-#: app/Providers/TemplateServiceProvider.php:1465
+#: app/Providers/TemplateServiceProvider.php:731
+#: app/Providers/TemplateServiceProvider.php:1455
 #: app/Support/functions.php:471
 #: templates/search-bar.php:48
 msgid "August"
 msgstr "আগস্ট"
 
 #: app/Providers/MetaBoxServiceProvider.php:136
-#: app/Providers/TemplateServiceProvider.php:742
-#: app/Providers/TemplateServiceProvider.php:1465
+#: app/Providers/TemplateServiceProvider.php:732
+#: app/Providers/TemplateServiceProvider.php:1455
 #: app/Support/functions.php:471
 #: templates/search-bar.php:48
 msgid "September"
 msgstr "সেপ্টেম্বর"
 
 #: app/Providers/MetaBoxServiceProvider.php:137
-#: app/Providers/TemplateServiceProvider.php:743
-#: app/Providers/TemplateServiceProvider.php:1466
+#: app/Providers/TemplateServiceProvider.php:733
+#: app/Providers/TemplateServiceProvider.php:1456
 #: app/Support/functions.php:472
 #: templates/search-bar.php:49
 msgid "October"
 msgstr "অক্টোবর"
 
 #: app/Providers/MetaBoxServiceProvider.php:138
-#: app/Providers/TemplateServiceProvider.php:744
-#: app/Providers/TemplateServiceProvider.php:1466
+#: app/Providers/TemplateServiceProvider.php:734
+#: app/Providers/TemplateServiceProvider.php:1456
 #: app/Support/functions.php:472
 #: templates/search-bar.php:49
 msgid "November"
 msgstr "নভেম্বর"
 
 #: app/Providers/MetaBoxServiceProvider.php:139
-#: app/Providers/TemplateServiceProvider.php:745
-#: app/Providers/TemplateServiceProvider.php:1466
+#: app/Providers/TemplateServiceProvider.php:735
+#: app/Providers/TemplateServiceProvider.php:1456
 #: app/Support/functions.php:472
 #: templates/search-bar.php:49
 msgid "December"
 msgstr "ডিসেম্বর"
 
-#: app/Providers/TemplateServiceProvider.php:747
+#: app/Providers/TemplateServiceProvider.php:737
 msgid "Sold out"
 msgstr "ভর্তি"
 
 #. translators: %d: seats left
-#: app/Providers/TemplateServiceProvider.php:749
+#: app/Providers/TemplateServiceProvider.php:739
 #, php-format
 msgid "%d left"
 msgstr "%d বাকি"
 
 #. translators: %d: number of tours
-#: app/Providers/TemplateServiceProvider.php:752
+#: app/Providers/TemplateServiceProvider.php:742
 #, php-format
 msgid "%d tours open"
 msgstr "%d টি ট্যুর খালি"
 
 #. translators: %d: number of hotels
-#: app/Providers/TemplateServiceProvider.php:754
+#: app/Providers/TemplateServiceProvider.php:744
 #, php-format
 msgid "%d hotels open"
 msgstr "%d টি হোটেল খালি"
 
 #. translators: 1: number of tours, 2: date, 3: number of travelers
-#: app/Providers/TemplateServiceProvider.php:1478
+#: app/Providers/TemplateServiceProvider.php:1468
 #, php-format
 msgid "%1$d tour is open on %2$s for %3$d travelers."
 msgid_plural "%1$d tours are open on %2$s for %3$d travelers."
@@ -4537,7 +4548,7 @@ msgstr[0] "%2$s তারিখে %3$d জন ভ্রমণকারীর �
 msgstr[1] "%2$s তারিখে %3$d জন ভ্রমণকারীর জন্য %1$d টি ট্যুর খালি।"
 
 #. translators: 1: number of tours, 2: date, 3: number of travelers
-#: app/Providers/TemplateServiceProvider.php:1477
+#: app/Providers/TemplateServiceProvider.php:1467
 #, php-format
 msgid "%1$d tour is open on %2$s for %3$d traveler."
 msgid_plural "%1$d tours are open on %2$s for %3$d traveler."
@@ -4545,7 +4556,7 @@ msgstr[0] "%2$s তারিখে %3$d জন ভ্রমণকারীর �
 msgstr[1] "%2$s তারিখে %3$d জন ভ্রমণকারীর জন্য %1$d টি ট্যুর খালি।"
 
 #. translators: %d: number of tours
-#: app/Providers/TemplateServiceProvider.php:1471
+#: app/Providers/TemplateServiceProvider.php:1461
 #, php-format
 msgid "%d tour"
 msgid_plural "%d tours"
@@ -4553,7 +4564,7 @@ msgstr[0] "%d টি ট্যুর"
 msgstr[1] "%d টি ট্যুর"
 
 #. translators: %d: number of hotels
-#: app/Providers/TemplateServiceProvider.php:1472
+#: app/Providers/TemplateServiceProvider.php:1462
 #, php-format
 msgid "%d hotel"
 msgid_plural "%d hotels"
@@ -4561,64 +4572,64 @@ msgstr[0] "%d টি হোটেল"
 msgstr[1] "%d টি হোটেল"
 
 #. translators: 1: tour count text, 2: hotel count text, 3: date, 4: number of travelers
-#: app/Providers/TemplateServiceProvider.php:1474
+#: app/Providers/TemplateServiceProvider.php:1464
 #, php-format
 msgid "%1$s and %2$s are open on %3$s for %4$d travelers."
 msgstr "%3$s তারিখে %4$d জন ভ্রমণকারীর জন্য %1$s ও %2$s খালি।"
 
 #. translators: 1: hotel count text, 2: date, 3: number of travelers
-#: app/Providers/TemplateServiceProvider.php:1481
+#: app/Providers/TemplateServiceProvider.php:1471
 #, php-format
 msgid "%1$s is open on %2$s for %3$d travelers."
 msgid_plural "%1$s are open on %2$s for %3$d travelers."
 msgstr[0] "%2$s তারিখে %3$d জন ভ্রমণকারীর জন্য %1$s খালি।"
 msgstr[1] "%2$s তারিখে %3$d জন ভ্রমণকারীর জন্য %1$s খালি।"
 
-#: app/Providers/TemplateServiceProvider.php:750
+#: app/Providers/TemplateServiceProvider.php:740
 #: templates/search-bar.php:42
 msgid "Any day"
 msgstr "যেকোনো দিন"
 
 #. translators: %s: destination
-#: app/Providers/TemplateServiceProvider.php:1486
+#: app/Providers/TemplateServiceProvider.php:1476
 #, php-format
 msgid "Destination: %s"
 msgstr "গন্তব্য: %s"
 
-#: app/Providers/TemplateServiceProvider.php:755
+#: app/Providers/TemplateServiceProvider.php:745
 #: templates/search-bar.php:88
 msgid "Each date shows open tours, then open hotels."
 msgstr "প্রতিটি তারিখে আগে খালি ট্যুর, তারপর খালি হোটেল দেখায়।"
 
-#: app/Providers/TemplateServiceProvider.php:1483
+#: app/Providers/TemplateServiceProvider.php:1473
 msgid "No tours or hotels are open on that day. Try another date."
 msgstr "এই দিনে কোনো ট্যুর বা হোটেল খালি নেই। অন্য তারিখ বেছে নিন।"
 
 #. translators: %s: destination
-#: app/Providers/TemplateServiceProvider.php:1492
+#: app/Providers/TemplateServiceProvider.php:1482
 #, php-format
 msgid "Tours in %s."
 msgstr "%s-এর ট্যুর।"
 
 #. translators: %s: destination
-#: app/Providers/TemplateServiceProvider.php:1491
+#: app/Providers/TemplateServiceProvider.php:1481
 #, php-format
 msgid "Tours and hotels in %s."
 msgstr "%s-এ ট্যুর ও হোটেল।"
 
-#: app/Providers/TemplateServiceProvider.php:756
+#: app/Providers/TemplateServiceProvider.php:746
 msgid "Loading dates..."
 msgstr "তারিখ আসছে..."
 
-#: app/Providers/TemplateServiceProvider.php:757
+#: app/Providers/TemplateServiceProvider.php:747
 msgid "Now choose a check-out date."
 msgstr "এখন চেক-আউটের তারিখ বেছে নিন।"
 
-#: app/Providers/TemplateServiceProvider.php:758
+#: app/Providers/TemplateServiceProvider.php:748
 msgid "Those nights are not fully open. Choose another check-out."
 msgstr "এই রাতগুলো পুরো খালি নেই। অন্য চেক-আউট বেছে নিন।"
 
-#: app/Providers/TemplateServiceProvider.php:699
+#: app/Providers/TemplateServiceProvider.php:689
 msgid "Calculating the price..."
 msgstr "হিসাব হচ্ছে..."
 
@@ -4914,36 +4925,36 @@ msgstr "অপরিশোধিত"
 msgid "Partial"
 msgstr "আংশিক"
 
-#: app/Providers/TemplateServiceProvider.php:1109
-#: app/Providers/TemplateServiceProvider.php:1612
+#: app/Providers/TemplateServiceProvider.php:1099
+#: app/Providers/TemplateServiceProvider.php:1602
 msgid "Tours you can book"
 msgstr "যে ট্যুর এখন বুক করা যায়"
 
-#: app/Providers/TemplateServiceProvider.php:1110
-#: app/Providers/TemplateServiceProvider.php:1279
-#: app/Providers/TemplateServiceProvider.php:1613
+#: app/Providers/TemplateServiceProvider.php:1100
+#: app/Providers/TemplateServiceProvider.php:1269
+#: app/Providers/TemplateServiceProvider.php:1603
 msgid "See all tours"
 msgstr "সব ট্যুর দেখুন"
 
-#: app/Providers/TemplateServiceProvider.php:1154
-#: app/Providers/TemplateServiceProvider.php:1700
+#: app/Providers/TemplateServiceProvider.php:1144
+#: app/Providers/TemplateServiceProvider.php:1690
 msgid "Places to stay"
 msgstr "থাকার জায়গা"
 
-#: app/Providers/TemplateServiceProvider.php:1155
-#: app/Providers/TemplateServiceProvider.php:1280
-#: app/Providers/TemplateServiceProvider.php:1701
+#: app/Providers/TemplateServiceProvider.php:1145
+#: app/Providers/TemplateServiceProvider.php:1270
+#: app/Providers/TemplateServiceProvider.php:1691
 msgid "See all hotels"
 msgstr "সব হোটেল দেখুন"
 
 #. translators: %s: destination name
-#: app/Providers/TemplateServiceProvider.php:1270
+#: app/Providers/TemplateServiceProvider.php:1260
 #, php-format
 msgid "More tours in %s"
 msgstr "%s-এ আরও ট্যুর"
 
 #. translators: %s: destination name
-#: app/Providers/TemplateServiceProvider.php:1275
+#: app/Providers/TemplateServiceProvider.php:1265
 #, php-format
 msgid "Places to stay in %s"
 msgstr "%s-এ থাকার জায়গা"
@@ -5469,15 +5480,15 @@ msgstr "সাইটের হোমপেজ ও ফুটারকে এক�
 msgid "Adds the search bar, destinations, open tours and hotels to the homepage and hides the latest-posts list there. In the footer it shows a short tagline when yours is empty, replaces the default theme credit with your site name, and fills empty theme placeholder menus with booking links. Menus and footer text you have set yourself are kept. Leave this off if your theme already has its own homepage."
 msgstr "হোমপেজে সার্চ বার, গন্তব্য, খোলা ট্যুর ও হোটেল যোগ করে এবং সেখানে সাম্প্রতিক পোস্টের তালিকা লুকিয়ে রাখে। ফুটারে আপনার ট্যাগলাইন খালি থাকলে একটি ছোট ট্যাগলাইন দেখায়, থিমের ডিফল্ট ক্রেডিটের বদলে আপনার সাইটের নাম বসায় এবং থিমের খালি প্লেসহোল্ডার মেনুতে বুকিংয়ের লিংক যোগ করে। আপনি নিজে যে মেনু ও ফুটার লেখা সেট করেছেন সেগুলো অপরিবর্তিত থাকে। আপনার থিমে আগে থেকেই নিজস্ব হোমপেজ থাকলে এটি বন্ধ রাখুন।"
 
-#: app/Admin/SetupWizard.php:754
+#: app/Admin/SetupWizard.php:775
 msgid "Failed to import demo data. Please check logs."
 msgstr "ডেমো ডেটা ইমপোর্ট করা যায়নি। অনুগ্রহ করে লগ দেখুন।"
 
-#: app/Blocks/BlockManager.php:213
+#: app/Blocks/BlockManager.php:217
 msgid "Readscope My Bookings Portal"
 msgstr "Readscope Booking আমার বুকিং পোর্টাল"
 
-#: app/Blocks/BlockManager.php:216
+#: app/Blocks/BlockManager.php:220
 msgid "Display traveler dashboard with upcoming trips, completed itineraries, and self-management actions."
 msgstr "আসন্ন ট্রিপ, সম্পন্ন ভ্রমণসূচি এবং নিজে পরিচালনার অপশনসহ ভ্রমণকারী ড্যাশবোর্ড দেখায়।"
 
@@ -5495,7 +5506,7 @@ msgstr "একটি বৈধ প্রকাশিত আইটেম আই�
 msgid "Failed to compute pricing quote."
 msgstr "মূল্যের হিসাব করা যায়নি।"
 
-#: app/Database/Seeder.php:688
+#: app/Database/Seeder.php:691
 msgid "Failed to insert demo item. Aborted and rolled back."
 msgstr "ডেমো আইটেম যোগ করা যায়নি। প্রক্রিয়া বন্ধ করে আগের অবস্থায় ফেরানো হয়েছে।"
 
@@ -5659,57 +5670,57 @@ msgctxt "taxonomy singular name"
 msgid "Feature"
 msgstr "ফিচার"
 
-#: app/Providers/AdminServiceProvider.php:515
+#: app/Providers/AdminServiceProvider.php:533
 msgid "Too many attempts. Please try again later."
 msgstr "অনেকবার চেষ্টা করা হয়েছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।"
 
-#: app/Providers/AdminServiceProvider.php:524
+#: app/Providers/AdminServiceProvider.php:542
 msgid "Email confirmation"
 msgstr "ইমেইল নিশ্চিতকরণ"
 
-#: app/Providers/AdminServiceProvider.php:571
+#: app/Providers/AdminServiceProvider.php:589
 msgid "Failed to import sample demo data. Please check server logs."
 msgstr "স্যাম্পল ডেমো ডেটা ইমপোর্ট করা যায়নি। অনুগ্রহ করে সার্ভার লগ দেখুন।"
 
-#: app/Providers/AdminServiceProvider.php:577
+#: app/Providers/AdminServiceProvider.php:595
 msgid "Demo content is already imported."
 msgstr "ডেমো কনটেন্ট আগেই ইমপোর্ট করা হয়েছে।"
 
-#: app/Providers/AdminServiceProvider.php:643
+#: app/Providers/AdminServiceProvider.php:661
 msgid "Could not revoke the links for this booking."
 msgstr "এই বুকিংয়ের লিংকগুলো বাতিল করা যায়নি।"
 
-#: app/Providers/AdminServiceProvider.php:647
+#: app/Providers/AdminServiceProvider.php:665
 msgid "Previously shared voucher links no longer work. New links are generated automatically."
 msgstr "আগে শেয়ার করা ভাউচার লিংক আর কাজ করবে না। নতুন লিংক স্বয়ংক্রিয়ভাবে তৈরি হবে।"
 
-#: app/Providers/AdminServiceProvider.php:1048
+#: app/Providers/AdminServiceProvider.php:1066
 msgid "Access denied. Invalid calendar security token."
 msgstr "প্রবেশাধিকার নেই। ক্যালেন্ডারের সিকিউরিটি টোকেন অবৈধ।"
 
-#: app/Providers/AdminServiceProvider.php:1053
+#: app/Providers/AdminServiceProvider.php:1071
 msgid "Could not generate calendar file."
 msgstr "ক্যালেন্ডার ফাইল তৈরি করা যায়নি।"
 
-#: app/Providers/AdminServiceProvider.php:1111
+#: app/Providers/AdminServiceProvider.php:1129
 #: app/Services/InventoryService.php:748
 msgid "Invalid item ID."
 msgstr "অবৈধ আইটেম আইডি।"
 
-#: app/Providers/AdminServiceProvider.php:1150
+#: app/Providers/AdminServiceProvider.php:1168
 msgid "Please provide a valid item ID and date."
 msgstr "অনুগ্রহ করে একটি বৈধ আইটেম আইডি ও তারিখ দিন।"
 
 #: app/Admin/ScriptTexts.php:95
-#: app/Providers/AdminServiceProvider.php:1187
+#: app/Providers/AdminServiceProvider.php:1205
 msgid "Failed to update availability."
 msgstr "অ্যাভেইলেবিলিটি আপডেট করা যায়নি।"
 
-#: app/Providers/AdminServiceProvider.php:1246
+#: app/Providers/AdminServiceProvider.php:1264
 msgid "Unauthorized permission to record payments."
 msgstr "পেমেন্ট রেকর্ড করার অনুমতি নেই।"
 
-#: app/Providers/AdminServiceProvider.php:1284
+#: app/Providers/AdminServiceProvider.php:1302
 msgid "Security verification failed. Please refresh the page."
 msgstr "নিরাপত্তা যাচাই ব্যর্থ হয়েছে। অনুগ্রহ করে পেজটি রিফ্রেশ করুন।"
 
@@ -5736,7 +5747,7 @@ msgid "%d date(s) selected"
 msgstr "%d টি তারিখ নির্বাচিত"
 
 #: app/Providers/MetaBoxServiceProvider.php:158
-#: app/Providers/TemplateServiceProvider.php:708
+#: app/Providers/TemplateServiceProvider.php:698
 #: views/admin/metaboxes/availability-metabox.php:67
 msgid "Available"
 msgstr "খালি"
@@ -6508,7 +6519,7 @@ msgstr "২ বছরের নিচে (বিনামূল্যে)"
 msgid "Under 2"
 msgstr "২ বছরের নিচে"
 
-#: app/Providers/TemplateServiceProvider.php:707
+#: app/Providers/TemplateServiceProvider.php:697
 #: templates/booking-panel.php:177
 msgid "Discount"
 msgstr "ছাড়"
@@ -7036,8 +7047,8 @@ msgid "Delete"
 msgstr "মুছুন"
 
 #: app/Admin/ActivityLogPage.php:47
-#: app/Providers/AdminServiceProvider.php:221
-#: app/Providers/AdminServiceProvider.php:222
+#: app/Providers/AdminServiceProvider.php:227
+#: app/Providers/AdminServiceProvider.php:228
 msgid "Activity Log"
 msgstr "কার্যকলাপের লগ"
 
@@ -7381,78 +7392,78 @@ msgstr "আমার বুকিং: অতিথি হিসেবে কর�
 msgid "Show bookings made as a guest to the account with the same email address"
 msgstr "অতিথি হিসেবে করা বুকিং একই ইমেইলের অ্যাকাউন্টে দেখান"
 
-#: app/Admin/SetupWizard.php:56
-#: app/Providers/TemplateServiceProvider.php:714
+#: app/Admin/SetupWizard.php:61
+#: app/Providers/TemplateServiceProvider.php:704
 #: templates/thank-you.php:41
 msgid "Connection problem. Please try again."
 msgstr "সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।"
 
-#: app/Admin/SetupWizard.php:502
+#: app/Admin/SetupWizard.php:523
 msgid "Please enter your business name and a valid email address."
 msgstr "আপনার ব্যবসার নাম ও একটি সঠিক ইমেইল ঠিকানা লিখুন।"
 
-#: app/Admin/SetupWizard.php:639
+#: app/Admin/SetupWizard.php:660
 msgid "Tours & Trips"
 msgstr "ট্যুর ও ভ্রমণ"
 
-#: app/Admin/SetupWizard.php:644
+#: app/Admin/SetupWizard.php:665
 msgid "Hotels & Accommodations"
 msgstr "হোটেল ও থাকার ব্যবস্থা"
 
-#: app/Admin/SetupWizard.php:649
+#: app/Admin/SetupWizard.php:670
 msgid "Search Trips & Stays"
 msgstr "ট্যুর ও হোটেল খুঁজুন"
 
-#: app/Admin/SetupWizard.php:659
+#: app/Admin/SetupWizard.php:680
 msgid "My Wishlist"
 msgstr "আমার পছন্দের তালিকা"
 
-#: app/Admin/SetupWizard.php:664
+#: app/Admin/SetupWizard.php:685
 msgid "Booking Confirmation"
 msgstr "বুকিং নিশ্চিতকরণ"
 
-#: app/Admin/SetupWizard.php:669
+#: app/Admin/SetupWizard.php:690
 msgid "My Bookings"
 msgstr "আমার বুকিং"
 
-#: app/Blocks/BlockManager.php:51
+#: app/Blocks/BlockManager.php:54
 msgid "Number of items"
 msgstr "কয়টি দেখাবে"
 
-#: app/Blocks/BlockManager.php:53
+#: app/Blocks/BlockManager.php:56
 msgid "Destination slug (empty for all)"
 msgstr "গন্তব্যের স্লাগ (সবগুলোর জন্য খালি রাখুন)"
 
-#: app/Blocks/BlockManager.php:54
+#: app/Blocks/BlockManager.php:57
 msgid "Activity slug (empty for all)"
 msgstr "কার্যকলাপের স্লাগ (সবগুলোর জন্য খালি রাখুন)"
 
-#: app/Blocks/BlockManager.php:55
+#: app/Blocks/BlockManager.php:58
 msgid "Show"
 msgstr "দেখান"
 
-#: app/Blocks/BlockManager.php:58
+#: app/Blocks/BlockManager.php:61
 msgid "Tour or room ID (0 for the current page)"
 msgstr "ট্যুর বা রুমের আইডি (বর্তমান পেজের জন্য ০)"
 
-#: app/Blocks/BlockManager.php:59
+#: app/Blocks/BlockManager.php:63
 msgid "Item type"
 msgstr "ধরন"
 
-#: app/Blocks/BlockManager.php:62
+#: app/Blocks/BlockManager.php:66
 msgid "Bookings per page"
 msgstr "প্রতি পেজে বুকিং"
 
-#: app/Blocks/BlockManager.php:63
+#: app/Blocks/BlockManager.php:67
 msgid "Show the summary boxes"
 msgstr "সারসংক্ষেপের বক্স দেখান"
 
-#: app/Blocks/BlockManager.php:64
+#: app/Blocks/BlockManager.php:68
 msgid "Nothing to preview here. The block shows its content on the live page."
 msgstr "এখানে প্রিভিউ নেই। মূল পেজে ব্লকটির বিষয়বস্তু দেখা যাবে।"
 
 #. translators: 1: Tours count, 2: Hotels count, 3: Rooms count
-#: app/Database/Seeder.php:752
+#: app/Database/Seeder.php:755
 #, php-format
 msgid "Demo content imported: %1$d tours, %2$d hotels, %3$d rooms."
 msgstr "নমুনা তথ্য ইমপোর্ট হয়েছে: %1$dটি ট্যুর, %2$dটি হোটেল, %3$dটি রুম।"
@@ -7473,63 +7484,63 @@ msgstr "এখনই আবার চেষ্টা করুন"
 msgid "You do not have permission to do this."
 msgstr "এটি করার অনুমতি আপনার নেই।"
 
-#: app/Providers/TemplateServiceProvider.php:700
+#: app/Providers/TemplateServiceProvider.php:690
 msgid "Saved"
 msgstr "সংরক্ষিত"
 
-#: app/Providers/TemplateServiceProvider.php:702
+#: app/Providers/TemplateServiceProvider.php:692
 msgid "Choose your travel dates before applying a code."
 msgstr "কোড ব্যবহারের আগে ভ্রমণের তারিখ বেছে নিন।"
 
 #. translators: 1: price per night, 2: number of rooms, 3: number of nights
-#: app/Providers/TemplateServiceProvider.php:704
+#: app/Providers/TemplateServiceProvider.php:694
 #, php-format
 msgid "%1$s × %2$s room(s) × %3$s night(s)"
 msgstr "%1$s × %2$sটি রুম × %3$s রাত"
 
 #. translators: 1: price per person, 2: number of guests
-#: app/Providers/TemplateServiceProvider.php:706
+#: app/Providers/TemplateServiceProvider.php:696
 #, php-format
 msgid "%1$s × %2$s guest(s)"
 msgstr "%1$s × %2$s জন"
 
-#: app/Providers/TemplateServiceProvider.php:709
+#: app/Providers/TemplateServiceProvider.php:699
 msgid "Sold out or unavailable"
 msgstr "খালি নেই"
 
-#: app/Providers/TemplateServiceProvider.php:710
+#: app/Providers/TemplateServiceProvider.php:700
 msgid "Booking is not available right now. Please contact us."
 msgstr "এই মুহূর্তে বুকিং করা যাচ্ছে না। আমাদের সঙ্গে যোগাযোগ করুন।"
 
-#: app/Providers/TemplateServiceProvider.php:711
+#: app/Providers/TemplateServiceProvider.php:701
 msgid "Processing your booking..."
 msgstr "আপনার বুকিং প্রক্রিয়া হচ্ছে..."
 
-#: app/Providers/TemplateServiceProvider.php:712
+#: app/Providers/TemplateServiceProvider.php:702
 msgid "Your booking has been received."
 msgstr "আপনার বুকিং পাওয়া গেছে।"
 
-#: app/Providers/TemplateServiceProvider.php:713
+#: app/Providers/TemplateServiceProvider.php:703
 msgid "Please check your details and try again."
 msgstr "তথ্যগুলো দেখে আবার চেষ্টা করুন।"
 
-#: app/Providers/TemplateServiceProvider.php:715
+#: app/Providers/TemplateServiceProvider.php:705
 msgid "Sending your inquiry..."
 msgstr "আপনার জিজ্ঞাসা পাঠানো হচ্ছে..."
 
-#: app/Providers/TemplateServiceProvider.php:716
+#: app/Providers/TemplateServiceProvider.php:706
 msgid "Inquiry sent successfully!"
 msgstr "জিজ্ঞাসা পাঠানো হয়েছে!"
 
-#: app/Providers/TemplateServiceProvider.php:717
+#: app/Providers/TemplateServiceProvider.php:707
 msgid "Your inquiry could not be sent. Please try again."
 msgstr "আপনার জিজ্ঞাসা পাঠানো যায়নি। আবার চেষ্টা করুন।"
 
-#: app/Providers/TemplateServiceProvider.php:719
+#: app/Providers/TemplateServiceProvider.php:709
 msgid "Previous"
 msgstr "আগের"
 
-#: app/Providers/TemplateServiceProvider.php:721
+#: app/Providers/TemplateServiceProvider.php:711
 msgid "Next"
 msgstr "পরের"
 
@@ -7803,7 +7814,7 @@ msgid "Your Business"
 msgstr "আপনার ব্যবসা"
 
 #: app/Admin/SettingsPage.php:401
-#: app/Admin/SetupWizard.php:145
+#: app/Admin/SetupWizard.php:151
 msgid "What you sell"
 msgstr "কী বিক্রি করেন"
 
@@ -7888,7 +7899,7 @@ msgid "Add"
 msgstr "যোগ করুন"
 
 #: app/Admin/SetupGuide.php:154
-#: app/Admin/SetupWizard.php:420
+#: app/Admin/SetupWizard.php:440
 msgid "Make a test booking"
 msgstr "একটি পরীক্ষামূলক বুকিং করুন"
 
@@ -7914,461 +7925,462 @@ msgstr "লুকান"
 msgid "done"
 msgstr "শেষ"
 
-#: app/Admin/SetupWizard.php:54
+#: app/Admin/SetupWizard.php:58
+#: app/Admin/TemplatesPage.php:45
 msgid "Adding sample tours and photos. This can take a minute..."
 msgstr "নমুনা ট্যুর ও ছবি যোগ হচ্ছে। এক মিনিটের মতো লাগতে পারে..."
 
-#: app/Admin/SetupWizard.php:55
+#: app/Admin/SetupWizard.php:60
 msgid "This step could not be saved. Please try again."
 msgstr "এই ধাপটি সেভ করা যায়নি। আবার চেষ্টা করুন।"
 
-#: app/Admin/SetupWizard.php:57
-#: app/Admin/SetupWizard.php:380
+#: app/Admin/SetupWizard.php:62
+#: app/Admin/SetupWizard.php:400
 msgid "Choose a photo"
 msgstr "একটি ছবি বেছে নিন"
 
-#: app/Admin/SetupWizard.php:58
+#: app/Admin/SetupWizard.php:63
 msgid "Use this photo"
 msgstr "এই ছবিটি নিন"
 
-#: app/Admin/SetupWizard.php:72
+#: app/Admin/SetupWizard.php:77
 msgid "Australia"
 msgstr "অস্ট্রেলিয়া"
 
-#: app/Admin/SetupWizard.php:73
+#: app/Admin/SetupWizard.php:78
 msgid "Austria"
 msgstr "অস্ট্রিয়া"
 
-#: app/Admin/SetupWizard.php:74
+#: app/Admin/SetupWizard.php:79
 msgid "Bangladesh"
 msgstr "বাংলাদেশ"
 
-#: app/Admin/SetupWizard.php:75
+#: app/Admin/SetupWizard.php:80
 msgid "Belgium"
 msgstr "বেলজিয়াম"
 
-#: app/Admin/SetupWizard.php:76
+#: app/Admin/SetupWizard.php:81
 msgid "Canada"
 msgstr "কানাডা"
 
-#: app/Admin/SetupWizard.php:77
+#: app/Admin/SetupWizard.php:82
 msgid "Finland"
 msgstr "ফিনল্যান্ড"
 
-#: app/Admin/SetupWizard.php:78
+#: app/Admin/SetupWizard.php:83
 msgid "France"
 msgstr "ফ্রান্স"
 
-#: app/Admin/SetupWizard.php:79
+#: app/Admin/SetupWizard.php:84
 msgid "Germany"
 msgstr "জার্মানি"
 
-#: app/Admin/SetupWizard.php:80
+#: app/Admin/SetupWizard.php:85
 msgid "Greece"
 msgstr "গ্রিস"
 
-#: app/Admin/SetupWizard.php:81
+#: app/Admin/SetupWizard.php:86
 msgid "India"
 msgstr "ভারত"
 
-#: app/Admin/SetupWizard.php:82
+#: app/Admin/SetupWizard.php:87
 msgid "Ireland"
 msgstr "আয়ারল্যান্ড"
 
-#: app/Admin/SetupWizard.php:83
+#: app/Admin/SetupWizard.php:88
 msgid "Italy"
 msgstr "ইতালি"
 
-#: app/Admin/SetupWizard.php:84
+#: app/Admin/SetupWizard.php:89
 msgid "Netherlands"
 msgstr "নেদারল্যান্ডস"
 
-#: app/Admin/SetupWizard.php:85
+#: app/Admin/SetupWizard.php:90
 msgid "Portugal"
 msgstr "পর্তুগাল"
 
-#: app/Admin/SetupWizard.php:86
+#: app/Admin/SetupWizard.php:91
 msgid "Spain"
 msgstr "স্পেন"
 
-#: app/Admin/SetupWizard.php:87
+#: app/Admin/SetupWizard.php:92
 msgid "United Arab Emirates"
 msgstr "সংযুক্ত আরব আমিরাত"
 
-#: app/Admin/SetupWizard.php:88
+#: app/Admin/SetupWizard.php:93
 msgid "United Kingdom"
 msgstr "যুক্তরাজ্য"
 
-#: app/Admin/SetupWizard.php:89
+#: app/Admin/SetupWizard.php:94
 msgid "United States"
 msgstr "যুক্তরাষ্ট্র"
 
-#: app/Admin/SetupWizard.php:146
-#: app/Admin/SetupWizard.php:213
+#: app/Admin/SetupWizard.php:152
+#: app/Admin/SetupWizard.php:220
 msgid "Your business"
 msgstr "আপনার ব্যবসা"
 
-#: app/Admin/SetupWizard.php:147
-#: app/Admin/SetupWizard.php:276
+#: app/Admin/SetupWizard.php:153
+#: app/Admin/SetupWizard.php:283
 msgid "Look & pages"
 msgstr "রং ও পেজ"
 
-#: app/Admin/SetupWizard.php:149
+#: app/Admin/SetupWizard.php:155
 msgid "First listing"
 msgstr "প্রথম ট্যুর বা রুম"
 
-#: app/Admin/SetupWizard.php:152
-#: app/Admin/SetupWizard.php:165
-#: app/Blocks/BlockManager.php:56
+#: app/Admin/SetupWizard.php:158
+#: app/Admin/SetupWizard.php:172
+#: app/Blocks/BlockManager.php:59
+#: app/Templates/Designs/Design.php:62
 msgid "Tours"
 msgstr "ট্যুর"
 
-#: app/Admin/SetupWizard.php:152
+#: app/Admin/SetupWizard.php:158
 msgid "Day trips, packages and activities"
 msgstr "একদিনের ট্রিপ, প্যাকেজ ও অ্যাক্টিভিটি"
 
-#: app/Admin/SetupWizard.php:153
+#: app/Admin/SetupWizard.php:159
 msgid "Hotels & rooms"
 msgstr "হোটেল ও রুম"
 
-#: app/Admin/SetupWizard.php:153
+#: app/Admin/SetupWizard.php:159
 msgid "Hotels, resorts, cottages and homestays"
 msgstr "হোটেল, রিসোর্ট, কটেজ ও হোমস্টে"
 
-#: app/Admin/SetupWizard.php:154
+#: app/Admin/SetupWizard.php:160
 msgid "Both"
 msgstr "দুটোই"
 
-#: app/Admin/SetupWizard.php:154
+#: app/Admin/SetupWizard.php:160
 msgid "Tours and places to stay"
 msgstr "ট্যুর ও থাকার জায়গা"
 
-#: app/Admin/SetupWizard.php:157
+#: app/Admin/SetupWizard.php:163
 msgid "Teal"
 msgstr "টিল"
 
-#: app/Admin/SetupWizard.php:158
+#: app/Admin/SetupWizard.php:164
 msgid "Ocean"
 msgstr "সাগর"
 
-#: app/Admin/SetupWizard.php:159
+#: app/Admin/SetupWizard.php:165
 msgid "Forest"
 msgstr "বন"
 
-#: app/Admin/SetupWizard.php:160
+#: app/Admin/SetupWizard.php:166
 msgid "Sunset"
 msgstr "সূর্যাস্ত"
 
-#: app/Admin/SetupWizard.php:161
+#: app/Admin/SetupWizard.php:167
 msgid "Berry"
 msgstr "বেরি"
 
-#: app/Admin/SetupWizard.php:166
-#: app/Blocks/BlockManager.php:57
+#: app/Admin/SetupWizard.php:173
+#: app/Blocks/BlockManager.php:60
 msgid "Hotels"
 msgstr "হোটেল"
 
-#: app/Admin/SetupWizard.php:167
+#: app/Admin/SetupWizard.php:174
 msgid "Search with filters"
 msgstr "ফিল্টারসহ খোঁজা"
 
-#: app/Admin/SetupWizard.php:168
+#: app/Admin/SetupWizard.php:175
 msgid "Track my booking"
 msgstr "আমার বুকিংয়ের অবস্থা"
 
-#: app/Admin/SetupWizard.php:169
+#: app/Admin/SetupWizard.php:176
 msgid "Booking confirmation"
 msgstr "বুকিং নিশ্চিতকরণ"
 
-#: app/Admin/SetupWizard.php:170
+#: app/Admin/SetupWizard.php:177
+#: app/Templates/Designs/Design.php:67
+#: app/Templates/Designs/Design.php:298
 msgid "My bookings"
 msgstr "আমার বুকিং"
 
-#: app/Admin/SetupWizard.php:171
+#: app/Admin/SetupWizard.php:178
 msgid "Wishlist"
 msgstr "পছন্দের তালিকা"
 
-#: app/Admin/SetupWizard.php:177
+#: app/Admin/SetupWizard.php:184
 msgid "Set up your booking website"
 msgstr "আপনার বুকিং ওয়েবসাইট সাজিয়ে নিন"
 
-#: app/Admin/SetupWizard.php:178
+#: app/Admin/SetupWizard.php:185
 msgid "Five short steps. You can change everything later in Settings."
 msgstr "পাঁচটি ছোট ধাপ। পরে সেটিংস থেকে সবই বদলানো যাবে।"
 
-#: app/Admin/SetupWizard.php:194
+#: app/Admin/SetupWizard.php:201
 msgid "What do you sell?"
 msgstr "আপনি কী বিক্রি করেন?"
 
-#: app/Admin/SetupWizard.php:195
+#: app/Admin/SetupWizard.php:202
 msgid "Menus you do not need are hidden."
 msgstr "যে মেনু লাগবে না তা লুকানো থাকবে।"
 
-#: app/Admin/SetupWizard.php:207
-#: app/Admin/SetupWizard.php:270
-#: app/Admin/SetupWizard.php:364
+#: app/Admin/SetupWizard.php:214
+#: app/Admin/SetupWizard.php:277
+#: app/Admin/SetupWizard.php:384
 msgid "Continue"
 msgstr "এগিয়ে যান"
 
-#: app/Admin/SetupWizard.php:214
+#: app/Admin/SetupWizard.php:221
 msgid "Shown to travelers in booking emails."
 msgstr "বুকিং ইমেইলে ভ্রমণকারীরা এগুলো দেখবেন।"
 
-#: app/Admin/SetupWizard.php:217
+#: app/Admin/SetupWizard.php:224
 msgid "Business name"
 msgstr "ব্যবসার নাম"
 
-#: app/Admin/SetupWizard.php:222
+#: app/Admin/SetupWizard.php:229
 msgid "Email for new bookings"
 msgstr "নতুন বুকিংয়ের খবর যে ইমেইলে আসবে"
 
-#: app/Admin/SetupWizard.php:226
+#: app/Admin/SetupWizard.php:233
+#: templates/contact-form.php:29
 msgid "Phone (optional)"
 msgstr "ফোন (না দিলেও চলবে)"
 
-#: app/Admin/SetupWizard.php:232
+#: app/Admin/SetupWizard.php:239
 msgid "Country"
 msgstr "দেশ"
 
-#: app/Admin/SetupWizard.php:234
+#: app/Admin/SetupWizard.php:241
 msgid "Another country"
 msgstr "অন্য দেশ"
 
-#: app/Admin/SetupWizard.php:253
+#: app/Admin/SetupWizard.php:260
 msgid "Prices look like"
 msgstr "দাম দেখাবে এভাবে:"
 
-#: app/Admin/SetupWizard.php:253
+#: app/Admin/SetupWizard.php:260
 msgid "Change"
 msgstr "বদলান"
 
-#: app/Admin/SetupWizard.php:256
+#: app/Admin/SetupWizard.php:263
 msgid "Currency symbol"
 msgstr "মুদ্রার চিহ্ন"
 
-#: app/Admin/SetupWizard.php:260
+#: app/Admin/SetupWizard.php:267
 msgid "Symbol position"
 msgstr "চিহ্নের অবস্থান"
 
-#: app/Admin/SetupWizard.php:262
+#: app/Admin/SetupWizard.php:269
 msgid "Before the amount"
 msgstr "টাকার অঙ্কের আগে"
 
-#: app/Admin/SetupWizard.php:263
+#: app/Admin/SetupWizard.php:270
 msgid "After the amount"
 msgstr "টাকার অঙ্কের পরে"
 
-#: app/Admin/SetupWizard.php:264
+#: app/Admin/SetupWizard.php:271
 msgid "Before the amount, with a space"
 msgstr "অঙ্কের আগে, মাঝে ফাঁকা"
 
-#: app/Admin/SetupWizard.php:265
+#: app/Admin/SetupWizard.php:272
 msgid "After the amount, with a space"
 msgstr "অঙ্কের পরে, মাঝে ফাঁকা"
 
-#: app/Admin/SetupWizard.php:277
-msgid "Pick a colour for buttons and links. Your theme keeps its own design."
-msgstr "বাটন ও লিংকের রং বেছে নিন। থিমের ডিজাইন আগের মতোই থাকবে।"
-
-#: app/Admin/SetupWizard.php:280
+#: app/Admin/SetupWizard.php:300
 msgid "Colour"
 msgstr "রং"
 
-#: app/Admin/SetupWizard.php:282
+#: app/Admin/SetupWizard.php:302
 msgid "Current"
 msgstr "এখনকার"
 
-#: app/Admin/SetupWizard.php:291
+#: app/Admin/SetupWizard.php:311
 msgid "Sample content is already on this site."
 msgstr "এই সাইটে নমুনা কনটেন্ট আগে থেকেই আছে।"
 
-#: app/Admin/SetupWizard.php:296
+#: app/Admin/SetupWizard.php:316
 msgid "Add sample content"
 msgstr "নমুনা কনটেন্ট যোগ করুন"
 
-#: app/Admin/SetupWizard.php:297
+#: app/Admin/SetupWizard.php:317
 msgid "Ready-made listings with descriptions, prices and day plans, so you can see how your site will look. Delete them whenever you like."
 msgstr "বর্ণনা, দাম ও দিনের পরিকল্পনাসহ তৈরি কনটেন্ট, যাতে সাইট কেমন দেখাবে বুঝতে পারেন। যখন খুশি মুছে ফেলতে পারবেন।"
 
-#: app/Admin/SetupWizard.php:304
+#: app/Admin/SetupWizard.php:324
 msgid "Turn my homepage into a travel homepage"
 msgstr "হোমপেজকে ট্রাভেল হোমপেজ বানান"
 
-#: app/Admin/SetupWizard.php:305
+#: app/Admin/SetupWizard.php:325
 msgid "Shows the search bar, destinations, tours and hotels instead of the latest posts. Leave it off if your theme already has a homepage you like."
 msgstr "সাম্প্রতিক পোস্টের বদলে সার্চ বার, গন্তব্য, ট্যুর ও হোটেল দেখায়। থিমের হোমপেজ পছন্দ হলে এটি বন্ধ রাখুন।"
 
-#: app/Admin/SetupWizard.php:311
+#: app/Admin/SetupWizard.php:331
 msgid "The pages your website needs are created for you."
 msgstr "ওয়েবসাইটের দরকারি পেজগুলো নিজে থেকেই তৈরি হবে।"
 
-#: app/Admin/SetupWizard.php:311
+#: app/Admin/SetupWizard.php:331
 msgid "Choose pages"
 msgstr "পেজ বেছে নিন"
 
-#: app/Admin/SetupWizard.php:318
+#: app/Admin/SetupWizard.php:338
 msgid "Create my pages"
 msgstr "পেজগুলো তৈরি করুন"
 
-#: app/Admin/SetupWizard.php:325
+#: app/Admin/SetupWizard.php:345
 msgid "How will travelers pay?"
 msgstr "ভ্রমণকারীরা কীভাবে টাকা দেবেন?"
 
-#: app/Admin/SetupWizard.php:326
+#: app/Admin/SetupWizard.php:346
 msgid "Travelers see this after they book."
 msgstr "বুকিং করার পর ভ্রমণকারীরা এটি দেখবেন।"
 
-#: app/Admin/SetupWizard.php:332
+#: app/Admin/SetupWizard.php:352
 msgid "Cash when they arrive"
 msgstr "পৌঁছে নগদ টাকা"
 
-#: app/Admin/SetupWizard.php:333
+#: app/Admin/SetupWizard.php:353
 msgid "Nothing to set up."
 msgstr "কিছু সেট করতে হবে না।"
 
-#: app/Admin/SetupWizard.php:340
+#: app/Admin/SetupWizard.php:360
 msgid "Bank transfer or mobile wallet"
 msgstr "ব্যাংক ট্রান্সফার বা মোবাইল ওয়ালেট"
 
-#: app/Admin/SetupWizard.php:341
+#: app/Admin/SetupWizard.php:361
 msgid "Travelers pay to your account and send you the transaction number."
 msgstr "ভ্রমণকারীরা আপনার অ্যাকাউন্টে টাকা পাঠিয়ে লেনদেন নম্বরটি জানাবেন।"
 
-#: app/Admin/SetupWizard.php:346
+#: app/Admin/SetupWizard.php:366
 msgid "Bank or wallet name"
 msgstr "ব্যাংক বা ওয়ালেটের নাম"
 
-#: app/Admin/SetupWizard.php:350
+#: app/Admin/SetupWizard.php:370
 msgid "Account holder"
 msgstr "অ্যাকাউন্টধারীর নাম"
 
-#: app/Admin/SetupWizard.php:355
+#: app/Admin/SetupWizard.php:375
 msgid "Account number"
 msgstr "অ্যাকাউন্ট নম্বর"
 
-#: app/Admin/SetupWizard.php:357
+#: app/Admin/SetupWizard.php:377
 msgid "You can fill this in later under Settings. Branch, IBAN and SWIFT are there too."
 msgstr "পরে সেটিংস থেকেও দিতে পারবেন। শাখা, IBAN ও SWIFT-ও সেখানে আছে।"
 
-#: app/Admin/SetupWizard.php:363
+#: app/Admin/SetupWizard.php:383
 msgid "Card and online payment can be added later."
 msgstr "কার্ড ও অনলাইন পেমেন্ট পরে যোগ করা যাবে।"
 
-#: app/Admin/SetupWizard.php:370
+#: app/Admin/SetupWizard.php:390
 msgid "Add your first listing"
 msgstr "প্রথম ট্যুর বা রুম যোগ করুন"
 
-#: app/Admin/SetupWizard.php:371
+#: app/Admin/SetupWizard.php:391
 msgid "Only the basics. Add the description, day plan and more photos afterwards."
 msgstr "এখন শুধু মূল তথ্য দিন। বর্ণনা, দিনের পরিকল্পনা ও আরও ছবি পরে যোগ করবেন।"
 
-#: app/Admin/SetupWizard.php:374
+#: app/Admin/SetupWizard.php:394
 msgid "A tour"
 msgstr "ট্যুর"
 
-#: app/Admin/SetupWizard.php:375
+#: app/Admin/SetupWizard.php:395
 msgid "A hotel room"
 msgstr "হোটেলের রুম"
 
-#: app/Admin/SetupWizard.php:384
+#: app/Admin/SetupWizard.php:404
 msgid "Tour name"
 msgstr "ট্যুরের নাম"
 
-#: app/Admin/SetupWizard.php:388
+#: app/Admin/SetupWizard.php:408
 msgid "Hotel name"
 msgstr "হোটেলের নাম"
 
-#: app/Admin/SetupWizard.php:392
+#: app/Admin/SetupWizard.php:412
 msgid "Room name"
 msgstr "রুমের নাম"
 
-#: app/Admin/SetupWizard.php:393
+#: app/Admin/SetupWizard.php:413
 msgid "Deluxe double room"
 msgstr "ডিলাক্স ডাবল রুম"
 
-#: app/Admin/SetupWizard.php:397
+#: app/Admin/SetupWizard.php:417
 msgid "Price per person"
 msgstr "জনপ্রতি দাম"
 
-#: app/Admin/SetupWizard.php:397
+#: app/Admin/SetupWizard.php:417
 msgid "Price per night"
 msgstr "প্রতি রাতের দাম"
 
-#: app/Admin/SetupWizard.php:401
+#: app/Admin/SetupWizard.php:421
 msgid "Days"
 msgstr "কত দিন"
 
-#: app/Admin/SetupWizard.php:405
+#: app/Admin/SetupWizard.php:425
 msgid "Guests per room"
 msgstr "রুমপ্রতি অতিথি"
 
-#: app/Admin/SetupWizard.php:411
+#: app/Admin/SetupWizard.php:431
 msgid "Publish"
 msgstr "প্রকাশ করুন"
 
-#: app/Admin/SetupWizard.php:411
+#: app/Admin/SetupWizard.php:431
 msgid "Skip for now"
 msgstr "এখন থাক"
 
-#: app/Admin/SetupWizard.php:417
+#: app/Admin/SetupWizard.php:437
 msgid "Your booking website is ready"
 msgstr "আপনার বুকিং ওয়েবসাইট তৈরি"
 
-#: app/Admin/SetupWizard.php:418
+#: app/Admin/SetupWizard.php:438
 msgid "Make a test booking to see what travelers see. You can delete it afterwards."
 msgstr "ভ্রমণকারীরা কী দেখবেন তা জানতে একটি পরীক্ষামূলক বুকিং করুন। পরে মুছে ফেলতে পারবেন।"
 
-#: app/Admin/SetupWizard.php:421
+#: app/Admin/SetupWizard.php:442
 msgid "Add details to my listing"
 msgstr "বিস্তারিত তথ্য যোগ করুন"
 
-#: app/Admin/SetupWizard.php:422
+#: app/Admin/SetupWizard.php:443
 msgid "Go to the dashboard"
 msgstr "ড্যাশবোর্ডে যান"
 
-#: app/Admin/SetupWizard.php:441
+#: app/Admin/SetupWizard.php:462
 msgid "Set up later"
 msgstr "পরে করব"
 
-#: app/Admin/SetupWizard.php:482
+#: app/Admin/SetupWizard.php:503
 msgid "Unknown step."
 msgstr "ধাপটি পাওয়া যায়নি।"
 
-#: app/Admin/SetupWizard.php:545
+#: app/Admin/SetupWizard.php:566
 msgid "Please enter a name and a price above zero."
 msgstr "নাম এবং শূন্যের বেশি দাম দিন।"
 
-#: app/Admin/SetupWizard.php:566
+#: app/Admin/SetupWizard.php:587
 msgid "Your listing could not be published. Please try again."
 msgstr "প্রকাশ করা যায়নি। আবার চেষ্টা করুন।"
 
 #. translators: 1: number of days, 2: number of nights
-#: app/Admin/SetupWizard.php:590
+#: app/Admin/SetupWizard.php:611
 #, php-format
 msgid "%1$d Days / %2$d Nights"
 msgstr "%1$d দিন / %2$d রাত"
 
-#: app/Admin/SetupWizard.php:591
+#: app/Admin/SetupWizard.php:612
 msgid "1 Day"
 msgstr "১ দিন"
 
-#: app/Blocks/BlockManager.php:60
+#: app/Blocks/BlockManager.php:64
 msgid "Tour"
 msgstr "ট্যুর"
 
-#: app/Blocks/BlockManager.php:61
+#: app/Blocks/BlockManager.php:65
 msgid "Room"
 msgstr "রুম"
 
-#: app/Providers/AdminServiceProvider.php:389
+#: app/Providers/AdminServiceProvider.php:407
 msgid "Welcome to Readscope Booking!"
 msgstr "Readscope Booking-এ স্বাগতম!"
 
-#: app/Providers/AdminServiceProvider.php:392
+#: app/Providers/AdminServiceProvider.php:410
 msgid "Five short steps and your site can take bookings. Or look around with sample content first."
 msgstr "পাঁচটি ছোট ধাপ শেষ করলেই সাইটে বুকিং নেওয়া যাবে। চাইলে আগে নমুনা কনটেন্ট দিয়ে ঘুরে দেখুন।"
 
-#: app/Providers/AdminServiceProvider.php:398
+#: app/Providers/AdminServiceProvider.php:416
 msgid "Start setup"
 msgstr "সেটআপ শুরু করুন"
 
@@ -8392,7 +8404,7 @@ msgstr "পরে সরান"
 msgid "Remove photo"
 msgstr "ছবি সরান"
 
-#: app/Providers/TemplateServiceProvider.php:720
+#: app/Providers/TemplateServiceProvider.php:710
 msgid "Photos"
 msgstr "ছবি"
 
@@ -8403,7 +8415,7 @@ msgid "Open photo %1$d of %2$d"
 msgstr "%2$dটির মধ্যে %1$d নম্বর ছবি খুলুন"
 
 #. translators: %s: room name
-#: templates/single-hotel.php:111
+#: templates/single-hotel.php:110
 #, php-format
 msgid "Open photos of %s"
 msgstr "%s-এর ছবি খুলুন"
@@ -8457,3 +8469,835 @@ msgstr "অফারের দাম (%s)"
 #, php-format
 msgid "Child Value (%% or fixed %s)"
 msgstr "শিশুর মান (%% বা নির্দিষ্ট %s)"
+
+#: app/Admin/SetupWizard.php:59
+#: app/Admin/TemplatesPage.php:46
+msgid "Creating your pages..."
+msgstr "আপনার পেজগুলো তৈরি হচ্ছে..."
+
+#: app/Admin/SetupWizard.php:169
+msgid "Earth"
+msgstr "মাটি"
+
+#: app/Admin/SetupWizard.php:284
+msgid "Start with a ready-made website or keep your own, and pick a colour for buttons and links."
+msgstr "তৈরি ওয়েবসাইট দিয়ে শুরু করুন অথবা নিজেরটাই রাখুন, আর বাটন ও লিংকের রং বেছে নিন।"
+
+#: app/Admin/SetupWizard.php:287
+msgid "Start with a complete website"
+msgstr "একটি সম্পূর্ণ ওয়েবসাইট দিয়ে শুরু করুন"
+
+#: app/Admin/SetupWizard.php:292
+#: app/Admin/TemplatesPage.php:96
+#: app/Templates/Preview.php:134
+msgid "Preview"
+msgstr "প্রিভিউ"
+
+#: app/Admin/SetupWizard.php:296
+msgid "Keep my own homepage and only add the booking pages"
+msgstr "আমার নিজের হোমপেজ থাকুক, শুধু বুকিংয়ের পেজগুলো যোগ হোক"
+
+#: app/Admin/SetupWizard.php:441
+#: app/Admin/TemplatesPage.php:91
+msgid "See the website"
+msgstr "ওয়েবসাইট দেখুন"
+
+#: app/Admin/TemplatesPage.php:47
+msgid "Removing..."
+msgstr "সরানো হচ্ছে..."
+
+#: app/Admin/TemplatesPage.php:48
+msgid "Remove this design? Its pages, with any changes you made to them, go to the trash. Your homepage and settings go back to what they were before."
+msgstr "ডিজাইনটি সরাবেন? এর পেজগুলো, আপনার করা পরিবর্তনসহ, ট্র্যাশে যাবে। হোমপেজ ও সেটিংস আগের অবস্থায় ফিরবে।"
+
+#: app/Admin/TemplatesPage.php:49
+msgid "Something went wrong. Please try again."
+msgstr "কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।"
+
+#: app/Admin/TemplatesPage.php:75
+#: app/Providers/AdminServiceProvider.php:245
+#: app/Providers/AdminServiceProvider.php:246
+msgid "Templates"
+msgstr "টেমপ্লেট"
+
+#: app/Admin/TemplatesPage.php:76
+msgid "A complete website in one click: homepage, tours or rooms, about, contact, questions and bookings. Change every word and photo afterwards in the normal WordPress editor."
+msgstr "এক ক্লিকে সম্পূর্ণ ওয়েবসাইট: হোমপেজ, ট্যুর বা রুম, পরিচিতি, যোগাযোগ, প্রশ্নোত্তর ও বুকিং। পরে ওয়ার্ডপ্রেসের সাধারণ এডিটরেই সব লেখা ও ছবি বদলাতে পারবেন।"
+
+#: app/Admin/TemplatesPage.php:86
+msgid "In use"
+msgstr "ব্যবহার হচ্ছে"
+
+#: app/Admin/TemplatesPage.php:92
+msgid "Edit the homepage"
+msgstr "হোমপেজ সম্পাদনা"
+
+#: app/Admin/TemplatesPage.php:93
+msgid "Remove"
+msgstr "সরান"
+
+#: app/Admin/TemplatesPage.php:95
+#: app/Templates/Preview.php:141
+msgid "Use this design"
+msgstr "এই ডিজাইন নিন"
+
+#: app/Admin/TemplatesPage.php:100
+msgid "Before you open: change the example texts, above all the cancellation rules."
+msgstr "সাইট চালুর আগে নমুনা লেখাগুলো বদলে নিন, সবার আগে বাতিলের নিয়ম।"
+
+#: app/Admin/TemplatesPage.php:111
+msgid "New pages are created. The pages you made yourself stay as they are, and you can remove the design again at any time."
+msgstr "নতুন পেজ তৈরি হবে। আপনার নিজের বানানো পেজ যেমন আছে তেমনই থাকবে, আর ডিজাইনটি যেকোনো সময় সরাতে পারবেন।"
+
+#: app/Admin/TemplatesPage.php:113
+msgid "The design in use now is removed first. Its pages, with any changes you made to them, go to the trash."
+msgstr "এখন যে ডিজাইনটি আছে সেটি আগে সরানো হবে। এর পেজগুলো, আপনার করা পরিবর্তনসহ, ট্র্যাশে যাবে।"
+
+#: app/Admin/TemplatesPage.php:115
+msgid "Make it my homepage"
+msgstr "এটিকে আমার হোমপেজ করুন"
+
+#: app/Admin/TemplatesPage.php:116
+msgid "Use the colours of the design for buttons and links"
+msgstr "বাটন ও লিংকে এই ডিজাইনের রং ব্যবহার করুন"
+
+#: app/Admin/TemplatesPage.php:118
+msgid "Add sample tours and rooms, so the pages are not empty"
+msgstr "নমুনা ট্যুর ও রুম যোগ করুন, যাতে পেজগুলো খালি না থাকে"
+
+#: app/Admin/TemplatesPage.php:122
+msgid "Create my website"
+msgstr "আমার ওয়েবসাইট তৈরি করুন"
+
+#: app/Admin/TemplatesPage.php:155
+msgid "The pages could not be created. Please try again."
+msgstr "পেজগুলো তৈরি করা যায়নি। আবার চেষ্টা করুন।"
+
+#: app/Blocks/BlockManager.php:62
+msgid "Hotel ID (0 for all hotels)"
+msgstr "হোটেল আইডি (সব হোটেলের জন্য ০)"
+
+#: app/Blocks/BlockManager.php:233
+msgid "Readscope Destinations"
+msgstr "Readscope গন্তব্য"
+
+#: app/Blocks/BlockManager.php:236
+msgid "Photo tiles of your destinations. The photo is that of the newest tour there."
+msgstr "ছবিসহ আপনার গন্তব্যগুলো। ছবিটি আসে সেখানকার সবচেয়ে নতুন ট্যুর থেকে।"
+
+#: app/Blocks/BlockManager.php:246
+msgid "Readscope Rooms"
+msgstr "Readscope রুম"
+
+#: app/Blocks/BlockManager.php:249
+msgid "Room cards with price. Each leads to the room on its hotel page."
+msgstr "দামসহ রুমের কার্ড। প্রতিটি কার্ড হোটেল পেজের ওই রুমে নিয়ে যায়।"
+
+#: app/Blocks/BlockManager.php:263
+msgid "Readscope Contact Form"
+msgstr "Readscope যোগাযোগ ফর্ম"
+
+#: app/Blocks/BlockManager.php:266
+msgid "Visitors write to you. Messages arrive under Inquiries."
+msgstr "ভিজিটররা আপনাকে লিখতে পারবেন। বার্তা জমা হবে ইনকোয়ারিতে।"
+
+#: app/Shortcodes/RoomGridShortcode.php:79
+msgid "No rooms have been added yet."
+msgstr "এখনো কোনো রুম যোগ করা হয়নি।"
+
+#: app/Templates/Designs/BoutiqueHotel.php:28
+msgid "Boutique hotel"
+msgstr "বুটিক হোটেল"
+
+#: app/Templates/Designs/BoutiqueHotel.php:33
+msgid "For one hotel, resort or guest house. Calm colours, large photos and your rooms with prices."
+msgstr "একটি হোটেল, রিসোর্ট বা গেস্ট হাউসের জন্য। শান্ত রং, বড় ছবি আর দামসহ আপনার রুম।"
+
+#: app/Templates/Designs/BoutiqueHotel.php:54
+#: app/Templates/Designs/BoutiqueHotel.php:121
+msgid "Around the hotel"
+msgstr "হোটেলের আশপাশ"
+
+#: app/Templates/Designs/BoutiqueHotel.php:61
+#: app/Templates/Designs/BoutiqueHotel.php:91
+msgid "Hotel pool in a garden"
+msgstr "বাগানের মাঝে হোটেলের পুল"
+
+#: app/Templates/Designs/BoutiqueHotel.php:62
+#: app/Templates/Designs/BoutiqueHotel.php:90
+msgid "Bright room with a large bed"
+msgstr "বড় বিছানার আলোকিত রুম"
+
+#: app/Templates/Designs/BoutiqueHotel.php:74
+msgid "Stay a little longer"
+msgstr "আরও কিছুক্ষণ থাকুন"
+
+#: app/Templates/Designs/BoutiqueHotel.php:75
+msgid "Quiet rooms, a pool under the palms and time that belongs to you."
+msgstr "নিরিবিলি রুম, পামগাছের নিচে পুল, আর একান্ত নিজের সময়।"
+
+#: app/Templates/Designs/BoutiqueHotel.php:76
+#: app/Templates/Designs/BoutiqueHotel.php:149
+msgid "See the rooms"
+msgstr "রুম দেখুন"
+
+#: app/Templates/Designs/BoutiqueHotel.php:76
+msgid "Ask us"
+msgstr "জিজ্ঞেস করুন"
+
+#: app/Templates/Designs/BoutiqueHotel.php:78
+msgid "Hotel pool under palm trees in the evening"
+msgstr "সন্ধ্যায় পামগাছের নিচে হোটেলের পুল"
+
+#: app/Templates/Designs/BoutiqueHotel.php:82
+msgid "Book directly with us. You see the price for your nights before you send anything."
+msgstr "সরাসরি আমাদের কাছেই বুক করুন। কিছু পাঠানোর আগেই আপনার রাতগুলোর দাম দেখতে পাবেন।"
+
+#: app/Templates/Designs/BoutiqueHotel.php:82
+msgid "All rooms"
+msgstr "সব রুম"
+
+#: app/Templates/Designs/BoutiqueHotel.php:87
+msgid "A day with us"
+msgstr "আমাদের সঙ্গে একটি দিন"
+
+#: app/Templates/Designs/BoutiqueHotel.php:90
+msgid "Morning"
+msgstr "সকাল"
+
+#: app/Templates/Designs/BoutiqueHotel.php:90
+msgid "Sleep in. The curtains are thick and nobody knocks."
+msgstr "দেরি করে উঠুন। পর্দা ভারী, দরজায় কেউ কড়া নাড়বে না।"
+
+#: app/Templates/Designs/BoutiqueHotel.php:91
+msgid "Afternoon"
+msgstr "দুপুর"
+
+#: app/Templates/Designs/BoutiqueHotel.php:91
+msgid "A swim, a book and the shade of the garden."
+msgstr "একটু সাঁতার, একটি বই আর বাগানের ছায়া।"
+
+#: app/Templates/Designs/BoutiqueHotel.php:92
+#: app/Templates/Designs/BoutiqueHotel.php:126
+msgid "Sunset on a wide beach"
+msgstr "চওড়া সৈকতে সূর্যাস্ত"
+
+#: app/Templates/Designs/BoutiqueHotel.php:92
+msgid "Evening"
+msgstr "সন্ধ্যা"
+
+#: app/Templates/Designs/BoutiqueHotel.php:92
+msgid "Walk down to the water and watch the sky change."
+msgstr "হেঁটে পানির ধারে যান, দেখুন আকাশের রং বদলানো।"
+
+#: app/Templates/Designs/BoutiqueHotel.php:97
+msgid "Good to know"
+msgstr "জেনে রাখুন"
+
+#: app/Templates/Designs/BoutiqueHotel.php:99
+msgid "Arrival"
+msgstr "আগমন"
+
+#: app/Templates/Designs/BoutiqueHotel.php:99
+msgid "Check-in from 2 pm. Tell us if you come late, and we will wait for you."
+msgstr "চেক-ইন দুপুর ২টা থেকে। আসতে দেরি হলে জানাবেন, আমরা অপেক্ষা করব।"
+
+#: app/Templates/Designs/BoutiqueHotel.php:100
+msgid "Departure"
+msgstr "বিদায়"
+
+#: app/Templates/Designs/BoutiqueHotel.php:100
+msgid "Check-out until 11 am. You can leave your bags with us."
+msgstr "চেক-আউট সকাল ১১টার মধ্যে। ব্যাগ আমাদের কাছে রেখে যেতে পারেন।"
+
+#: app/Templates/Designs/BoutiqueHotel.php:101
+msgid "Families"
+msgstr "পরিবার"
+
+#: app/Templates/Designs/BoutiqueHotel.php:101
+msgid "Ask us for an extra bed or a cot when you book."
+msgstr "বাড়তি বিছানা বা শিশুর খাট লাগলে বুকিংয়ের সময় বলুন।"
+
+#: app/Templates/Designs/BoutiqueHotel.php:104
+msgid "When may we expect you?"
+msgstr "কবে আসছেন?"
+
+#: app/Templates/Designs/BoutiqueHotel.php:104
+msgid "Send us your dates or a question. We answer by email."
+msgstr "আপনার তারিখ বা প্রশ্ন পাঠান। আমরা ইমেইলে উত্তর দিই।"
+
+#: app/Templates/Designs/BoutiqueHotel.php:121
+msgid "Write here what guests can reach on foot, and what is worth a longer trip."
+msgstr "অতিথিরা হেঁটে কোথায় যেতে পারেন আর একটু দূরে কী দেখার মতো, এখানে লিখুন।"
+
+#: app/Templates/Designs/BoutiqueHotel.php:126
+msgid "On foot"
+msgstr "হাঁটা পথে"
+
+#: app/Templates/Designs/BoutiqueHotel.php:126
+msgid "Name the beach, the market or the view that is close by."
+msgstr "কাছের সৈকত, বাজার বা সুন্দর দৃশ্যের কথা লিখুন।"
+
+#: app/Templates/Designs/BoutiqueHotel.php:127
+msgid "Path between thatched cottages"
+msgstr "খড়ের চালের কটেজের মাঝে পথ"
+
+#: app/Templates/Designs/BoutiqueHotel.php:127
+msgid "Half a day"
+msgstr "আধা দিনে"
+
+#: app/Templates/Designs/BoutiqueHotel.php:127
+msgid "A village, a garden or a temple with a car or a bicycle."
+msgstr "গাড়ি বা সাইকেলে কোনো গ্রাম, বাগান বা মন্দির।"
+
+#: app/Templates/Designs/BoutiqueHotel.php:128
+#: app/Templates/Designs/DayTours.php:68
+msgid "Waves below a rocky coast"
+msgstr "পাথুরে উপকূলে ঢেউ"
+
+#: app/Templates/Designs/BoutiqueHotel.php:128
+msgid "A full day"
+msgstr "পুরো দিনে"
+
+#: app/Templates/Designs/BoutiqueHotel.php:128
+msgid "Your favourite trip, and when to leave to miss the crowds."
+msgstr "আপনার সবচেয়ে পছন্দের ঘোরার জায়গা, আর ভিড় এড়াতে কখন বের হবেন।"
+
+#: app/Templates/Designs/BoutiqueHotel.php:131
+msgid "Shall we arrange a trip?"
+msgstr "ঘোরার ব্যবস্থা করে দেব?"
+
+#: app/Templates/Designs/BoutiqueHotel.php:131
+msgid "Tell us what you like. We know the drivers and the guides."
+msgstr "আপনার কী ভালো লাগে বলুন। চালক ও গাইডদের আমরা চিনি।"
+
+#. translators: %s: name of the business
+#: app/Templates/Designs/BoutiqueHotel.php:141
+#: app/Templates/Designs/Design.php:209
+#, php-format
+msgid "About %s"
+msgstr "%s সম্পর্কে"
+
+#. translators: %s: name of the business
+#: app/Templates/Designs/BoutiqueHotel.php:141
+msgid "Write here how the house began and who runs it today. Two or three sentences are enough."
+msgstr "হোটেলটি কীভাবে শুরু হলো আর এখন কারা চালান, এখানে লিখুন। দুই-তিনটি বাক্যই যথেষ্ট।"
+
+#: app/Templates/Designs/BoutiqueHotel.php:147
+msgid "Small enough to know your name"
+msgstr "ছোট বলেই আপনার নাম মনে রাখি"
+
+#: app/Templates/Designs/BoutiqueHotel.php:148
+msgid "We look after the house ourselves. If you need something, you talk to the people who can change it."
+msgstr "হোটেলের দেখাশোনা আমরা নিজেরাই করি। কিছু লাগলে সরাসরি তাঁদেরই বলবেন, যাঁরা ব্যবস্থা নিতে পারেন।"
+
+#: app/Templates/Designs/BoutiqueHotel.php:152
+#: app/Templates/Designs/Design.php:228
+msgid "Questions before you book?"
+msgstr "বুকিংয়ের আগে কিছু জানতে চান?"
+
+#: app/Templates/Designs/BoutiqueHotel.php:152
+#: app/Templates/Designs/Design.php:228
+#: app/Templates/Designs/Design.php:275
+msgid "Write to us or call. We are happy to help."
+msgstr "লিখুন বা ফোন করুন। সাহায্য করতে পারলে ভালো লাগবে।"
+
+#: app/Templates/Designs/BoutiqueHotel.php:159
+msgid "How do I book a room?"
+msgstr "রুম বুক করব কীভাবে?"
+
+#: app/Templates/Designs/BoutiqueHotel.php:159
+msgid "Open a room, choose your nights and send the form. You get an email with your booking code."
+msgstr "রুমটি খুলুন, রাতগুলো বেছে নিন এবং ফর্মটি পাঠান। বুকিং কোডসহ একটি ইমেইল পাবেন।"
+
+#: app/Templates/Designs/BoutiqueHotel.php:160
+#: app/Templates/Designs/Design.php:286
+msgid "How do I pay?"
+msgstr "টাকা দেব কীভাবে?"
+
+#: app/Templates/Designs/BoutiqueHotel.php:160
+#: app/Templates/Designs/Design.php:286
+msgid "You see the ways to pay on the booking form before you send it."
+msgstr "ফর্ম পাঠানোর আগেই বুকিং ফর্মে টাকা দেওয়ার উপায়গুলো দেখতে পাবেন।"
+
+#: app/Templates/Designs/BoutiqueHotel.php:161
+msgid "Can I change my nights?"
+msgstr "রাত বদলানো যাবে?"
+
+#: app/Templates/Designs/BoutiqueHotel.php:161
+msgid "Yes, if the room is still free. Send us your booking code and the new dates."
+msgstr "রুম খালি থাকলে যাবে। বুকিং কোড আর নতুন তারিখ পাঠান।"
+
+#: app/Templates/Designs/BoutiqueHotel.php:162
+msgid "Can I arrive late?"
+msgstr "দেরিতে পৌঁছানো যাবে?"
+
+#: app/Templates/Designs/BoutiqueHotel.php:162
+msgid "Yes. Tell us your arrival time in the booking form or by phone."
+msgstr "যাবে। বুকিং ফর্মে বা ফোনে পৌঁছানোর সময়টা জানিয়ে দিন।"
+
+#: app/Templates/Designs/DayTours.php:28
+msgid "Day tours"
+msgstr "ডে ট্যুর"
+
+#: app/Templates/Designs/DayTours.php:33
+msgid "For day trips, boat trips and activities. Bright and playful, with your trips right at the top."
+msgstr "এক দিনের ভ্রমণ, নৌভ্রমণ ও নানা আয়োজনের জন্য। উজ্জ্বল ও প্রাণবন্ত, শুরুতেই আপনার ট্রিপগুলো।"
+
+#: app/Templates/Designs/DayTours.php:49
+#: app/Templates/Designs/DayTours.php:99
+msgid "Wooden boats on a river bank"
+msgstr "নদীর পাড়ে কাঠের নৌকা"
+
+#: app/Templates/Designs/DayTours.php:50
+msgid "Green lake between mountains"
+msgstr "পাহাড়ের মাঝে সবুজ লেক"
+
+#: app/Templates/Designs/DayTours.php:61
+msgid "Back by dinner, with a story to tell"
+msgstr "রাতের খাবারের আগেই ফিরুন, গল্প নিয়ে"
+
+#: app/Templates/Designs/DayTours.php:62
+msgid "Short trips for people with one free day. Choose a date, meet your guide and go."
+msgstr "যাঁদের হাতে এক দিনের ছুটি, তাঁদের জন্য ছোট ভ্রমণ। তারিখ বেছে নিন, গাইডের সঙ্গে দেখা করুন, বেরিয়ে পড়ুন।"
+
+#: app/Templates/Designs/DayTours.php:63
+msgid "See the trips"
+msgstr "ট্রিপ দেখুন"
+
+#: app/Templates/Designs/DayTours.php:67
+msgid "Camel in front of the setting sun"
+msgstr "ডুবন্ত সূর্যের সামনে উট"
+
+#: app/Templates/Designs/DayTours.php:69
+#: app/Templates/Designs/TourOperator.php:50
+msgid "Clouds in a green valley"
+msgstr "সবুজ উপত্যকায় মেঘ"
+
+#: app/Templates/Designs/DayTours.php:74
+msgid "What will you do tomorrow?"
+msgstr "কাল কী করবেন?"
+
+#: app/Templates/Designs/DayTours.php:74
+msgid "All trips"
+msgstr "সব ট্রিপ"
+
+#: app/Templates/Designs/DayTours.php:79
+msgid "How your day goes"
+msgstr "দিনটা যেমন কাটবে"
+
+#: app/Templates/Designs/DayTours.php:81
+msgid "We meet"
+msgstr "দেখা হবে"
+
+#: app/Templates/Designs/DayTours.php:81
+msgid "The meeting point and time are on your voucher."
+msgstr "কোথায়, কখন দেখা হবে তা ভাউচারে লেখা থাকে।"
+
+#: app/Templates/Designs/DayTours.php:82
+msgid "We explore"
+msgstr "ঘুরে দেখা"
+
+#: app/Templates/Designs/DayTours.php:82
+msgid "Your guide knows the way, the stories and the best place for photos."
+msgstr "পথ, গল্প আর ছবি তোলার সেরা জায়গা, সবই গাইডের জানা।"
+
+#: app/Templates/Designs/DayTours.php:83
+msgid "We bring you back"
+msgstr "ফিরিয়ে আনব"
+
+#: app/Templates/Designs/DayTours.php:83
+msgid "In time for dinner, tired and happy."
+msgstr "রাতের খাবারের আগেই, ক্লান্ত কিন্তু খুশি।"
+
+#: app/Templates/Designs/DayTours.php:88
+msgid "Pick a place"
+msgstr "জায়গা বেছে নিন"
+
+#: app/Templates/Designs/DayTours.php:88
+#: app/Templates/Designs/TourOperator.php:72
+msgid "All destinations"
+msgstr "সব গন্তব্য"
+
+#: app/Templates/Designs/DayTours.php:95
+msgid "What to bring"
+msgstr "সঙ্গে যা আনবেন"
+
+#: app/Templates/Designs/DayTours.php:96
+msgid "Good shoes, water, sun cream and your voucher on your phone. If a trip needs anything else, its page tells you."
+msgstr "ভালো জুতা, পানি, সানস্ক্রিন আর ফোনে আপনার ভাউচার। কোনো ট্রিপে আর কিছু লাগলে তার পেজেই লেখা থাকে।"
+
+#: app/Templates/Designs/DayTours.php:97
+msgid "More questions"
+msgstr "আরও প্রশ্ন"
+
+#: app/Templates/Designs/DayTours.php:101
+msgid "Coming with a group?"
+msgstr "দল বেঁধে আসছেন?"
+
+#: app/Templates/Designs/DayTours.php:101
+msgid "Schools, teams and families: tell us how many you are, and we will plan your day."
+msgstr "স্কুল, অফিস বা পরিবার: কতজন আসছেন জানান, দিনটা আমরা সাজিয়ে দেব।"
+
+#: app/Templates/Designs/Design.php:61
+msgid "Home"
+msgstr "হোম"
+
+#: app/Templates/Designs/Design.php:64
+msgid "About us"
+msgstr "আমাদের সম্পর্কে"
+
+#: app/Templates/Designs/Design.php:65
+msgid "Contact"
+msgstr "যোগাযোগ"
+
+#: app/Templates/Designs/Design.php:66
+#: app/Templates/Designs/Design.php:263
+msgid "Questions & cancellation"
+msgstr "প্রশ্ন ও বাতিলের নিয়ম"
+
+#: app/Templates/Designs/Design.php:151
+msgid "Send us a message"
+msgstr "বার্তা পাঠান"
+
+#: app/Templates/Designs/Design.php:172
+msgid "Find your tour"
+msgstr "আপনার ট্যুর খুঁজুন"
+
+#: app/Templates/Designs/Design.php:172
+msgid "Filter by place, price or length. Open a tour to see the day plan and the free dates."
+msgstr "জায়গা, দাম বা দিন ধরে বাছাই করুন। ট্যুর খুললে দিনের পরিকল্পনা ও খালি তারিখ দেখতে পাবেন।"
+
+#: app/Templates/Designs/Design.php:183
+msgid "Our rooms"
+msgstr "আমাদের রুম"
+
+#: app/Templates/Designs/Design.php:183
+msgid "Open a room to see all its photos, choose your nights and book."
+msgstr "রুম খুলে সব ছবি দেখুন, রাত বেছে নিন, বুক করুন।"
+
+#: app/Templates/Designs/Design.php:194
+msgid "Where we go"
+msgstr "আমরা যেখানে যাই"
+
+#: app/Templates/Designs/Design.php:194
+msgid "Pick a place to see every tour we run there."
+msgstr "জায়গা বেছে নিলে সেখানকার সব ট্যুর দেখতে পাবেন।"
+
+#: app/Templates/Designs/Design.php:196
+msgid "Somewhere else in mind?"
+msgstr "অন্য কোথাও যেতে চান?"
+
+#: app/Templates/Designs/Design.php:196
+msgid "Tell us where and when. We will let you know what is possible."
+msgstr "কোথায় আর কবে, জানান। কী করা সম্ভব আমরা বলে দেব।"
+
+#. translators: %s: name of the business
+#: app/Templates/Designs/Design.php:209
+msgid "Write here who you are and why you started. Two or three sentences are enough."
+msgstr "আপনারা কারা আর কেন শুরু করেছিলেন, এখানে লিখুন। দুই-তিনটি বাক্যই যথেষ্ট।"
+
+#: app/Templates/Designs/Design.php:215
+msgid "Travel is personal, so we are too"
+msgstr "ভ্রমণ আপনার নিজের, তাই যত্নটাও তেমন"
+
+#: app/Templates/Designs/Design.php:216
+msgid "When you write to us, a person who knows the place answers. We tell you what a trip is really like: how far you walk, how early you get up and what is worth the money."
+msgstr "আপনি লিখলে এমন একজন উত্তর দেন, যিনি জায়গাটা চেনেন। ভ্রমণটা আসলে কেমন, কতটা হাঁটতে হবে, কত ভোরে উঠতে হবে, কোথায় খরচ করা সার্থক, সবই খুলে বলি।"
+
+#: app/Templates/Designs/Design.php:217
+msgid "If something changes on the way, you have our number."
+msgstr "পথে কিছু বদলালে আমাদের নম্বর তো আপনার কাছে আছেই।"
+
+#: app/Templates/Designs/Design.php:223
+msgid "Clear prices"
+msgstr "স্পষ্ট দাম"
+
+#: app/Templates/Designs/Design.php:223
+msgid "You see the full price before you book, and what it includes."
+msgstr "বুকিংয়ের আগেই পুরো দাম আর তাতে কী কী আছে দেখতে পাবেন।"
+
+#: app/Templates/Designs/Design.php:224
+msgid "Honest advice"
+msgstr "সৎ পরামর্শ"
+
+#: app/Templates/Designs/Design.php:224
+msgid "If another trip or another season suits you better, we say so."
+msgstr "অন্য ট্যুর বা অন্য মৌসুম আপনার জন্য ভালো হলে সেটাই বলি।"
+
+#: app/Templates/Designs/Design.php:225
+msgid "Easy to reach"
+msgstr "সহজে যোগাযোগ"
+
+#: app/Templates/Designs/Design.php:225
+msgid "Before, during and after your trip."
+msgstr "ভ্রমণের আগে, চলাকালে ও পরে।"
+
+#: app/Templates/Designs/Design.php:241
+msgid "Talk to us"
+msgstr "কথা বলুন"
+
+#: app/Templates/Designs/Design.php:241
+msgid "Ask about a date, a group or a special wish. We answer by email."
+msgstr "তারিখ, দল বা বিশেষ কোনো ইচ্ছার কথা জানান। আমরা ইমেইলে উত্তর দিই।"
+
+#: app/Templates/Designs/Design.php:248
+msgid "Call us"
+msgstr "ফোন করুন"
+
+#: app/Templates/Designs/Design.php:250
+msgid "Already booked?"
+msgstr "বুকিং করেছেন?"
+
+#: app/Templates/Designs/Design.php:251
+msgid "See my booking"
+msgstr "আমার বুকিং দেখুন"
+
+#: app/Templates/Designs/Design.php:263
+msgid "What travelers ask us most, and what happens when plans change."
+msgstr "ভ্রমণকারীরা যা সবচেয়ে বেশি জানতে চান, আর পরিকল্পনা বদলালে কী হয়।"
+
+#: app/Templates/Designs/Design.php:267
+msgid "Cancellation"
+msgstr "বাতিল"
+
+#: app/Templates/Designs/Design.php:268
+msgid "This is an example. Change it to the rules of your business before you take bookings."
+msgstr "এটি একটি নমুনা। বুকিং নেওয়া শুরুর আগে আপনার ব্যবসার নিয়ম অনুযায়ী বদলে নিন।"
+
+#: app/Templates/Designs/Design.php:270
+msgid "7 days or more before"
+msgstr "৭ দিন বা তার বেশি আগে"
+
+#: app/Templates/Designs/Design.php:270
+msgid "You get the full amount back."
+msgstr "পুরো টাকা ফেরত পাবেন।"
+
+#: app/Templates/Designs/Design.php:271
+msgid "2 to 6 days before"
+msgstr "২ থেকে ৬ দিন আগে"
+
+#: app/Templates/Designs/Design.php:271
+msgid "You get half of the amount back."
+msgstr "অর্ধেক টাকা ফেরত পাবেন।"
+
+#: app/Templates/Designs/Design.php:272
+msgid "Less than 48 hours"
+msgstr "৪৮ ঘণ্টার কম সময়ে"
+
+#: app/Templates/Designs/Design.php:272
+msgid "We cannot give money back, but ask us about another date."
+msgstr "টাকা ফেরত দেওয়া যায় না, তবে অন্য তারিখের কথা জিজ্ঞেস করতে পারেন।"
+
+#: app/Templates/Designs/Design.php:275
+msgid "Did not find your answer?"
+msgstr "উত্তর পাননি?"
+
+#: app/Templates/Designs/Design.php:285
+msgid "How do I book?"
+msgstr "বুক করব কীভাবে?"
+
+#: app/Templates/Designs/Design.php:285
+msgid "Open a tour, choose a free date and the number of travelers, and send the form. You get an email with your booking code."
+msgstr "ট্যুরটি খুলুন, খালি তারিখ ও ভ্রমণকারীর সংখ্যা বেছে নিন, তারপর ফর্মটি পাঠান। বুকিং কোডসহ একটি ইমেইল পাবেন।"
+
+#: app/Templates/Designs/Design.php:287
+msgid "Can I change my booking?"
+msgstr "বুকিং বদলানো যাবে?"
+
+#: app/Templates/Designs/Design.php:287
+msgid "Yes, if the new date is still free. Send us your booking code and the date you want."
+msgstr "নতুন তারিখ খালি থাকলে যাবে। বুকিং কোড আর যে তারিখ চান তা পাঠান।"
+
+#: app/Templates/Designs/Design.php:288
+msgid "Can you plan a trip for our group?"
+msgstr "আমাদের দলের জন্য ট্রিপ সাজিয়ে দেবেন?"
+
+#: app/Templates/Designs/Design.php:288
+msgid "Yes. Tell us how many you are, when you want to travel and what you like."
+msgstr "অবশ্যই। কতজন, কবে যেতে চান আর কী ভালো লাগে, জানান।"
+
+#: app/Templates/Designs/Design.php:298
+msgid "See your trips, download your voucher or ask for a change."
+msgstr "আপনার ট্রিপ দেখুন, ভাউচার নামান বা পরিবর্তনের অনুরোধ করুন।"
+
+#: app/Templates/Designs/TourOperator.php:28
+msgid "Tour operator"
+msgstr "ট্যুর অপারেটর"
+
+#: app/Templates/Designs/TourOperator.php:33
+msgid "For agencies with tours in several places. A large photo with the search bar first, then destinations and tours."
+msgstr "একাধিক জায়গায় ট্যুর আছে এমন এজেন্সির জন্য। শুরুতে বড় ছবি ও সার্চ বার, তারপর গন্তব্য ও ট্যুর।"
+
+#: app/Templates/Designs/TourOperator.php:49
+#: app/Templates/Designs/TourOperator.php:82
+msgid "Train below snowy cliffs"
+msgstr "বরফঢাকা পাহাড়ের নিচে ট্রেন"
+
+#: app/Templates/Designs/TourOperator.php:61
+msgid "Green cliff above a turquoise sea"
+msgstr "ফিরোজা সাগরের পাশে সবুজ খাড়া পাহাড়"
+
+#: app/Templates/Designs/TourOperator.php:64
+msgid "Go further than the guidebook"
+msgstr "গাইডবুকের বাইরের পথে চলুন"
+
+#: app/Templates/Designs/TourOperator.php:65
+msgid "Tours with local guides, a clear day plan and a price you know before you leave."
+msgstr "স্থানীয় গাইড, দিনের স্পষ্ট পরিকল্পনা আর আগে থেকেই জানা দামে ট্যুর।"
+
+#: app/Templates/Designs/TourOperator.php:72
+msgid "Where would you like to go?"
+msgstr "কোথায় যেতে চান?"
+
+#: app/Templates/Designs/TourOperator.php:77
+msgid "Tours you can book now"
+msgstr "এখনই বুক করা যায় এমন ট্যুর"
+
+#: app/Templates/Designs/TourOperator.php:77
+msgid "Choose a date online and get your confirmation by email."
+msgstr "অনলাইনে তারিখ বেছে নিন, নিশ্চিতকরণ পাবেন ইমেইলে।"
+
+#: app/Templates/Designs/TourOperator.php:77
+msgid "All tours"
+msgstr "সব ট্যুর"
+
+#: app/Templates/Designs/TourOperator.php:85
+msgid "We plan it, you enjoy it"
+msgstr "পরিকল্পনা আমাদের, আনন্দ আপনার"
+
+#: app/Templates/Designs/TourOperator.php:86
+msgid "Transport, beds, tickets and guides are arranged before you leave. Every tour page tells you what is included, what is not and what each day brings."
+msgstr "গাড়ি, থাকা, টিকিট ও গাইড রওনা হওয়ার আগেই ঠিক করা থাকে। কী কী আছে, কী নেই আর কোন দিনে কী হবে, সব ট্যুরের পেজেই লেখা।"
+
+#: app/Templates/Designs/TourOperator.php:87
+msgid "How we work"
+msgstr "আমরা যেভাবে কাজ করি"
+
+#: app/Templates/Designs/TourOperator.php:92
+msgid "From idea to boarding in three steps"
+msgstr "তিন ধাপে ভাবনা থেকে যাত্রা"
+
+#: app/Templates/Designs/TourOperator.php:94
+msgid "Choose a tour"
+msgstr "ট্যুর বেছে নিন"
+
+#: app/Templates/Designs/TourOperator.php:94
+msgid "Compare the day plans, photos and prices."
+msgstr "দিনের পরিকল্পনা, ছবি ও দাম মিলিয়ে দেখুন।"
+
+#: app/Templates/Designs/TourOperator.php:95
+msgid "Pick your date"
+msgstr "তারিখ ঠিক করুন"
+
+#: app/Templates/Designs/TourOperator.php:95
+msgid "The calendar shows how many places are left."
+msgstr "কত আসন বাকি, ক্যালেন্ডারেই দেখা যায়।"
+
+#: app/Templates/Designs/TourOperator.php:96
+msgid "Pack your bag"
+msgstr "ব্যাগ গুছিয়ে নিন"
+
+#: app/Templates/Designs/TourOperator.php:96
+msgid "Your voucher with all the details arrives by email."
+msgstr "সব তথ্যসহ ভাউচার পৌঁছে যাবে ইমেইলে।"
+
+#: app/Templates/Designs/TourOperator.php:99
+msgid "Need a trip made for you?"
+msgstr "নিজের মতো করে ট্রিপ চান?"
+
+#: app/Templates/Designs/TourOperator.php:99
+msgid "Tell us who is coming, when and what you like. We will plan the rest."
+msgstr "কারা যাচ্ছেন, কবে, কী ভালো লাগে, জানান। বাকিটা আমরা সাজিয়ে দেব।"
+
+#: app/Templates/Installer.php:251
+msgid "Travel website"
+msgstr "ভ্রমণ ওয়েবসাইট"
+
+#: app/Templates/PageView.php:40
+msgid "Readscope full width"
+msgstr "Readscope পুরো চওড়া"
+
+#: app/Templates/SampleListings.php:60
+msgid "Cliffs and temples by the sea"
+msgstr "সাগরপাড়ের পাহাড় ও মন্দির"
+
+#: app/Templates/SampleListings.php:61
+msgid "By train through the mountains"
+msgstr "ট্রেনে পাহাড়ের পথে"
+
+#: app/Templates/SampleListings.php:62
+msgid "Desert evening with dinner"
+msgstr "মরুভূমির সন্ধ্যা ও রাতের খাবার"
+
+#: app/Templates/SampleListings.php:63
+msgid "Above the clouds in the hills"
+msgstr "পাহাড়ে মেঘের ওপরে"
+
+#: app/Templates/SampleListings.php:64
+msgid "Sunset on the long beach"
+msgstr "দীর্ঘ সৈকতে সূর্যাস্ত"
+
+#: app/Templates/SampleListings.php:65
+msgid "A day on the green lake"
+msgstr "সবুজ লেকে একটি দিন"
+
+#. translators: %d: number of days
+#: app/Templates/SampleListings.php:71
+#, php-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d দিন"
+msgstr[1] "%d দিন"
+
+#: app/Templates/SampleListings.php:85
+msgid "Garden room"
+msgstr "গার্ডেন রুম"
+
+#: app/Templates/SampleListings.php:86
+msgid "Sea view room"
+msgstr "সি ভিউ রুম"
+
+#: app/Templates/SampleListings.php:87
+msgid "Family suite"
+msgstr "ফ্যামিলি স্যুট"
+
+#: app/Templates/SampleListings.php:109
+msgid "Bali"
+msgstr "বালি"
+
+#: app/Templates/SampleListings.php:110
+msgid "Switzerland"
+msgstr "সুইজারল্যান্ড"
+
+#: app/Templates/SampleListings.php:111
+msgid "Dubai"
+msgstr "দুবাই"
+
+#: app/Templates/SampleListings.php:112
+msgid "Sajek"
+msgstr "সাজেক"
+
+#: app/Templates/SampleListings.php:113
+msgid "Cox's Bazar"
+msgstr "কক্সবাজার"
+
+#: templates/cards/room-card.php:51
+msgid "View room"
+msgstr "রুম দেখুন"
+
+#: templates/contact-form.php:20
+msgid "Your name"
+msgstr "আপনার নাম"
+
+#: templates/contact-form.php:25
+msgid "Your email"
+msgstr "আপনার ইমেইল"
+
+#: templates/contact-form.php:34
+msgid "Your message"
+msgstr "আপনার বার্তা"
+
+#: templates/contact-form.php:44
+msgid "Send message"
+msgstr "বার্তা পাঠান"

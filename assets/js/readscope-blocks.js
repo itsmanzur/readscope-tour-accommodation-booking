@@ -36,13 +36,13 @@
         onChange: (value) => props.setAttributes({ [name]: value }),
     });
 
-    const itemId = (props) => el(components.TextControl, {
-        key: 'item_id',
+    const postId = (name, label) => (props) => el(components.TextControl, {
+        key: name,
         type: 'number',
         min: 0,
-        label: t.itemId,
-        value: String(props.attributes.item_id || 0),
-        onChange: (value) => props.setAttributes({ item_id: Math.max(0, parseInt(value, 10) || 0) }),
+        label: label,
+        value: String(props.attributes[name] || 0),
+        onChange: (value) => props.setAttributes({ [name]: Math.max(0, parseInt(value, 10) || 0) }),
     });
 
     const showStats = (props) => el(components.ToggleControl, {
@@ -61,11 +61,14 @@
             number('columns', t.columns, 1, 4),
         ],
         'readscope/booking-panel': [
-            itemId,
+            postId('item_id', t.itemId),
             select('item_type', t.itemType, [{ label: t.tour, value: 'tour' }, { label: t.room, value: 'room' }]),
         ],
         'readscope/booking-lookup': [],
         'readscope/wishlist': [number('columns', t.columns, 1, 4)],
+        'readscope/destination-tiles': [number('count', t.count, 1, 24)],
+        'readscope/room-grid': [number('count', t.count, 1, 24), number('columns', t.columns, 1, 4), postId('hotel', t.hotelId)],
+        'readscope/contact-form': [],
         'readscope/my-bookings': [number('per_page', t.perPage, 1, 50), showStats],
     };
 

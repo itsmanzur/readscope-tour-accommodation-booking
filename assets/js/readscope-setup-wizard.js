@@ -47,6 +47,10 @@ document.addEventListener('DOMContentLoaded', function () {
             const demo = data.has('demo');
             data.delete('pages[]');
             data.delete('demo');
+            const design = data.get('design');
+            data.delete('design');
+            // Already in use: creating it again would replace the pages.
+            const chosen = design && !form.querySelector('[name="design"][value="' + design + '"]').defaultChecked ? design : '';
             data.append('pages', JSON.stringify(pages));
 
             return send(data).then(() => {
@@ -55,6 +59,16 @@ document.addEventListener('DOMContentLoaded', function () {
                 const request = new FormData();
                 request.append('action', 'readscope_wizard_import_demo');
                 return send(request).then(() => form.querySelector('[name="demo"]').closest('label').remove());
+            }).then(() => {
+                if (!chosen) return;
+                status(config.i18n.creating);
+                // The colour was picked above.
+                return window.readscopeTemplates.install({ design: chosen, home: '1', colors: '' }).then((site) => {
+                    form.querySelectorAll('[name="design"]').forEach((radio) => { radio.defaultChecked = radio.value === chosen; });
+                    const link = wizard.querySelector('[data-site-link]');
+                    link.href = site.url;
+                    link.hidden = false;
+                });
             });
         },
         5: function (form, data) {
@@ -127,6 +141,16 @@ document.addEventListener('DOMContentLoaded', function () {
     wizard.querySelectorAll('[name="business_type"]').forEach((radio) => radio.addEventListener('change', applyType));
     wizard.querySelectorAll('[name="kind"]').forEach((radio) => radio.addEventListener('change', showKind));
 
+    // A design brings its own colour and homepage.
+    const homepageChoice = wizard.querySelector('[data-without-design]');
+    function applyDesign(e) {
+        const design = wizard.querySelector('[name="design"]:checked');
+        show(homepageChoice, design.value === '');
+        const color = design.dataset.color && wizard.querySelector('[name="color"][value="' + design.dataset.color + '"]');
+        if (e && color) color.checked = true;
+    }
+    wizard.querySelectorAll('[name="design"]').forEach((radio) => radio.addEventListener('change', applyDesign));
+
     // The country suggests a currency, the currency its symbol and position.
     const country = byId('wz_country');
     const currency = byId('wz_currency_code');
@@ -183,6 +207,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     applyType();
+    applyDesign();
     showExample();
     showBank();
 

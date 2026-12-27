@@ -47,6 +47,8 @@ class EndpointSecurityTest extends TestCase
         'wp_ajax_readscope_wizard_create_first'      => ['app/Admin/SetupWizard.php', 'handleCreateFirst'],
         'wp_ajax_readscope_wizard_save_step1'        => ['app/Admin/SetupWizard.php', 'handleSaveStep1'],
         'wp_ajax_readscope_wizard_create_pages'      => ['app/Admin/SetupWizard.php', 'handleCreatePages'],
+        'wp_ajax_readscope_install_template'         => ['app/Admin/TemplatesPage.php', 'handleInstall'],
+        'wp_ajax_readscope_remove_template'          => ['app/Admin/TemplatesPage.php', 'handleRemove'],
         'wp_ajax_readscope_wizard_import_demo'       => ['app/Admin/SetupWizard.php', 'handleImportDemo'],
     ];
 

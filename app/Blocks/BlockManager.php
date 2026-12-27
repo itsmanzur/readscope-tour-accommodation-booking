@@ -6,9 +6,12 @@ namespace Readscope\Blocks;
 
 use Readscope\Shortcodes\BookingLookupShortcode;
 use Readscope\Shortcodes\BookingPanelShortcode;
+use Readscope\Shortcodes\ContactFormShortcode;
 use Readscope\Shortcodes\CurrencySwitcherShortcode;
+use Readscope\Shortcodes\DestinationTilesShortcode;
 use Readscope\Shortcodes\FilterSearchShortcode;
 use Readscope\Shortcodes\HotelGridShortcode;
+use Readscope\Shortcodes\RoomGridShortcode;
 use Readscope\Shortcodes\SearchBarShortcode;
 use Readscope\Shortcodes\TourGridShortcode;
 use Readscope\Shortcodes\WishlistShortcode;
@@ -43,6 +46,9 @@ class BlockManager
             true
         );
         wp_register_style(self::EDITOR_HANDLE, READSCOPE_PLUGIN_URL . 'assets/css/frontend.css', [], READSCOPE_VERSION);
+        if (is_admin()) {
+            wp_add_inline_style(self::EDITOR_HANDLE, \Readscope\Support\FrontendAssets::colorVariables());
+        }
 
         // Texts go through PHP, so the plugin's own .mo file translates them.
         wp_localize_script(self::EDITOR_HANDLE, 'readscopeBlocks', [
@@ -56,6 +62,7 @@ class BlockManager
                 'tours'       => __('Tours', 'the-readscope-tour-and-accommodation-booking'),
                 'hotels'      => __('Hotels', 'the-readscope-tour-and-accommodation-booking'),
                 'itemId'      => __('Tour or room ID (0 for the current page)', 'the-readscope-tour-and-accommodation-booking'),
+                'hotelId'     => __('Hotel ID (0 for all hotels)', 'the-readscope-tour-and-accommodation-booking'),
                 'itemType'    => __('Item type', 'the-readscope-tour-and-accommodation-booking'),
                 'tour'        => __('Tour', 'the-readscope-tour-and-accommodation-booking'),
                 'room'        => __('Room', 'the-readscope-tour-and-accommodation-booking'),
@@ -219,6 +226,48 @@ class BlockManager
                 'per_page'   => ['type' => 'number', 'default' => 10],
                 'show_stats' => ['type' => 'string', 'default' => 'yes'],
             ],
+        ]);
+
+        // 9. Destinations
+        register_block_type('readscope/destination-tiles', [
+            'api_version'     => 3,
+            'editor_script'   => self::EDITOR_HANDLE,
+            'editor_style'    => self::EDITOR_HANDLE,
+            'title'           => __('Readscope Destinations', 'the-readscope-tour-and-accommodation-booking'),
+            'category'        => 'readscope',
+            'icon'            => 'location-alt',
+            'description'     => __('Photo tiles of your destinations. The photo is that of the newest tour there.', 'the-readscope-tour-and-accommodation-booking'),
+            'render_callback' => [DestinationTilesShortcode::class, 'render'],
+            'attributes'      => ['count' => ['type' => 'number', 'default' => 6]],
+        ]);
+
+        // 10. Rooms
+        register_block_type('readscope/room-grid', [
+            'api_version'     => 3,
+            'editor_script'   => self::EDITOR_HANDLE,
+            'editor_style'    => self::EDITOR_HANDLE,
+            'title'           => __('Readscope Rooms', 'the-readscope-tour-and-accommodation-booking'),
+            'category'        => 'readscope',
+            'icon'            => 'admin-home',
+            'description'     => __('Room cards with price. Each leads to the room on its hotel page.', 'the-readscope-tour-and-accommodation-booking'),
+            'render_callback' => [RoomGridShortcode::class, 'render'],
+            'attributes'      => [
+                'count'   => ['type' => 'number', 'default' => 6],
+                'columns' => ['type' => 'number', 'default' => 3],
+                'hotel'   => ['type' => 'number', 'default' => 0],
+            ],
+        ]);
+
+        // 11. Contact Form
+        register_block_type('readscope/contact-form', [
+            'api_version'     => 3,
+            'editor_script'   => self::EDITOR_HANDLE,
+            'editor_style'    => self::EDITOR_HANDLE,
+            'title'           => __('Readscope Contact Form', 'the-readscope-tour-and-accommodation-booking'),
+            'category'        => 'readscope',
+            'icon'            => 'email',
+            'description'     => __('Visitors write to you. Messages arrive under Inquiries.', 'the-readscope-tour-and-accommodation-booking'),
+            'render_callback' => [ContactFormShortcode::class, 'render'],
         ]);
     }
 }

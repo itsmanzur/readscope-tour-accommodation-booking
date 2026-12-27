@@ -53,6 +53,9 @@ Readscope Booking comes with built-in shortcodes to embed anywhere in your posts
 * `[readscope_hotels columns="3" count="6" destination="maldives"]` – Display hotels & resorts in a grid.
 * `[readscope_search_bar]` – Embed the destination, date, and traveler filter search bar.
 * `[readscope_filter_search type="tour"]` – Search page with live destination, price and rating filters.
+* `[readscope_destinations count="6"]` – Photo tiles of your destinations.
+* `[readscope_rooms count="6" columns="3"]` – Room cards with prices.
+* `[readscope_contact_form]` – Contact form; messages arrive under Inquiries.
 * `[readscope_booking_panel item_id="123" item_type="tour"]` – Embed the interactive booking panel for a specific item.
 * `[readscope_booking_lookup]` – Let travelers look up a booking by code and email and print the voucher.
 * `[readscope_thank_you]` – Booking confirmation page.
@@ -137,6 +140,14 @@ Readscope Booking is engineered from the ground up for strict privacy regulation
 ---
 
 == Changelog ==
+
+= 1.5.0 =
+* New: Readscope > Templates. Three complete websites (tour operator, boutique hotel, day tours) with homepage, tours or rooms, destinations, about, contact, questions and booking pages, ready in one click. Preview them on your own site first, change every word and photo in the block editor, and remove a design again to get your old homepage and settings back.
+* New: the setup wizard lets you start with one of these websites.
+* New: blocks and shortcodes for destination tiles, room cards and a contact form that arrives under Inquiries: [readscope_destinations], [readscope_rooms], [readscope_contact_form].
+* New design for tour and hotel cards, the search bar, and the tour and hotel pages.
+* The plugin's styles now load after those of the theme, so buttons and fields keep their look in more themes. Custom CSS in a child theme may need a more specific selector.
+* Fixed: the price slider of the live filter had no label for screen readers.
 
 = 1.4.0 =
 * New: a five-step setup. Say what you sell, add your business and currency, pick a colour, choose how travelers pay, and publish your first tour or room with only a name, price and photo. It opens once by itself on new installations.

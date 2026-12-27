@@ -9,14 +9,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-27T13:14:45+00:00\n"
+"POT-Creation-Date: 2026-12-27T15:46:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: the-readscope-tour-and-accommodation-booking\n"
 
 #. Plugin Name of the plugin
 #: the-readscope-tour-and-accommodation-booking.php
-#: app/Providers/AdminServiceProvider.php:174
+#: app/Providers/AdminServiceProvider.php:180
 msgid "The Readscope Tour and Accommodation Booking"
 msgstr ""
 
@@ -44,8 +44,8 @@ msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
 #: app/Admin/ActivityLogPage.php:47
-#: app/Providers/AdminServiceProvider.php:221
-#: app/Providers/AdminServiceProvider.php:222
+#: app/Providers/AdminServiceProvider.php:227
+#: app/Providers/AdminServiceProvider.php:228
 msgid "Activity Log"
 msgstr ""
 
@@ -83,6 +83,7 @@ msgid "Booking code"
 msgstr ""
 
 #: app/Admin/ActivityLogPage.php:83
+#: app/Templates/SampleListings.php:75
 #: templates/cards/tour-card.php:80
 #: templates/mobile-book-bar.php:21
 msgid "From"
@@ -156,7 +157,7 @@ msgid "Welcome back! Overview of your travel packages, hotel rooms, and live boo
 msgstr ""
 
 #: app/Admin/AdminDashboard.php:62
-#: app/Providers/AdminServiceProvider.php:213
+#: app/Providers/AdminServiceProvider.php:219
 msgid "Reports"
 msgstr ""
 
@@ -242,8 +243,8 @@ msgstr ""
 
 #: app/Admin/AdminDashboard.php:162
 #: app/Admin/DocumentationPage.php:103
-#: app/Providers/AdminServiceProvider.php:239
-#: app/Providers/AdminServiceProvider.php:240
+#: app/Providers/AdminServiceProvider.php:254
+#: app/Providers/AdminServiceProvider.php:255
 msgid "Setup Wizard"
 msgstr ""
 
@@ -256,7 +257,7 @@ msgid "See how your site looks with ready-made tours, hotels and rooms, priced i
 msgstr ""
 
 #: app/Admin/AdminDashboard.php:175
-#: app/Providers/AdminServiceProvider.php:401
+#: app/Providers/AdminServiceProvider.php:419
 msgid "Import Demo Data"
 msgstr ""
 
@@ -371,7 +372,7 @@ msgstr ""
 
 #: app/Admin/BookingsTable.php:185
 #: app/Admin/BookingsTable.php:266
-#: app/Admin/SetupWizard.php:148
+#: app/Admin/SetupWizard.php:154
 msgid "Payment"
 msgstr ""
 
@@ -436,6 +437,7 @@ msgstr ""
 #: app/Admin/BookingsTable.php:406
 #: app/Admin/BookingsTable.php:603
 #: app/Admin/BookingsTable.php:698
+#: app/Admin/TemplatesPage.php:123
 msgid "Cancel"
 msgstr ""
 
@@ -598,7 +600,7 @@ msgid "Add Note"
 msgstr ""
 
 #: app/Admin/BookingsTable.php:454
-#: app/Providers/TemplateServiceProvider.php:718
+#: app/Providers/TemplateServiceProvider.php:708
 #: templates/booking-panel.php:283
 #: templates/booking-voucher.php:45
 #: templates/my-bookings.php:296
@@ -1897,8 +1899,8 @@ msgid "Shortcode [readscope_customer_dashboard] gives travelers a self-service p
 msgstr ""
 
 #: app/Admin/InquiriesTable.php:57
-#: app/Providers/AdminServiceProvider.php:203
-#: app/Providers/AdminServiceProvider.php:204
+#: app/Providers/AdminServiceProvider.php:209
+#: app/Providers/AdminServiceProvider.php:210
 msgid "Inquiries"
 msgstr ""
 
@@ -2312,7 +2314,7 @@ msgid "Network error during dry-run scan."
 msgstr ""
 
 #: app/Admin/ScriptTexts.php:76
-#: app/Admin/SetupWizard.php:53
+#: app/Admin/SetupWizard.php:57
 msgid "Saving..."
 msgstr ""
 
@@ -2346,7 +2348,7 @@ msgid "Network connection error."
 msgstr ""
 
 #: app/Admin/ScriptTexts.php:95
-#: app/Providers/AdminServiceProvider.php:1187
+#: app/Providers/AdminServiceProvider.php:1205
 msgid "Failed to update availability."
 msgstr ""
 
@@ -2442,23 +2444,25 @@ msgstr ""
 
 #: app/Admin/SettingsPage.php:74
 #: app/Admin/SetupGuide.php:196
-#: app/Admin/SetupWizard.php:463
-#: app/Admin/SetupWizard.php:496
-#: app/Admin/SetupWizard.php:532
-#: app/Admin/SetupWizard.php:628
-#: app/Admin/SetupWizard.php:747
-#: app/Providers/AdminServiceProvider.php:485
-#: app/Providers/AdminServiceProvider.php:803
-#: app/Providers/AdminServiceProvider.php:838
-#: app/Providers/AdminServiceProvider.php:862
-#: app/Providers/AdminServiceProvider.php:914
+#: app/Admin/SetupWizard.php:484
+#: app/Admin/SetupWizard.php:517
+#: app/Admin/SetupWizard.php:553
+#: app/Admin/SetupWizard.php:649
+#: app/Admin/SetupWizard.php:768
+#: app/Admin/TemplatesPage.php:65
+#: app/Admin/TemplatesPage.php:175
+#: app/Providers/AdminServiceProvider.php:503
+#: app/Providers/AdminServiceProvider.php:821
+#: app/Providers/AdminServiceProvider.php:856
+#: app/Providers/AdminServiceProvider.php:880
+#: app/Providers/AdminServiceProvider.php:932
 #: app/Services/ExportService.php:482
 #: app/Services/ExportService.php:537
 msgid "Unauthorized access."
 msgstr ""
 
 #: app/Admin/SettingsPage.php:223
-#: app/Admin/SetupWizard.php:521
+#: app/Admin/SetupWizard.php:542
 msgid "Settings saved successfully."
 msgstr ""
 
@@ -2569,7 +2573,7 @@ msgid "Your Business"
 msgstr ""
 
 #: app/Admin/SettingsPage.php:401
-#: app/Admin/SetupWizard.php:145
+#: app/Admin/SetupWizard.php:151
 msgid "What you sell"
 msgstr ""
 
@@ -2734,7 +2738,7 @@ msgid "These exchange rates are used when travelers switch currencies with [read
 msgstr ""
 
 #: app/Admin/SettingsPage.php:535
-#: app/Admin/SetupWizard.php:241
+#: app/Admin/SetupWizard.php:248
 #: app/Services/ExportService.php:339
 msgid "Currency"
 msgstr ""
@@ -3604,7 +3608,7 @@ msgid "Add"
 msgstr ""
 
 #: app/Admin/SetupGuide.php:154
-#: app/Admin/SetupWizard.php:420
+#: app/Admin/SetupWizard.php:440
 msgid "Make a test booking"
 msgstr ""
 
@@ -3630,623 +3634,755 @@ msgstr ""
 msgid "done"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:54
+#: app/Admin/SetupWizard.php:58
+#: app/Admin/TemplatesPage.php:45
 msgid "Adding sample tours and photos. This can take a minute..."
 msgstr ""
 
-#: app/Admin/SetupWizard.php:55
+#: app/Admin/SetupWizard.php:59
+#: app/Admin/TemplatesPage.php:46
+msgid "Creating your pages..."
+msgstr ""
+
+#: app/Admin/SetupWizard.php:60
 msgid "This step could not be saved. Please try again."
 msgstr ""
 
-#: app/Admin/SetupWizard.php:56
-#: app/Providers/TemplateServiceProvider.php:714
+#: app/Admin/SetupWizard.php:61
+#: app/Providers/TemplateServiceProvider.php:704
 #: templates/thank-you.php:41
 msgid "Connection problem. Please try again."
 msgstr ""
 
-#: app/Admin/SetupWizard.php:57
-#: app/Admin/SetupWizard.php:380
+#: app/Admin/SetupWizard.php:62
+#: app/Admin/SetupWizard.php:400
 msgid "Choose a photo"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:58
+#: app/Admin/SetupWizard.php:63
 msgid "Use this photo"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:72
+#: app/Admin/SetupWizard.php:77
 msgid "Australia"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:73
+#: app/Admin/SetupWizard.php:78
 msgid "Austria"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:74
+#: app/Admin/SetupWizard.php:79
 msgid "Bangladesh"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:75
+#: app/Admin/SetupWizard.php:80
 msgid "Belgium"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:76
+#: app/Admin/SetupWizard.php:81
 msgid "Canada"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:77
+#: app/Admin/SetupWizard.php:82
 msgid "Finland"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:78
+#: app/Admin/SetupWizard.php:83
 msgid "France"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:79
+#: app/Admin/SetupWizard.php:84
 msgid "Germany"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:80
+#: app/Admin/SetupWizard.php:85
 msgid "Greece"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:81
+#: app/Admin/SetupWizard.php:86
 msgid "India"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:82
+#: app/Admin/SetupWizard.php:87
 msgid "Ireland"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:83
+#: app/Admin/SetupWizard.php:88
 msgid "Italy"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:84
+#: app/Admin/SetupWizard.php:89
 msgid "Netherlands"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:85
+#: app/Admin/SetupWizard.php:90
 msgid "Portugal"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:86
+#: app/Admin/SetupWizard.php:91
 msgid "Spain"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:87
+#: app/Admin/SetupWizard.php:92
 msgid "United Arab Emirates"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:88
+#: app/Admin/SetupWizard.php:93
 msgid "United Kingdom"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:89
+#: app/Admin/SetupWizard.php:94
 msgid "United States"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:117
+#: app/Admin/SetupWizard.php:122
 msgid "You do not have permission to access the setup wizard."
 msgstr ""
 
-#: app/Admin/SetupWizard.php:146
-#: app/Admin/SetupWizard.php:213
+#: app/Admin/SetupWizard.php:152
+#: app/Admin/SetupWizard.php:220
 msgid "Your business"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:147
-#: app/Admin/SetupWizard.php:276
+#: app/Admin/SetupWizard.php:153
+#: app/Admin/SetupWizard.php:283
 msgid "Look & pages"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:149
+#: app/Admin/SetupWizard.php:155
 msgid "First listing"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:152
-#: app/Admin/SetupWizard.php:165
-#: app/Blocks/BlockManager.php:56
+#: app/Admin/SetupWizard.php:158
+#: app/Admin/SetupWizard.php:172
+#: app/Blocks/BlockManager.php:59
+#: app/Templates/Designs/Design.php:62
 msgid "Tours"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:152
+#: app/Admin/SetupWizard.php:158
 msgid "Day trips, packages and activities"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:153
+#: app/Admin/SetupWizard.php:159
 msgid "Hotels & rooms"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:153
+#: app/Admin/SetupWizard.php:159
 msgid "Hotels, resorts, cottages and homestays"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:154
+#: app/Admin/SetupWizard.php:160
 msgid "Both"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:154
+#: app/Admin/SetupWizard.php:160
 msgid "Tours and places to stay"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:157
+#: app/Admin/SetupWizard.php:163
 msgid "Teal"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:158
+#: app/Admin/SetupWizard.php:164
 msgid "Ocean"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:159
+#: app/Admin/SetupWizard.php:165
 msgid "Forest"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:160
+#: app/Admin/SetupWizard.php:166
 msgid "Sunset"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:161
+#: app/Admin/SetupWizard.php:167
 msgid "Berry"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:162
+#: app/Admin/SetupWizard.php:168
 #: templates/booking-panel.php:168
 msgid "Night"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:166
-#: app/Blocks/BlockManager.php:57
+#: app/Admin/SetupWizard.php:169
+msgid "Earth"
+msgstr ""
+
+#: app/Admin/SetupWizard.php:173
+#: app/Blocks/BlockManager.php:60
 msgid "Hotels"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:167
+#: app/Admin/SetupWizard.php:174
 msgid "Search with filters"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:168
+#: app/Admin/SetupWizard.php:175
 msgid "Track my booking"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:169
+#: app/Admin/SetupWizard.php:176
 msgid "Booking confirmation"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:170
+#: app/Admin/SetupWizard.php:177
+#: app/Templates/Designs/Design.php:67
+#: app/Templates/Designs/Design.php:298
 msgid "My bookings"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:171
+#: app/Admin/SetupWizard.php:178
 msgid "Wishlist"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:177
+#: app/Admin/SetupWizard.php:184
 msgid "Set up your booking website"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:178
+#: app/Admin/SetupWizard.php:185
 msgid "Five short steps. You can change everything later in Settings."
 msgstr ""
 
-#: app/Admin/SetupWizard.php:194
+#: app/Admin/SetupWizard.php:201
 msgid "What do you sell?"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:195
+#: app/Admin/SetupWizard.php:202
 msgid "Menus you do not need are hidden."
 msgstr ""
 
-#: app/Admin/SetupWizard.php:207
-#: app/Admin/SetupWizard.php:270
-#: app/Admin/SetupWizard.php:364
+#: app/Admin/SetupWizard.php:214
+#: app/Admin/SetupWizard.php:277
+#: app/Admin/SetupWizard.php:384
 msgid "Continue"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:214
+#: app/Admin/SetupWizard.php:221
 msgid "Shown to travelers in booking emails."
 msgstr ""
 
-#: app/Admin/SetupWizard.php:217
+#: app/Admin/SetupWizard.php:224
 msgid "Business name"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:222
+#: app/Admin/SetupWizard.php:229
 msgid "Email for new bookings"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:226
+#: app/Admin/SetupWizard.php:233
+#: templates/contact-form.php:29
 msgid "Phone (optional)"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:232
+#: app/Admin/SetupWizard.php:239
 msgid "Country"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:234
+#: app/Admin/SetupWizard.php:241
 msgid "Another country"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:253
+#: app/Admin/SetupWizard.php:260
 msgid "Prices look like"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:253
+#: app/Admin/SetupWizard.php:260
 msgid "Change"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:256
+#: app/Admin/SetupWizard.php:263
 msgid "Currency symbol"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:260
+#: app/Admin/SetupWizard.php:267
 msgid "Symbol position"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:262
+#: app/Admin/SetupWizard.php:269
 msgid "Before the amount"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:263
+#: app/Admin/SetupWizard.php:270
 msgid "After the amount"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:264
+#: app/Admin/SetupWizard.php:271
 msgid "Before the amount, with a space"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:265
+#: app/Admin/SetupWizard.php:272
 msgid "After the amount, with a space"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:277
-msgid "Pick a colour for buttons and links. Your theme keeps its own design."
+#: app/Admin/SetupWizard.php:284
+msgid "Start with a ready-made website or keep your own, and pick a colour for buttons and links."
 msgstr ""
 
-#: app/Admin/SetupWizard.php:280
-msgid "Colour"
+#: app/Admin/SetupWizard.php:287
+msgid "Start with a complete website"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:282
-msgid "Current"
-msgstr ""
-
-#: app/Admin/SetupWizard.php:291
-msgid "Sample content is already on this site."
+#: app/Admin/SetupWizard.php:292
+#: app/Admin/TemplatesPage.php:96
+#: app/Templates/Preview.php:134
+msgid "Preview"
 msgstr ""
 
 #: app/Admin/SetupWizard.php:296
+msgid "Keep my own homepage and only add the booking pages"
+msgstr ""
+
+#: app/Admin/SetupWizard.php:300
+msgid "Colour"
+msgstr ""
+
+#: app/Admin/SetupWizard.php:302
+msgid "Current"
+msgstr ""
+
+#: app/Admin/SetupWizard.php:311
+msgid "Sample content is already on this site."
+msgstr ""
+
+#: app/Admin/SetupWizard.php:316
 msgid "Add sample content"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:297
+#: app/Admin/SetupWizard.php:317
 msgid "Ready-made listings with descriptions, prices and day plans, so you can see how your site will look. Delete them whenever you like."
 msgstr ""
 
-#: app/Admin/SetupWizard.php:304
+#: app/Admin/SetupWizard.php:324
 msgid "Turn my homepage into a travel homepage"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:305
+#: app/Admin/SetupWizard.php:325
 msgid "Shows the search bar, destinations, tours and hotels instead of the latest posts. Leave it off if your theme already has a homepage you like."
 msgstr ""
 
-#: app/Admin/SetupWizard.php:311
+#: app/Admin/SetupWizard.php:331
 msgid "The pages your website needs are created for you."
 msgstr ""
 
-#: app/Admin/SetupWizard.php:311
+#: app/Admin/SetupWizard.php:331
 msgid "Choose pages"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:318
+#: app/Admin/SetupWizard.php:338
 msgid "Create my pages"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:325
+#: app/Admin/SetupWizard.php:345
 msgid "How will travelers pay?"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:326
+#: app/Admin/SetupWizard.php:346
 msgid "Travelers see this after they book."
 msgstr ""
 
-#: app/Admin/SetupWizard.php:332
+#: app/Admin/SetupWizard.php:352
 msgid "Cash when they arrive"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:333
+#: app/Admin/SetupWizard.php:353
 msgid "Nothing to set up."
 msgstr ""
 
-#: app/Admin/SetupWizard.php:340
+#: app/Admin/SetupWizard.php:360
 msgid "Bank transfer or mobile wallet"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:341
+#: app/Admin/SetupWizard.php:361
 msgid "Travelers pay to your account and send you the transaction number."
 msgstr ""
 
-#: app/Admin/SetupWizard.php:346
+#: app/Admin/SetupWizard.php:366
 msgid "Bank or wallet name"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:350
+#: app/Admin/SetupWizard.php:370
 msgid "Account holder"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:355
+#: app/Admin/SetupWizard.php:375
 msgid "Account number"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:357
+#: app/Admin/SetupWizard.php:377
 msgid "You can fill this in later under Settings. Branch, IBAN and SWIFT are there too."
 msgstr ""
 
-#: app/Admin/SetupWizard.php:363
+#: app/Admin/SetupWizard.php:383
 msgid "Card and online payment can be added later."
 msgstr ""
 
-#: app/Admin/SetupWizard.php:370
+#: app/Admin/SetupWizard.php:390
 msgid "Add your first listing"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:371
+#: app/Admin/SetupWizard.php:391
 msgid "Only the basics. Add the description, day plan and more photos afterwards."
 msgstr ""
 
-#: app/Admin/SetupWizard.php:374
+#: app/Admin/SetupWizard.php:394
 msgid "A tour"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:375
+#: app/Admin/SetupWizard.php:395
 msgid "A hotel room"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:384
+#: app/Admin/SetupWizard.php:404
 msgid "Tour name"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:388
+#: app/Admin/SetupWizard.php:408
 msgid "Hotel name"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:392
+#: app/Admin/SetupWizard.php:412
 msgid "Room name"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:393
+#: app/Admin/SetupWizard.php:413
 msgid "Deluxe double room"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:397
+#: app/Admin/SetupWizard.php:417
 msgid "Price per person"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:397
+#: app/Admin/SetupWizard.php:417
 msgid "Price per night"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:401
+#: app/Admin/SetupWizard.php:421
 msgid "Days"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:405
+#: app/Admin/SetupWizard.php:425
 msgid "Guests per room"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:411
+#: app/Admin/SetupWizard.php:431
 msgid "Publish"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:411
+#: app/Admin/SetupWizard.php:431
 msgid "Skip for now"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:417
+#: app/Admin/SetupWizard.php:437
 msgid "Your booking website is ready"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:418
+#: app/Admin/SetupWizard.php:438
 msgid "Make a test booking to see what travelers see. You can delete it afterwards."
 msgstr ""
 
-#: app/Admin/SetupWizard.php:421
+#: app/Admin/SetupWizard.php:441
+#: app/Admin/TemplatesPage.php:91
+msgid "See the website"
+msgstr ""
+
+#: app/Admin/SetupWizard.php:442
 msgid "Add details to my listing"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:422
+#: app/Admin/SetupWizard.php:443
 msgid "Go to the dashboard"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:441
+#: app/Admin/SetupWizard.php:462
 msgid "Set up later"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:443
+#: app/Admin/SetupWizard.php:464
 msgid "Back"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:482
+#: app/Admin/SetupWizard.php:503
 msgid "Unknown step."
 msgstr ""
 
-#: app/Admin/SetupWizard.php:502
+#: app/Admin/SetupWizard.php:523
 msgid "Please enter your business name and a valid email address."
 msgstr ""
 
-#: app/Admin/SetupWizard.php:545
+#: app/Admin/SetupWizard.php:566
 msgid "Please enter a name and a price above zero."
 msgstr ""
 
-#: app/Admin/SetupWizard.php:566
+#: app/Admin/SetupWizard.php:587
 msgid "Your listing could not be published. Please try again."
 msgstr ""
 
 #. translators: 1: number of days, 2: number of nights
-#: app/Admin/SetupWizard.php:590
+#: app/Admin/SetupWizard.php:611
 #, php-format
 msgid "%1$d Days / %2$d Nights"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:591
+#: app/Admin/SetupWizard.php:612
 msgid "1 Day"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:639
+#: app/Admin/SetupWizard.php:660
 msgid "Tours & Trips"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:644
+#: app/Admin/SetupWizard.php:665
 msgid "Hotels & Accommodations"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:649
+#: app/Admin/SetupWizard.php:670
 msgid "Search Trips & Stays"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:654
-#: app/Providers/TemplateServiceProvider.php:198
+#: app/Admin/SetupWizard.php:675
+#: app/Providers/TemplateServiceProvider.php:206
 #: templates/thank-you.php:257
 msgid "Track My Booking"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:659
+#: app/Admin/SetupWizard.php:680
 msgid "My Wishlist"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:664
+#: app/Admin/SetupWizard.php:685
 msgid "Booking Confirmation"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:669
+#: app/Admin/SetupWizard.php:690
 msgid "My Bookings"
 msgstr ""
 
-#: app/Admin/SetupWizard.php:754
+#: app/Admin/SetupWizard.php:775
 msgid "Failed to import demo data. Please check logs."
 msgstr ""
 
-#: app/Blocks/BlockManager.php:50
-#: app/Providers/AdminServiceProvider.php:248
-#: app/Providers/AdminServiceProvider.php:249
+#: app/Admin/TemplatesPage.php:47
+msgid "Removing..."
+msgstr ""
+
+#: app/Admin/TemplatesPage.php:48
+msgid "Remove this design? Its pages, with any changes you made to them, go to the trash. Your homepage and settings go back to what they were before."
+msgstr ""
+
+#: app/Admin/TemplatesPage.php:49
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: app/Admin/TemplatesPage.php:75
+#: app/Providers/AdminServiceProvider.php:245
+#: app/Providers/AdminServiceProvider.php:246
+msgid "Templates"
+msgstr ""
+
+#: app/Admin/TemplatesPage.php:76
+msgid "A complete website in one click: homepage, tours or rooms, about, contact, questions and bookings. Change every word and photo afterwards in the normal WordPress editor."
+msgstr ""
+
+#: app/Admin/TemplatesPage.php:86
+msgid "In use"
+msgstr ""
+
+#: app/Admin/TemplatesPage.php:92
+msgid "Edit the homepage"
+msgstr ""
+
+#: app/Admin/TemplatesPage.php:93
+msgid "Remove"
+msgstr ""
+
+#: app/Admin/TemplatesPage.php:95
+#: app/Templates/Preview.php:141
+msgid "Use this design"
+msgstr ""
+
+#: app/Admin/TemplatesPage.php:100
+msgid "Before you open: change the example texts, above all the cancellation rules."
+msgstr ""
+
+#: app/Admin/TemplatesPage.php:111
+msgid "New pages are created. The pages you made yourself stay as they are, and you can remove the design again at any time."
+msgstr ""
+
+#: app/Admin/TemplatesPage.php:113
+msgid "The design in use now is removed first. Its pages, with any changes you made to them, go to the trash."
+msgstr ""
+
+#: app/Admin/TemplatesPage.php:115
+msgid "Make it my homepage"
+msgstr ""
+
+#: app/Admin/TemplatesPage.php:116
+msgid "Use the colours of the design for buttons and links"
+msgstr ""
+
+#: app/Admin/TemplatesPage.php:118
+msgid "Add sample tours and rooms, so the pages are not empty"
+msgstr ""
+
+#: app/Admin/TemplatesPage.php:122
+msgid "Create my website"
+msgstr ""
+
+#: app/Admin/TemplatesPage.php:155
+msgid "The pages could not be created. Please try again."
+msgstr ""
+
+#: app/Blocks/BlockManager.php:53
+#: app/Providers/AdminServiceProvider.php:263
+#: app/Providers/AdminServiceProvider.php:264
 msgid "Settings"
 msgstr ""
 
-#: app/Blocks/BlockManager.php:51
+#: app/Blocks/BlockManager.php:54
 msgid "Number of items"
 msgstr ""
 
-#: app/Blocks/BlockManager.php:52
+#: app/Blocks/BlockManager.php:55
 #: app/Elementor/Widgets/HotelGridWidget.php:74
 #: app/Elementor/Widgets/TourGridWidget.php:74
 msgid "Columns"
 msgstr ""
 
-#: app/Blocks/BlockManager.php:53
+#: app/Blocks/BlockManager.php:56
 msgid "Destination slug (empty for all)"
 msgstr ""
 
-#: app/Blocks/BlockManager.php:54
+#: app/Blocks/BlockManager.php:57
 msgid "Activity slug (empty for all)"
 msgstr ""
 
-#: app/Blocks/BlockManager.php:55
+#: app/Blocks/BlockManager.php:58
 msgid "Show"
 msgstr ""
 
-#: app/Blocks/BlockManager.php:58
+#: app/Blocks/BlockManager.php:61
 msgid "Tour or room ID (0 for the current page)"
 msgstr ""
 
-#: app/Blocks/BlockManager.php:59
-msgid "Item type"
-msgstr ""
-
-#: app/Blocks/BlockManager.php:60
-msgid "Tour"
-msgstr ""
-
-#: app/Blocks/BlockManager.php:61
-msgid "Room"
-msgstr ""
-
 #: app/Blocks/BlockManager.php:62
-msgid "Bookings per page"
+msgid "Hotel ID (0 for all hotels)"
 msgstr ""
 
 #: app/Blocks/BlockManager.php:63
-msgid "Show the summary boxes"
+msgid "Item type"
 msgstr ""
 
 #: app/Blocks/BlockManager.php:64
+msgid "Tour"
+msgstr ""
+
+#: app/Blocks/BlockManager.php:65
+msgid "Room"
+msgstr ""
+
+#: app/Blocks/BlockManager.php:66
+msgid "Bookings per page"
+msgstr ""
+
+#: app/Blocks/BlockManager.php:67
+msgid "Show the summary boxes"
+msgstr ""
+
+#: app/Blocks/BlockManager.php:68
 msgid "Nothing to preview here. The block shows its content on the live page."
 msgstr ""
 
-#: app/Blocks/BlockManager.php:80
+#: app/Blocks/BlockManager.php:84
 msgid "Readscope Travel Engine"
 msgstr ""
 
-#: app/Blocks/BlockManager.php:107
+#: app/Blocks/BlockManager.php:111
 msgid "Readscope Tour Grid"
 msgstr ""
 
-#: app/Blocks/BlockManager.php:110
+#: app/Blocks/BlockManager.php:114
 msgid "Display tours in a modern responsive grid layout."
 msgstr ""
 
-#: app/Blocks/BlockManager.php:125
+#: app/Blocks/BlockManager.php:129
 msgid "Readscope Hotel Grid"
 msgstr ""
 
-#: app/Blocks/BlockManager.php:128
+#: app/Blocks/BlockManager.php:132
 msgid "Display hotels and resorts in a responsive grid."
 msgstr ""
 
-#: app/Blocks/BlockManager.php:142
+#: app/Blocks/BlockManager.php:146
 msgid "Readscope Search Bar"
 msgstr ""
 
-#: app/Blocks/BlockManager.php:145
+#: app/Blocks/BlockManager.php:149
 msgid "Destination, date and traveler search filter bar."
 msgstr ""
 
-#: app/Blocks/BlockManager.php:154
+#: app/Blocks/BlockManager.php:158
 msgid "Readscope Filter & Search Grid"
 msgstr ""
 
-#: app/Blocks/BlockManager.php:157
+#: app/Blocks/BlockManager.php:161
 msgid "Live AJAX filtering by destination, price slider, and duration."
 msgstr ""
 
-#: app/Blocks/BlockManager.php:170
+#: app/Blocks/BlockManager.php:174
 msgid "Readscope Booking Panel"
 msgstr ""
 
-#: app/Blocks/BlockManager.php:173
+#: app/Blocks/BlockManager.php:177
 msgid "Interactive booking panel with instant pricing and checkout."
 msgstr ""
 
-#: app/Blocks/BlockManager.php:186
+#: app/Blocks/BlockManager.php:190
 msgid "Readscope Track My Booking"
 msgstr ""
 
-#: app/Blocks/BlockManager.php:189
+#: app/Blocks/BlockManager.php:193
 msgid "Self-service portal for travelers to check reservation status and download vouchers."
 msgstr ""
 
-#: app/Blocks/BlockManager.php:198
+#: app/Blocks/BlockManager.php:202
 msgid "Readscope Traveler Wishlist"
 msgstr ""
 
-#: app/Blocks/BlockManager.php:201
+#: app/Blocks/BlockManager.php:205
 msgid "Display saved favorite tours and hotels for the traveler."
 msgstr ""
 
-#: app/Blocks/BlockManager.php:213
+#: app/Blocks/BlockManager.php:217
 msgid "Readscope My Bookings Portal"
 msgstr ""
 
-#: app/Blocks/BlockManager.php:216
+#: app/Blocks/BlockManager.php:220
 msgid "Display traveler dashboard with upcoming trips, completed itineraries, and self-management actions."
+msgstr ""
+
+#: app/Blocks/BlockManager.php:233
+msgid "Readscope Destinations"
+msgstr ""
+
+#: app/Blocks/BlockManager.php:236
+msgid "Photo tiles of your destinations. The photo is that of the newest tour there."
+msgstr ""
+
+#: app/Blocks/BlockManager.php:246
+msgid "Readscope Rooms"
+msgstr ""
+
+#: app/Blocks/BlockManager.php:249
+msgid "Room cards with price. Each leads to the room on its hotel page."
+msgstr ""
+
+#: app/Blocks/BlockManager.php:263
+msgid "Readscope Contact Form"
+msgstr ""
+
+#: app/Blocks/BlockManager.php:266
+msgid "Visitors write to you. Messages arrive under Inquiries."
 msgstr ""
 
 #: app/Cli/ReadscopeCli.php:111
@@ -4355,23 +4491,23 @@ msgstr ""
 msgid "Failed to compute pricing quote."
 msgstr ""
 
-#: app/Database/Seeder.php:657
+#: app/Database/Seeder.php:660
 msgid "Demo content is already imported. Skipping duplicate generation."
 msgstr ""
 
-#: app/Database/Seeder.php:688
+#: app/Database/Seeder.php:691
 msgid "Failed to insert demo item. Aborted and rolled back."
 msgstr ""
 
 #. translators: 1: Tours count, 2: Hotels count, 3: Rooms count
-#: app/Database/Seeder.php:752
+#: app/Database/Seeder.php:755
 #, php-format
 msgid "Demo content imported: %1$d tours, %2$d hotels, %3$d rooms."
 msgstr ""
 
 #. translators: 1: Tours count, 2: Hotels count, 3: Rooms count
-#: app/Database/Seeder.php:765
-#: app/Providers/AdminServiceProvider.php:588
+#: app/Database/Seeder.php:768
+#: app/Providers/AdminServiceProvider.php:606
 #, php-format
 msgid "Sample data successfully imported! Created %1$d Tours, %2$d Hotels, and %3$d Rooms."
 msgstr ""
@@ -4729,7 +4865,8 @@ msgid "New Destination Name"
 msgstr ""
 
 #: app/PostTypes/TourPostType.php:103
-#: app/Providers/TemplateServiceProvider.php:1067
+#: app/Providers/TemplateServiceProvider.php:1057
+#: app/Templates/Designs/Design.php:63
 msgid "Destinations"
 msgstr ""
 
@@ -4782,139 +4919,139 @@ msgstr ""
 msgid "Tour Features"
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:175
+#: app/Providers/AdminServiceProvider.php:181
 msgid "Readscope"
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:185
-#: app/Providers/AdminServiceProvider.php:186
+#: app/Providers/AdminServiceProvider.php:191
+#: app/Providers/AdminServiceProvider.php:192
 msgid "Dashboard"
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:194
-#: app/Providers/AdminServiceProvider.php:195
+#: app/Providers/AdminServiceProvider.php:200
+#: app/Providers/AdminServiceProvider.php:201
 msgid "Bookings"
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:212
+#: app/Providers/AdminServiceProvider.php:218
 msgid "Reports & Analytics"
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:230
-#: app/Providers/AdminServiceProvider.php:231
+#: app/Providers/AdminServiceProvider.php:236
+#: app/Providers/AdminServiceProvider.php:237
 msgid "Docs & Features"
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:389
+#: app/Providers/AdminServiceProvider.php:407
 msgid "Welcome to Readscope Booking!"
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:392
+#: app/Providers/AdminServiceProvider.php:410
 msgid "Five short steps and your site can take bookings. Or look around with sample content first."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:398
+#: app/Providers/AdminServiceProvider.php:416
 msgid "Start setup"
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:404
+#: app/Providers/AdminServiceProvider.php:422
 msgid "Docs & Features Hub"
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:449
+#: app/Providers/AdminServiceProvider.php:467
 msgid "Your site sits behind another server. Without a quick fix, real customers can get blocked after only a few bookings."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:454
+#: app/Providers/AdminServiceProvider.php:472
 msgid "Fix this for me"
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:515
+#: app/Providers/AdminServiceProvider.php:533
 msgid "Too many attempts. Please try again later."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:524
+#: app/Providers/AdminServiceProvider.php:542
 msgid "Email confirmation"
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:548
-#: app/Providers/AdminServiceProvider.php:564
-#: app/Providers/AdminServiceProvider.php:607
-#: app/Providers/AdminServiceProvider.php:635
-#: app/Providers/AdminServiceProvider.php:658
-#: app/Providers/AdminServiceProvider.php:760
-#: app/Providers/AdminServiceProvider.php:782
-#: app/Providers/AdminServiceProvider.php:1088
-#: app/Providers/AdminServiceProvider.php:1201
+#: app/Providers/AdminServiceProvider.php:566
+#: app/Providers/AdminServiceProvider.php:582
+#: app/Providers/AdminServiceProvider.php:625
+#: app/Providers/AdminServiceProvider.php:653
+#: app/Providers/AdminServiceProvider.php:676
+#: app/Providers/AdminServiceProvider.php:778
+#: app/Providers/AdminServiceProvider.php:800
+#: app/Providers/AdminServiceProvider.php:1106
+#: app/Providers/AdminServiceProvider.php:1219
 msgid "Unauthorized permission."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:571
+#: app/Providers/AdminServiceProvider.php:589
 msgid "Failed to import sample demo data. Please check server logs."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:577
+#: app/Providers/AdminServiceProvider.php:595
 msgid "Demo content is already imported."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:614
+#: app/Providers/AdminServiceProvider.php:632
 msgid "Invalid booking ID or status."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:643
+#: app/Providers/AdminServiceProvider.php:661
 msgid "Could not revoke the links for this booking."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:647
+#: app/Providers/AdminServiceProvider.php:665
 msgid "Previously shared voucher links no longer work. New links are generated automatically."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:679
+#: app/Providers/AdminServiceProvider.php:697
 msgid "Please fill in all required fields."
 msgstr ""
 
 #. translators: %s: Booking Reference Code
-#: app/Providers/AdminServiceProvider.php:712
+#: app/Providers/AdminServiceProvider.php:730
 #, php-format
 msgid "Manual booking created successfully! Reference Code: #%s"
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:716
+#: app/Providers/AdminServiceProvider.php:734
 msgid "Failed to create manual booking."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:768
+#: app/Providers/AdminServiceProvider.php:786
 msgid "Inquiry status updated."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:770
+#: app/Providers/AdminServiceProvider.php:788
 msgid "Failed to update inquiry status."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:789
+#: app/Providers/AdminServiceProvider.php:807
 msgid "Inquiry deleted."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:791
+#: app/Providers/AdminServiceProvider.php:809
 msgid "Failed to delete inquiry."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:814
+#: app/Providers/AdminServiceProvider.php:832
 msgid "Please enter a valid email address."
 msgstr ""
 
 #. translators: %s: Email address
-#: app/Providers/AdminServiceProvider.php:823
+#: app/Providers/AdminServiceProvider.php:841
 #, php-format
 msgid "Test email successfully dispatched to %s!"
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:826
+#: app/Providers/AdminServiceProvider.php:844
 msgid "Mail sending failed. Please verify your WordPress SMTP settings."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:867
-#: app/Providers/AdminServiceProvider.php:1251
+#: app/Providers/AdminServiceProvider.php:885
+#: app/Providers/AdminServiceProvider.php:1269
 #: app/Services/BookingService.php:605
 #: app/Services/PaymentService.php:326
 #: app/Shortcodes/MyBookingsShortcode.php:506
@@ -4922,75 +5059,75 @@ msgstr ""
 msgid "Invalid booking ID."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:877
+#: app/Providers/AdminServiceProvider.php:895
 msgid "System / Guest"
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:882
+#: app/Providers/AdminServiceProvider.php:900
 msgid "Internal Staff Note"
 msgstr ""
 
 #. translators: %s: Staff or user display name
-#: app/Providers/AdminServiceProvider.php:890
+#: app/Providers/AdminServiceProvider.php:908
 #, php-format
 msgid "Logged by: %s"
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:899
+#: app/Providers/AdminServiceProvider.php:917
 msgid "No activity logs recorded yet for this booking."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:921
+#: app/Providers/AdminServiceProvider.php:939
 msgid "Note content cannot be empty."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:927
+#: app/Providers/AdminServiceProvider.php:945
 msgid "Internal note added successfully."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:929
+#: app/Providers/AdminServiceProvider.php:947
 msgid "Failed to record note."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:955
-#: app/Providers/AdminServiceProvider.php:1018
+#: app/Providers/AdminServiceProvider.php:973
+#: app/Providers/AdminServiceProvider.php:1036
 msgid "Invalid or missing booking reference code."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:969
-#: app/Providers/AdminServiceProvider.php:1032
+#: app/Providers/AdminServiceProvider.php:987
+#: app/Providers/AdminServiceProvider.php:1050
 #: app/Services/BookingService.php:626
 #: app/Shortcodes/MyBookingsShortcode.php:336
 #: app/Shortcodes/MyBookingsShortcode.php:391
 msgid "Booking not found."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:983
+#: app/Providers/AdminServiceProvider.php:1001
 msgid "Access denied. Invalid voucher security token."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:1048
+#: app/Providers/AdminServiceProvider.php:1066
 msgid "Access denied. Invalid calendar security token."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:1053
+#: app/Providers/AdminServiceProvider.php:1071
 msgid "Could not generate calendar file."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:1111
+#: app/Providers/AdminServiceProvider.php:1129
 #: app/Services/InventoryService.php:748
 msgid "Invalid item ID."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:1150
+#: app/Providers/AdminServiceProvider.php:1168
 msgid "Please provide a valid item ID and date."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:1246
+#: app/Providers/AdminServiceProvider.php:1264
 msgid "Unauthorized permission to record payments."
 msgstr ""
 
-#: app/Providers/AdminServiceProvider.php:1284
+#: app/Providers/AdminServiceProvider.php:1302
 msgid "Security verification failed. Please refresh the page."
 msgstr ""
 
@@ -5031,139 +5168,139 @@ msgid "Remove photo"
 msgstr ""
 
 #: app/Providers/MetaBoxServiceProvider.php:128
-#: app/Providers/TemplateServiceProvider.php:734
-#: app/Providers/TemplateServiceProvider.php:1463
+#: app/Providers/TemplateServiceProvider.php:724
+#: app/Providers/TemplateServiceProvider.php:1453
 #: app/Support/functions.php:469
 #: templates/search-bar.php:46
 msgid "January"
 msgstr ""
 
 #: app/Providers/MetaBoxServiceProvider.php:129
-#: app/Providers/TemplateServiceProvider.php:735
-#: app/Providers/TemplateServiceProvider.php:1463
+#: app/Providers/TemplateServiceProvider.php:725
+#: app/Providers/TemplateServiceProvider.php:1453
 #: app/Support/functions.php:469
 #: templates/search-bar.php:46
 msgid "February"
 msgstr ""
 
 #: app/Providers/MetaBoxServiceProvider.php:130
-#: app/Providers/TemplateServiceProvider.php:736
-#: app/Providers/TemplateServiceProvider.php:1463
+#: app/Providers/TemplateServiceProvider.php:726
+#: app/Providers/TemplateServiceProvider.php:1453
 #: app/Support/functions.php:469
 #: templates/search-bar.php:46
 msgid "March"
 msgstr ""
 
 #: app/Providers/MetaBoxServiceProvider.php:131
-#: app/Providers/TemplateServiceProvider.php:737
-#: app/Providers/TemplateServiceProvider.php:1464
+#: app/Providers/TemplateServiceProvider.php:727
+#: app/Providers/TemplateServiceProvider.php:1454
 #: app/Support/functions.php:470
 #: templates/search-bar.php:47
 msgid "April"
 msgstr ""
 
 #: app/Providers/MetaBoxServiceProvider.php:132
-#: app/Providers/TemplateServiceProvider.php:738
-#: app/Providers/TemplateServiceProvider.php:1464
+#: app/Providers/TemplateServiceProvider.php:728
+#: app/Providers/TemplateServiceProvider.php:1454
 #: app/Support/functions.php:470
 #: templates/search-bar.php:47
 msgid "May"
 msgstr ""
 
 #: app/Providers/MetaBoxServiceProvider.php:133
-#: app/Providers/TemplateServiceProvider.php:739
-#: app/Providers/TemplateServiceProvider.php:1464
+#: app/Providers/TemplateServiceProvider.php:729
+#: app/Providers/TemplateServiceProvider.php:1454
 #: app/Support/functions.php:470
 #: templates/search-bar.php:47
 msgid "June"
 msgstr ""
 
 #: app/Providers/MetaBoxServiceProvider.php:134
-#: app/Providers/TemplateServiceProvider.php:740
-#: app/Providers/TemplateServiceProvider.php:1465
+#: app/Providers/TemplateServiceProvider.php:730
+#: app/Providers/TemplateServiceProvider.php:1455
 #: app/Support/functions.php:471
 #: templates/search-bar.php:48
 msgid "July"
 msgstr ""
 
 #: app/Providers/MetaBoxServiceProvider.php:135
-#: app/Providers/TemplateServiceProvider.php:741
-#: app/Providers/TemplateServiceProvider.php:1465
+#: app/Providers/TemplateServiceProvider.php:731
+#: app/Providers/TemplateServiceProvider.php:1455
 #: app/Support/functions.php:471
 #: templates/search-bar.php:48
 msgid "August"
 msgstr ""
 
 #: app/Providers/MetaBoxServiceProvider.php:136
-#: app/Providers/TemplateServiceProvider.php:742
-#: app/Providers/TemplateServiceProvider.php:1465
+#: app/Providers/TemplateServiceProvider.php:732
+#: app/Providers/TemplateServiceProvider.php:1455
 #: app/Support/functions.php:471
 #: templates/search-bar.php:48
 msgid "September"
 msgstr ""
 
 #: app/Providers/MetaBoxServiceProvider.php:137
-#: app/Providers/TemplateServiceProvider.php:743
-#: app/Providers/TemplateServiceProvider.php:1466
+#: app/Providers/TemplateServiceProvider.php:733
+#: app/Providers/TemplateServiceProvider.php:1456
 #: app/Support/functions.php:472
 #: templates/search-bar.php:49
 msgid "October"
 msgstr ""
 
 #: app/Providers/MetaBoxServiceProvider.php:138
-#: app/Providers/TemplateServiceProvider.php:744
-#: app/Providers/TemplateServiceProvider.php:1466
+#: app/Providers/TemplateServiceProvider.php:734
+#: app/Providers/TemplateServiceProvider.php:1456
 #: app/Support/functions.php:472
 #: templates/search-bar.php:49
 msgid "November"
 msgstr ""
 
 #: app/Providers/MetaBoxServiceProvider.php:139
-#: app/Providers/TemplateServiceProvider.php:745
-#: app/Providers/TemplateServiceProvider.php:1466
+#: app/Providers/TemplateServiceProvider.php:735
+#: app/Providers/TemplateServiceProvider.php:1456
 #: app/Support/functions.php:472
 #: templates/search-bar.php:49
 msgid "December"
 msgstr ""
 
 #: app/Providers/MetaBoxServiceProvider.php:142
-#: app/Providers/TemplateServiceProvider.php:726
+#: app/Providers/TemplateServiceProvider.php:716
 #: views/admin/metaboxes/availability-metabox.php:53
 msgid "Mon"
 msgstr ""
 
 #: app/Providers/MetaBoxServiceProvider.php:143
-#: app/Providers/TemplateServiceProvider.php:727
+#: app/Providers/TemplateServiceProvider.php:717
 #: views/admin/metaboxes/availability-metabox.php:54
 msgid "Tue"
 msgstr ""
 
 #: app/Providers/MetaBoxServiceProvider.php:144
-#: app/Providers/TemplateServiceProvider.php:728
+#: app/Providers/TemplateServiceProvider.php:718
 #: views/admin/metaboxes/availability-metabox.php:55
 msgid "Wed"
 msgstr ""
 
 #: app/Providers/MetaBoxServiceProvider.php:145
-#: app/Providers/TemplateServiceProvider.php:729
+#: app/Providers/TemplateServiceProvider.php:719
 #: views/admin/metaboxes/availability-metabox.php:56
 msgid "Thu"
 msgstr ""
 
 #: app/Providers/MetaBoxServiceProvider.php:146
-#: app/Providers/TemplateServiceProvider.php:730
+#: app/Providers/TemplateServiceProvider.php:720
 #: views/admin/metaboxes/availability-metabox.php:57
 msgid "Fri"
 msgstr ""
 
 #: app/Providers/MetaBoxServiceProvider.php:147
-#: app/Providers/TemplateServiceProvider.php:731
+#: app/Providers/TemplateServiceProvider.php:721
 #: views/admin/metaboxes/availability-metabox.php:58
 msgid "Sat"
 msgstr ""
 
 #: app/Providers/MetaBoxServiceProvider.php:148
-#: app/Providers/TemplateServiceProvider.php:725
+#: app/Providers/TemplateServiceProvider.php:715
 #: views/admin/metaboxes/availability-metabox.php:59
 msgid "Sun"
 msgstr ""
@@ -5191,7 +5328,7 @@ msgid "%d date(s) selected"
 msgstr ""
 
 #: app/Providers/MetaBoxServiceProvider.php:158
-#: app/Providers/TemplateServiceProvider.php:708
+#: app/Providers/TemplateServiceProvider.php:698
 #: views/admin/metaboxes/availability-metabox.php:67
 msgid "Available"
 msgstr ""
@@ -5233,6 +5370,8 @@ msgid "City"
 msgstr ""
 
 #: app/Providers/MetaBoxServiceProvider.php:227
+#: app/Templates/Designs/BoutiqueHotel.php:53
+#: app/Templates/Designs/BoutiqueHotel.php:82
 #: templates/booking-panel.php:99
 #: templates/booking-panel.php:112
 msgid "Rooms"
@@ -5268,234 +5407,235 @@ msgstr ""
 msgid "Invalid or missing security token."
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:140
-#: app/Providers/TemplateServiceProvider.php:196
-#: templates/single-tour.php:25
+#: app/Providers/TemplateServiceProvider.php:147
+#: app/Providers/TemplateServiceProvider.php:204
+#: templates/single-tour.php:24
 msgctxt "public archive title"
 msgid "Tours"
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:143
-#: app/Providers/TemplateServiceProvider.php:197
-#: templates/single-hotel.php:28
+#: app/Providers/TemplateServiceProvider.php:150
+#: app/Providers/TemplateServiceProvider.php:205
+#: templates/single-hotel.php:27
 msgctxt "public archive title"
 msgid "Hotels"
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:296
+#: app/Providers/TemplateServiceProvider.php:304
 msgid "Search trips"
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:374
+#: app/Providers/TemplateServiceProvider.php:386
 msgid "Book tours and hotels"
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:692
+#: app/Providers/TemplateServiceProvider.php:682
 #: templates/booking-lookup.php:27
 #: templates/my-bookings.php:77
 msgid "Processing..."
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:693
+#: app/Providers/TemplateServiceProvider.php:683
 msgid "Booking successful!"
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:694
+#: app/Providers/TemplateServiceProvider.php:684
 msgid "Saved to wishlist"
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:695
+#: app/Providers/TemplateServiceProvider.php:685
 #: app/Support/functions.php:429
 #: app/Support/functions.php:430
 msgid "Save to wishlist"
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:696
+#: app/Providers/TemplateServiceProvider.php:686
 #: templates/thank-you.php:38
 msgid "Submitting..."
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:697
+#: app/Providers/TemplateServiceProvider.php:687
 #: templates/cards/hotel-card.php:82
-#: templates/single-hotel.php:158
+#: templates/cards/room-card.php:49
+#: templates/single-hotel.php:157
 msgid "night"
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:698
+#: app/Providers/TemplateServiceProvider.php:688
 msgid "person"
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:699
+#: app/Providers/TemplateServiceProvider.php:689
 msgid "Calculating the price..."
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:700
+#: app/Providers/TemplateServiceProvider.php:690
 msgid "Saved"
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:701
-#: templates/single-hotel.php:61
-#: templates/single-tour.php:62
+#: app/Providers/TemplateServiceProvider.php:691
+#: templates/single-hotel.php:60
+#: templates/single-tour.php:61
 msgid "Save"
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:702
+#: app/Providers/TemplateServiceProvider.php:692
 msgid "Choose your travel dates before applying a code."
 msgstr ""
 
 #. translators: 1: price per night, 2: number of rooms, 3: number of nights
-#: app/Providers/TemplateServiceProvider.php:704
+#: app/Providers/TemplateServiceProvider.php:694
 #, php-format
 msgid "%1$s × %2$s room(s) × %3$s night(s)"
 msgstr ""
 
 #. translators: 1: price per person, 2: number of guests
-#: app/Providers/TemplateServiceProvider.php:706
+#: app/Providers/TemplateServiceProvider.php:696
 #, php-format
 msgid "%1$s × %2$s guest(s)"
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:707
+#: app/Providers/TemplateServiceProvider.php:697
 #: templates/booking-panel.php:177
 msgid "Discount"
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:709
+#: app/Providers/TemplateServiceProvider.php:699
 msgid "Sold out or unavailable"
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:710
+#: app/Providers/TemplateServiceProvider.php:700
 msgid "Booking is not available right now. Please contact us."
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:711
+#: app/Providers/TemplateServiceProvider.php:701
 msgid "Processing your booking..."
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:712
+#: app/Providers/TemplateServiceProvider.php:702
 msgid "Your booking has been received."
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:713
+#: app/Providers/TemplateServiceProvider.php:703
 msgid "Please check your details and try again."
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:715
+#: app/Providers/TemplateServiceProvider.php:705
 msgid "Sending your inquiry..."
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:716
+#: app/Providers/TemplateServiceProvider.php:706
 msgid "Inquiry sent successfully!"
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:717
+#: app/Providers/TemplateServiceProvider.php:707
 msgid "Your inquiry could not be sent. Please try again."
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:719
+#: app/Providers/TemplateServiceProvider.php:709
 msgid "Previous"
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:720
+#: app/Providers/TemplateServiceProvider.php:710
 msgid "Photos"
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:721
+#: app/Providers/TemplateServiceProvider.php:711
 msgid "Next"
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:747
+#: app/Providers/TemplateServiceProvider.php:737
 msgid "Sold out"
 msgstr ""
 
 #. translators: %d: seats left
-#: app/Providers/TemplateServiceProvider.php:749
+#: app/Providers/TemplateServiceProvider.php:739
 #, php-format
 msgid "%d left"
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:750
+#: app/Providers/TemplateServiceProvider.php:740
 #: templates/search-bar.php:42
 msgid "Any day"
 msgstr ""
 
 #. translators: %d: number of tours
-#: app/Providers/TemplateServiceProvider.php:752
+#: app/Providers/TemplateServiceProvider.php:742
 #, php-format
 msgid "%d tours open"
 msgstr ""
 
 #. translators: %d: number of hotels
-#: app/Providers/TemplateServiceProvider.php:754
+#: app/Providers/TemplateServiceProvider.php:744
 #, php-format
 msgid "%d hotels open"
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:755
+#: app/Providers/TemplateServiceProvider.php:745
 #: templates/search-bar.php:88
 msgid "Each date shows open tours, then open hotels."
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:756
+#: app/Providers/TemplateServiceProvider.php:746
 msgid "Loading dates..."
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:757
+#: app/Providers/TemplateServiceProvider.php:747
 msgid "Now choose a check-out date."
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:758
+#: app/Providers/TemplateServiceProvider.php:748
 msgid "Those nights are not fully open. Choose another check-out."
 msgstr ""
 
 #. translators: 1: check-in date, 2: check-out date
 #. translators: 1: Check-in time, 2: Check-out time
-#: app/Providers/TemplateServiceProvider.php:760
-#: templates/single-hotel.php:49
+#: app/Providers/TemplateServiceProvider.php:750
+#: templates/single-hotel.php:48
 #, php-format
 msgid "Check-in: %1$s | Check-out: %2$s"
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:1004
+#: app/Providers/TemplateServiceProvider.php:994
 msgid "Find your next tour or hotel."
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:1109
-#: app/Providers/TemplateServiceProvider.php:1612
+#: app/Providers/TemplateServiceProvider.php:1099
+#: app/Providers/TemplateServiceProvider.php:1602
 msgid "Tours you can book"
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:1110
-#: app/Providers/TemplateServiceProvider.php:1279
-#: app/Providers/TemplateServiceProvider.php:1613
+#: app/Providers/TemplateServiceProvider.php:1100
+#: app/Providers/TemplateServiceProvider.php:1269
+#: app/Providers/TemplateServiceProvider.php:1603
 msgid "See all tours"
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:1154
-#: app/Providers/TemplateServiceProvider.php:1700
+#: app/Providers/TemplateServiceProvider.php:1144
+#: app/Providers/TemplateServiceProvider.php:1690
 msgid "Places to stay"
 msgstr ""
 
-#: app/Providers/TemplateServiceProvider.php:1155
-#: app/Providers/TemplateServiceProvider.php:1280
-#: app/Providers/TemplateServiceProvider.php:1701
+#: app/Providers/TemplateServiceProvider.php:1145
+#: app/Providers/TemplateServiceProvider.php:1270
+#: app/Providers/TemplateServiceProvider.php:1691
 msgid "See all hotels"
 msgstr ""
 
 #. translators: %s: destination name
-#: app/Providers/TemplateServiceProvider.php:1270
+#: app/Providers/TemplateServiceProvider.php:1260
 #, php-format
 msgid "More tours in %s"
 msgstr ""
 
 #. translators: %s: destination name
-#: app/Providers/TemplateServiceProvider.php:1275
+#: app/Providers/TemplateServiceProvider.php:1265
 #, php-format
 msgid "Places to stay in %s"
 msgstr ""
 
 #. translators: %d: number of tours
-#: app/Providers/TemplateServiceProvider.php:1471
+#: app/Providers/TemplateServiceProvider.php:1461
 #, php-format
 msgid "%d tour"
 msgid_plural "%d tours"
@@ -5503,7 +5643,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of hotels
-#: app/Providers/TemplateServiceProvider.php:1472
+#: app/Providers/TemplateServiceProvider.php:1462
 #, php-format
 msgid "%d hotel"
 msgid_plural "%d hotels"
@@ -5511,13 +5651,13 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: tour count text, 2: hotel count text, 3: date, 4: number of travelers
-#: app/Providers/TemplateServiceProvider.php:1474
+#: app/Providers/TemplateServiceProvider.php:1464
 #, php-format
 msgid "%1$s and %2$s are open on %3$s for %4$d travelers."
 msgstr ""
 
 #. translators: 1: number of tours, 2: date, 3: number of travelers
-#: app/Providers/TemplateServiceProvider.php:1477
+#: app/Providers/TemplateServiceProvider.php:1467
 #, php-format
 msgid "%1$d tour is open on %2$s for %3$d traveler."
 msgid_plural "%1$d tours are open on %2$s for %3$d traveler."
@@ -5525,7 +5665,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of tours, 2: date, 3: number of travelers
-#: app/Providers/TemplateServiceProvider.php:1478
+#: app/Providers/TemplateServiceProvider.php:1468
 #, php-format
 msgid "%1$d tour is open on %2$s for %3$d travelers."
 msgid_plural "%1$d tours are open on %2$s for %3$d travelers."
@@ -5533,31 +5673,31 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: hotel count text, 2: date, 3: number of travelers
-#: app/Providers/TemplateServiceProvider.php:1481
+#: app/Providers/TemplateServiceProvider.php:1471
 #, php-format
 msgid "%1$s is open on %2$s for %3$d travelers."
 msgid_plural "%1$s are open on %2$s for %3$d travelers."
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/Providers/TemplateServiceProvider.php:1483
+#: app/Providers/TemplateServiceProvider.php:1473
 msgid "No tours or hotels are open on that day. Try another date."
 msgstr ""
 
 #. translators: %s: destination
-#: app/Providers/TemplateServiceProvider.php:1486
+#: app/Providers/TemplateServiceProvider.php:1476
 #, php-format
 msgid "Destination: %s"
 msgstr ""
 
 #. translators: %s: destination
-#: app/Providers/TemplateServiceProvider.php:1491
+#: app/Providers/TemplateServiceProvider.php:1481
 #, php-format
 msgid "Tours and hotels in %s."
 msgstr ""
 
 #. translators: %s: destination
-#: app/Providers/TemplateServiceProvider.php:1492
+#: app/Providers/TemplateServiceProvider.php:1482
 #, php-format
 msgid "Tours in %s."
 msgstr ""
@@ -6537,11 +6677,11 @@ msgstr ""
 msgid "items found"
 msgstr ""
 
-#: app/Shortcodes/FilterSearchShortcode.php:375
+#: app/Shortcodes/FilterSearchShortcode.php:374
 msgid "No results found matching your filters."
 msgstr ""
 
-#: app/Shortcodes/FilterSearchShortcode.php:376
+#: app/Shortcodes/FilterSearchShortcode.php:375
 msgid "Try adjusting your keywords, budget, or destination criteria."
 msgstr ""
 
@@ -6571,6 +6711,10 @@ msgstr ""
 
 #: app/Shortcodes/MyBookingsShortcode.php:548
 msgid "Please log in to continue."
+msgstr ""
+
+#: app/Shortcodes/RoomGridShortcode.php:79
+msgid "No rooms have been added yet."
 msgstr ""
 
 #: app/Shortcodes/ThankYouShortcode.php:122
@@ -6837,6 +6981,688 @@ msgstr ""
 
 #: app/Support/Privacy.php:427
 msgid "Financial booking records have been anonymized and retained for legal and tax accounting obligations."
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:28
+msgid "Boutique hotel"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:33
+msgid "For one hotel, resort or guest house. Calm colours, large photos and your rooms with prices."
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:54
+#: app/Templates/Designs/BoutiqueHotel.php:121
+msgid "Around the hotel"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:61
+#: app/Templates/Designs/BoutiqueHotel.php:91
+msgid "Hotel pool in a garden"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:62
+#: app/Templates/Designs/BoutiqueHotel.php:90
+msgid "Bright room with a large bed"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:74
+msgid "Stay a little longer"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:75
+msgid "Quiet rooms, a pool under the palms and time that belongs to you."
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:76
+#: app/Templates/Designs/BoutiqueHotel.php:149
+msgid "See the rooms"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:76
+msgid "Ask us"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:78
+msgid "Hotel pool under palm trees in the evening"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:82
+msgid "Book directly with us. You see the price for your nights before you send anything."
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:82
+msgid "All rooms"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:87
+msgid "A day with us"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:90
+msgid "Morning"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:90
+msgid "Sleep in. The curtains are thick and nobody knocks."
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:91
+msgid "Afternoon"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:91
+msgid "A swim, a book and the shade of the garden."
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:92
+#: app/Templates/Designs/BoutiqueHotel.php:126
+msgid "Sunset on a wide beach"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:92
+msgid "Evening"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:92
+msgid "Walk down to the water and watch the sky change."
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:97
+msgid "Good to know"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:99
+msgid "Arrival"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:99
+msgid "Check-in from 2 pm. Tell us if you come late, and we will wait for you."
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:100
+msgid "Departure"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:100
+msgid "Check-out until 11 am. You can leave your bags with us."
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:101
+msgid "Families"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:101
+msgid "Ask us for an extra bed or a cot when you book."
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:104
+msgid "When may we expect you?"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:104
+msgid "Send us your dates or a question. We answer by email."
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:121
+msgid "Write here what guests can reach on foot, and what is worth a longer trip."
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:126
+msgid "On foot"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:126
+msgid "Name the beach, the market or the view that is close by."
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:127
+msgid "Path between thatched cottages"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:127
+msgid "Half a day"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:127
+msgid "A village, a garden or a temple with a car or a bicycle."
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:128
+#: app/Templates/Designs/DayTours.php:68
+msgid "Waves below a rocky coast"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:128
+msgid "A full day"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:128
+msgid "Your favourite trip, and when to leave to miss the crowds."
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:131
+msgid "Shall we arrange a trip?"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:131
+msgid "Tell us what you like. We know the drivers and the guides."
+msgstr ""
+
+#. translators: %s: name of the business
+#: app/Templates/Designs/BoutiqueHotel.php:141
+#: app/Templates/Designs/Design.php:209
+#, php-format
+msgid "About %s"
+msgstr ""
+
+#. translators: %s: name of the business
+#: app/Templates/Designs/BoutiqueHotel.php:141
+msgid "Write here how the house began and who runs it today. Two or three sentences are enough."
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:147
+msgid "Small enough to know your name"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:148
+msgid "We look after the house ourselves. If you need something, you talk to the people who can change it."
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:152
+#: app/Templates/Designs/Design.php:228
+msgid "Questions before you book?"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:152
+#: app/Templates/Designs/Design.php:228
+#: app/Templates/Designs/Design.php:275
+msgid "Write to us or call. We are happy to help."
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:159
+msgid "How do I book a room?"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:159
+msgid "Open a room, choose your nights and send the form. You get an email with your booking code."
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:160
+#: app/Templates/Designs/Design.php:286
+msgid "How do I pay?"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:160
+#: app/Templates/Designs/Design.php:286
+msgid "You see the ways to pay on the booking form before you send it."
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:161
+msgid "Can I change my nights?"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:161
+msgid "Yes, if the room is still free. Send us your booking code and the new dates."
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:162
+msgid "Can I arrive late?"
+msgstr ""
+
+#: app/Templates/Designs/BoutiqueHotel.php:162
+msgid "Yes. Tell us your arrival time in the booking form or by phone."
+msgstr ""
+
+#: app/Templates/Designs/DayTours.php:28
+msgid "Day tours"
+msgstr ""
+
+#: app/Templates/Designs/DayTours.php:33
+msgid "For day trips, boat trips and activities. Bright and playful, with your trips right at the top."
+msgstr ""
+
+#: app/Templates/Designs/DayTours.php:49
+#: app/Templates/Designs/DayTours.php:99
+msgid "Wooden boats on a river bank"
+msgstr ""
+
+#: app/Templates/Designs/DayTours.php:50
+msgid "Green lake between mountains"
+msgstr ""
+
+#: app/Templates/Designs/DayTours.php:61
+msgid "Back by dinner, with a story to tell"
+msgstr ""
+
+#: app/Templates/Designs/DayTours.php:62
+msgid "Short trips for people with one free day. Choose a date, meet your guide and go."
+msgstr ""
+
+#: app/Templates/Designs/DayTours.php:63
+msgid "See the trips"
+msgstr ""
+
+#: app/Templates/Designs/DayTours.php:67
+msgid "Camel in front of the setting sun"
+msgstr ""
+
+#: app/Templates/Designs/DayTours.php:69
+#: app/Templates/Designs/TourOperator.php:50
+msgid "Clouds in a green valley"
+msgstr ""
+
+#: app/Templates/Designs/DayTours.php:74
+msgid "What will you do tomorrow?"
+msgstr ""
+
+#: app/Templates/Designs/DayTours.php:74
+msgid "All trips"
+msgstr ""
+
+#: app/Templates/Designs/DayTours.php:79
+msgid "How your day goes"
+msgstr ""
+
+#: app/Templates/Designs/DayTours.php:81
+msgid "We meet"
+msgstr ""
+
+#: app/Templates/Designs/DayTours.php:81
+msgid "The meeting point and time are on your voucher."
+msgstr ""
+
+#: app/Templates/Designs/DayTours.php:82
+msgid "We explore"
+msgstr ""
+
+#: app/Templates/Designs/DayTours.php:82
+msgid "Your guide knows the way, the stories and the best place for photos."
+msgstr ""
+
+#: app/Templates/Designs/DayTours.php:83
+msgid "We bring you back"
+msgstr ""
+
+#: app/Templates/Designs/DayTours.php:83
+msgid "In time for dinner, tired and happy."
+msgstr ""
+
+#: app/Templates/Designs/DayTours.php:88
+msgid "Pick a place"
+msgstr ""
+
+#: app/Templates/Designs/DayTours.php:88
+#: app/Templates/Designs/TourOperator.php:72
+msgid "All destinations"
+msgstr ""
+
+#: app/Templates/Designs/DayTours.php:95
+msgid "What to bring"
+msgstr ""
+
+#: app/Templates/Designs/DayTours.php:96
+msgid "Good shoes, water, sun cream and your voucher on your phone. If a trip needs anything else, its page tells you."
+msgstr ""
+
+#: app/Templates/Designs/DayTours.php:97
+msgid "More questions"
+msgstr ""
+
+#: app/Templates/Designs/DayTours.php:101
+msgid "Coming with a group?"
+msgstr ""
+
+#: app/Templates/Designs/DayTours.php:101
+msgid "Schools, teams and families: tell us how many you are, and we will plan your day."
+msgstr ""
+
+#: app/Templates/Designs/Design.php:61
+msgid "Home"
+msgstr ""
+
+#: app/Templates/Designs/Design.php:64
+msgid "About us"
+msgstr ""
+
+#: app/Templates/Designs/Design.php:65
+msgid "Contact"
+msgstr ""
+
+#: app/Templates/Designs/Design.php:66
+#: app/Templates/Designs/Design.php:263
+msgid "Questions & cancellation"
+msgstr ""
+
+#: app/Templates/Designs/Design.php:151
+msgid "Send us a message"
+msgstr ""
+
+#: app/Templates/Designs/Design.php:172
+msgid "Find your tour"
+msgstr ""
+
+#: app/Templates/Designs/Design.php:172
+msgid "Filter by place, price or length. Open a tour to see the day plan and the free dates."
+msgstr ""
+
+#: app/Templates/Designs/Design.php:183
+msgid "Our rooms"
+msgstr ""
+
+#: app/Templates/Designs/Design.php:183
+msgid "Open a room to see all its photos, choose your nights and book."
+msgstr ""
+
+#: app/Templates/Designs/Design.php:194
+msgid "Where we go"
+msgstr ""
+
+#: app/Templates/Designs/Design.php:194
+msgid "Pick a place to see every tour we run there."
+msgstr ""
+
+#: app/Templates/Designs/Design.php:196
+msgid "Somewhere else in mind?"
+msgstr ""
+
+#: app/Templates/Designs/Design.php:196
+msgid "Tell us where and when. We will let you know what is possible."
+msgstr ""
+
+#. translators: %s: name of the business
+#: app/Templates/Designs/Design.php:209
+msgid "Write here who you are and why you started. Two or three sentences are enough."
+msgstr ""
+
+#: app/Templates/Designs/Design.php:215
+msgid "Travel is personal, so we are too"
+msgstr ""
+
+#: app/Templates/Designs/Design.php:216
+msgid "When you write to us, a person who knows the place answers. We tell you what a trip is really like: how far you walk, how early you get up and what is worth the money."
+msgstr ""
+
+#: app/Templates/Designs/Design.php:217
+msgid "If something changes on the way, you have our number."
+msgstr ""
+
+#: app/Templates/Designs/Design.php:223
+msgid "Clear prices"
+msgstr ""
+
+#: app/Templates/Designs/Design.php:223
+msgid "You see the full price before you book, and what it includes."
+msgstr ""
+
+#: app/Templates/Designs/Design.php:224
+msgid "Honest advice"
+msgstr ""
+
+#: app/Templates/Designs/Design.php:224
+msgid "If another trip or another season suits you better, we say so."
+msgstr ""
+
+#: app/Templates/Designs/Design.php:225
+msgid "Easy to reach"
+msgstr ""
+
+#: app/Templates/Designs/Design.php:225
+msgid "Before, during and after your trip."
+msgstr ""
+
+#: app/Templates/Designs/Design.php:241
+msgid "Talk to us"
+msgstr ""
+
+#: app/Templates/Designs/Design.php:241
+msgid "Ask about a date, a group or a special wish. We answer by email."
+msgstr ""
+
+#: app/Templates/Designs/Design.php:248
+msgid "Call us"
+msgstr ""
+
+#: app/Templates/Designs/Design.php:250
+msgid "Already booked?"
+msgstr ""
+
+#: app/Templates/Designs/Design.php:251
+msgid "See my booking"
+msgstr ""
+
+#: app/Templates/Designs/Design.php:263
+msgid "What travelers ask us most, and what happens when plans change."
+msgstr ""
+
+#: app/Templates/Designs/Design.php:267
+msgid "Cancellation"
+msgstr ""
+
+#: app/Templates/Designs/Design.php:268
+msgid "This is an example. Change it to the rules of your business before you take bookings."
+msgstr ""
+
+#: app/Templates/Designs/Design.php:270
+msgid "7 days or more before"
+msgstr ""
+
+#: app/Templates/Designs/Design.php:270
+msgid "You get the full amount back."
+msgstr ""
+
+#: app/Templates/Designs/Design.php:271
+msgid "2 to 6 days before"
+msgstr ""
+
+#: app/Templates/Designs/Design.php:271
+msgid "You get half of the amount back."
+msgstr ""
+
+#: app/Templates/Designs/Design.php:272
+msgid "Less than 48 hours"
+msgstr ""
+
+#: app/Templates/Designs/Design.php:272
+msgid "We cannot give money back, but ask us about another date."
+msgstr ""
+
+#: app/Templates/Designs/Design.php:275
+msgid "Did not find your answer?"
+msgstr ""
+
+#: app/Templates/Designs/Design.php:285
+msgid "How do I book?"
+msgstr ""
+
+#: app/Templates/Designs/Design.php:285
+msgid "Open a tour, choose a free date and the number of travelers, and send the form. You get an email with your booking code."
+msgstr ""
+
+#: app/Templates/Designs/Design.php:287
+msgid "Can I change my booking?"
+msgstr ""
+
+#: app/Templates/Designs/Design.php:287
+msgid "Yes, if the new date is still free. Send us your booking code and the date you want."
+msgstr ""
+
+#: app/Templates/Designs/Design.php:288
+msgid "Can you plan a trip for our group?"
+msgstr ""
+
+#: app/Templates/Designs/Design.php:288
+msgid "Yes. Tell us how many you are, when you want to travel and what you like."
+msgstr ""
+
+#: app/Templates/Designs/Design.php:298
+msgid "See your trips, download your voucher or ask for a change."
+msgstr ""
+
+#: app/Templates/Designs/TourOperator.php:28
+msgid "Tour operator"
+msgstr ""
+
+#: app/Templates/Designs/TourOperator.php:33
+msgid "For agencies with tours in several places. A large photo with the search bar first, then destinations and tours."
+msgstr ""
+
+#: app/Templates/Designs/TourOperator.php:49
+#: app/Templates/Designs/TourOperator.php:82
+msgid "Train below snowy cliffs"
+msgstr ""
+
+#: app/Templates/Designs/TourOperator.php:61
+msgid "Green cliff above a turquoise sea"
+msgstr ""
+
+#: app/Templates/Designs/TourOperator.php:64
+msgid "Go further than the guidebook"
+msgstr ""
+
+#: app/Templates/Designs/TourOperator.php:65
+msgid "Tours with local guides, a clear day plan and a price you know before you leave."
+msgstr ""
+
+#: app/Templates/Designs/TourOperator.php:72
+msgid "Where would you like to go?"
+msgstr ""
+
+#: app/Templates/Designs/TourOperator.php:77
+msgid "Tours you can book now"
+msgstr ""
+
+#: app/Templates/Designs/TourOperator.php:77
+msgid "Choose a date online and get your confirmation by email."
+msgstr ""
+
+#: app/Templates/Designs/TourOperator.php:77
+msgid "All tours"
+msgstr ""
+
+#: app/Templates/Designs/TourOperator.php:85
+msgid "We plan it, you enjoy it"
+msgstr ""
+
+#: app/Templates/Designs/TourOperator.php:86
+msgid "Transport, beds, tickets and guides are arranged before you leave. Every tour page tells you what is included, what is not and what each day brings."
+msgstr ""
+
+#: app/Templates/Designs/TourOperator.php:87
+msgid "How we work"
+msgstr ""
+
+#: app/Templates/Designs/TourOperator.php:92
+msgid "From idea to boarding in three steps"
+msgstr ""
+
+#: app/Templates/Designs/TourOperator.php:94
+msgid "Choose a tour"
+msgstr ""
+
+#: app/Templates/Designs/TourOperator.php:94
+msgid "Compare the day plans, photos and prices."
+msgstr ""
+
+#: app/Templates/Designs/TourOperator.php:95
+msgid "Pick your date"
+msgstr ""
+
+#: app/Templates/Designs/TourOperator.php:95
+msgid "The calendar shows how many places are left."
+msgstr ""
+
+#: app/Templates/Designs/TourOperator.php:96
+msgid "Pack your bag"
+msgstr ""
+
+#: app/Templates/Designs/TourOperator.php:96
+msgid "Your voucher with all the details arrives by email."
+msgstr ""
+
+#: app/Templates/Designs/TourOperator.php:99
+msgid "Need a trip made for you?"
+msgstr ""
+
+#: app/Templates/Designs/TourOperator.php:99
+msgid "Tell us who is coming, when and what you like. We will plan the rest."
+msgstr ""
+
+#: app/Templates/Installer.php:251
+msgid "Travel website"
+msgstr ""
+
+#: app/Templates/PageView.php:40
+msgid "Readscope full width"
+msgstr ""
+
+#: app/Templates/SampleListings.php:60
+msgid "Cliffs and temples by the sea"
+msgstr ""
+
+#: app/Templates/SampleListings.php:61
+msgid "By train through the mountains"
+msgstr ""
+
+#: app/Templates/SampleListings.php:62
+msgid "Desert evening with dinner"
+msgstr ""
+
+#: app/Templates/SampleListings.php:63
+msgid "Above the clouds in the hills"
+msgstr ""
+
+#: app/Templates/SampleListings.php:64
+msgid "Sunset on the long beach"
+msgstr ""
+
+#: app/Templates/SampleListings.php:65
+msgid "A day on the green lake"
+msgstr ""
+
+#. translators: %d: number of days
+#: app/Templates/SampleListings.php:71
+#, php-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/Templates/SampleListings.php:76
+#: templates/cards/tour-card.php:86
+msgid "Explore"
+msgstr ""
+
+#: app/Templates/SampleListings.php:85
+msgid "Garden room"
+msgstr ""
+
+#: app/Templates/SampleListings.php:86
+msgid "Sea view room"
+msgstr ""
+
+#: app/Templates/SampleListings.php:87
+msgid "Family suite"
+msgstr ""
+
+#: app/Templates/SampleListings.php:109
+msgid "Bali"
+msgstr ""
+
+#: app/Templates/SampleListings.php:110
+msgid "Switzerland"
+msgstr ""
+
+#: app/Templates/SampleListings.php:111
+msgid "Dubai"
+msgstr ""
+
+#: app/Templates/SampleListings.php:112
+msgid "Sajek"
+msgstr ""
+
+#: app/Templates/SampleListings.php:113
+msgid "Cox's Bazar"
 msgstr ""
 
 #: templates/booking-lookup.php:16
@@ -7242,14 +8068,38 @@ msgstr ""
 msgid "View Rooms"
 msgstr ""
 
+#. translators: %d: guests who fit in the room
+#. translators: %d: Maximum guests
+#: templates/cards/room-card.php:32
+#: templates/single-hotel.php:137
+#, php-format
+msgid "Up to %d Guests"
+msgstr ""
+
+#: templates/cards/room-card.php:51
+msgid "View room"
+msgstr ""
+
 #. translators: %d: Maximum guests allowed
 #: templates/cards/tour-card.php:54
 #, php-format
 msgid "Max: %d"
 msgstr ""
 
-#: templates/cards/tour-card.php:86
-msgid "Explore"
+#: templates/contact-form.php:20
+msgid "Your name"
+msgstr ""
+
+#: templates/contact-form.php:25
+msgid "Your email"
+msgstr ""
+
+#: templates/contact-form.php:34
+msgid "Your message"
+msgstr ""
+
+#: templates/contact-form.php:44
+msgid "Send message"
 msgstr ""
 
 #: templates/emails/admin-booking-cancelled.php:29
@@ -7779,40 +8629,34 @@ msgstr ""
 msgid "More travelers"
 msgstr ""
 
-#: templates/single-hotel.php:57
-#: templates/single-tour.php:58
+#: templates/single-hotel.php:56
+#: templates/single-tour.php:57
 msgid "reviews"
 msgstr ""
 
-#: templates/single-hotel.php:80
+#: templates/single-hotel.php:79
 msgid "Property Amenities & Highlights"
 msgstr ""
 
-#: templates/single-hotel.php:91
+#: templates/single-hotel.php:90
 msgid "About this Property"
 msgstr ""
 
-#: templates/single-hotel.php:99
+#: templates/single-hotel.php:98
 msgid "Available Room Types & Rates"
 msgstr ""
 
 #. translators: %s: room name
-#: templates/single-hotel.php:111
+#: templates/single-hotel.php:110
 #, php-format
 msgid "Open photos of %s"
 msgstr ""
 
-#. translators: %d: Maximum guests
-#: templates/single-hotel.php:138
-#, php-format
-msgid "Up to %d Guests"
-msgstr ""
-
-#: templates/single-hotel.php:162
+#: templates/single-hotel.php:161
 msgid "Reserve Room"
 msgstr ""
 
-#: templates/single-hotel.php:178
+#: templates/single-hotel.php:177
 msgid "No rooms currently available for this property."
 msgstr ""
 
@@ -7821,48 +8665,48 @@ msgid "See rooms"
 msgstr ""
 
 #. translators: 1: Minimum guests, 2: Maximum guests
-#: templates/single-tour.php:49
+#: templates/single-tour.php:48
 #, php-format
 msgid "Min: %1$d | Max: %2$d Pax"
 msgstr ""
 
-#: templates/single-tour.php:81
+#: templates/single-tour.php:80
 msgid "Tour Overview & Description"
 msgstr ""
 
-#: templates/single-tour.php:93
+#: templates/single-tour.php:92
 msgid "Day by Day Itinerary"
 msgstr ""
 
-#: templates/single-tour.php:101
+#: templates/single-tour.php:100
 msgid "Meals:"
 msgstr ""
 
-#: templates/single-tour.php:118
+#: templates/single-tour.php:117
 msgid "What's Included & Excluded"
 msgstr ""
 
-#: templates/single-tour.php:122
+#: templates/single-tour.php:121
 msgid "Included"
 msgstr ""
 
-#: templates/single-tour.php:133
+#: templates/single-tour.php:132
 msgid "Excluded"
 msgstr ""
 
-#: templates/single-tour.php:148
+#: templates/single-tour.php:147
 msgid "Meeting & Logistics"
 msgstr ""
 
-#: templates/single-tour.php:152
+#: templates/single-tour.php:151
 msgid "Pickup / Meeting Point:"
 msgstr ""
 
-#: templates/single-tour.php:158
+#: templates/single-tour.php:157
 msgid "Drop-off Point:"
 msgstr ""
 
-#: templates/single-tour.php:172
+#: templates/single-tour.php:171
 msgid "Frequently Asked Questions"
 msgstr ""
 

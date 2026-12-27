@@ -19,7 +19,7 @@
     --trv-line: rgb(15 23 42 / 0.1);
     --trv-shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 8px 24px -12px rgb(15 23 42 / 0.16);
     --trv-shadow-lg: 0 2px 4px rgb(15 23 42 / 0.04), 0 24px 48px -20px rgb(15 23 42 / 0.28);
-    --trv-tint: color-mix(in srgb, var(--trv-primary) 9%, #fff);
+    --trv-tint: color-mix(in srgb, var(--trv-primary) 5%, #fff); /* light enough for text in the main colour */
 
     /* Type scale. max() keeps the designed size as a floor (themes that shrink the root font) and grows
        with the visitor's own browser text size. */
@@ -55,6 +55,56 @@
 
 :where([class^="readscope-"], [class*=" readscope-"]) :where(input, select, textarea, button) {
     font-family: inherit;
+}
+
+/* Many themes colour every button on hover and focus ("[type=button]:hover"). Ours keep their own colours; the
+   hover styles further down still apply. */
+.readscope-btn:is(:hover, :focus) {
+    background-color: var(--trv-primary);
+    color: var(--trv-btn-color);
+}
+
+.readscope-btn-inquiry:is(:hover, :focus),
+.readscope-search-date-btn:is(:hover, :focus) {
+    background-color: transparent;
+    color: var(--trv-text-main);
+}
+
+.readscope-btn-inquiry:is(:hover, :focus) {
+    color: var(--trv-primary-text);
+}
+
+.counter-btn:is(:hover, :focus),
+.readscope-guest-minus:is(:hover, :focus),
+.readscope-guest-plus:is(:hover, :focus),
+.readscope-cal-prev:is(:hover, :focus),
+.readscope-cal-next:is(:hover, :focus),
+.readscope-wishlist-toggle:is(:hover, :focus),
+.readscope-wishlist-toggle-single:is(:hover, :focus) {
+    background-color: #fff;
+    color: var(--trv-text-main);
+}
+
+.readscope-cal-day:is(:hover, :focus),
+.readscope-gallery-item:is(:hover, :focus),
+.readscope-btn-reset-filters:is(:hover, :focus) {
+    background-color: #f1f5f9;
+    color: var(--trv-text-main);
+}
+
+.readscope-lightbox-close:is(:hover, :focus),
+.readscope-lightbox-prev:is(:hover, :focus),
+.readscope-lightbox-next:is(:hover, :focus) {
+    background-color: rgb(255 255 255 / 0.2);
+    color: #fff;
+}
+
+.readscope-cal-prev,
+.readscope-cal-next,
+.readscope-lightbox-close,
+.readscope-lightbox-prev,
+.readscope-lightbox-next {
+    padding: 0;
 }
 
 /* Headings follow the theme's heading font (Bengali in Anek Bangla). This needs to beat a theme's own
@@ -2775,7 +2825,7 @@
 
 .readscope-payment-text small {
     font-size: var(--trv-text-xs);
-    color: var(--trv-text-muted);
+    color: #475569; /* readable on the tint of the chosen option too */
     line-height: 1.45;
 }
 
@@ -2824,4 +2874,147 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
+}
+
+/* ---- Destination tiles */
+.readscope-destinations {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    grid-auto-rows: 260px;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.readscope-destinations li {
+    margin: 0;
+}
+
+.readscope-destinations li:first-child:not(:nth-last-child(-n+3)) {
+    grid-column: span 2;
+}
+
+.readscope-destinations a {
+    position: relative;
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--trv-radius-lg);
+    color: #fff;
+    text-decoration: none;
+}
+
+.readscope-destinations img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.readscope-destinations a::after {
+    content: "";
+    position: absolute;
+    inset: 40% 0 0;
+    background: linear-gradient(transparent, rgba(8, 20, 30, 0.8));
+}
+
+.readscope-destinations span {
+    position: absolute;
+    z-index: 1;
+    right: 20px;
+    bottom: 16px;
+    left: 20px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.readscope-destinations a:hover img {
+    transform: scale(1.05);
+}
+
+.readscope-destinations a:focus-visible {
+    outline: 3px solid var(--trv-primary);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .readscope-destinations {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 180px;
+        gap: 12px;
+    }
+
+    .readscope-destinations li:first-child:nth-last-child(odd) {
+        grid-column: span 2;
+    }
+
+    .readscope-destinations span {
+        right: 14px;
+        bottom: 12px;
+        left: 14px;
+        font-size: 17px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .readscope-destinations img {
+        transition: none;
+    }
+
+    .readscope-destinations a:hover img {
+        transform: none;
+    }
+}
+
+/* ---- Contact form */
+.readscope-contact-form {
+    display: grid;
+    gap: 18px;
+}
+
+.readscope-contact-form p {
+    margin: 0;
+}
+
+.readscope-contact-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 18px;
+}
+
+.readscope-contact-form label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--trv-text-main);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.readscope-contact-form :is(input:not([type="checkbox"]), textarea) {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #94a3b8;
+    border-radius: min(var(--trv-radius), 12px);
+    background: #fff;
+    color: var(--trv-text-main);
+    font: inherit;
+    font-size: 16px;
+}
+
+.readscope-contact-form :is(input, textarea):focus {
+    border-color: var(--trv-primary);
+    outline: 2px solid var(--trv-primary);
+    outline-offset: 1px;
+}
+
+.readscope-contact-form .readscope-consent-row label {
+    display: inline;
+    font-weight: 400;
+}
+
+.readscope-contact-form [type="submit"] {
+    justify-self: start;
 }

@@ -1,0 +1,714 @@
+/**
+ * Pages of the template library (app/Templates). Loaded only on those pages and in the editor for them.
+ * Every part of a page is a group block with the classes rs-tpl and rs-tpl-{design}; buttons and links use the
+ * colours from Settings (--trv-*).
+ */
+
+.rs-tpl {
+    --rs-ink: #0f2436;
+    --rs-soft: #51636f;
+    --rs-tint: #f1f6f9;
+    --rs-line: #dde6ec;
+    --rs-deep: #0b2a3c;
+    --rs-radius: 20px;
+    --rs-gap: clamp(56px, 8vw, 104px);
+    --rs-side: max(20px, calc((100% - 1200px) / 2));
+    box-sizing: border-box;
+    margin-block: 0;
+    padding: calc(var(--rs-gap) / 2) var(--rs-side);
+    background: var(--rs-paper, #fff);
+    color: var(--rs-ink);
+    --trv-text-muted: var(--rs-soft);
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+.rs-tpl-operator {
+    --trv-radius-lg: 18px;
+}
+
+.rs-tpl-hotel {
+    --rs-ink: #2a251f;
+    --rs-soft: #6a6157;
+    --rs-paper: #fbf8f2;
+    --rs-tint: #f3ecdf;
+    --rs-line: #e4dac8;
+    --rs-deep: #2f2a22;
+    --rs-radius: 2px;
+    --trv-radius: 2px;
+    --trv-radius-lg: 2px;
+    --rs-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Noto Serif Bengali", "Noto Serif", Georgia, serif;
+}
+
+.rs-tpl-daytours {
+    --rs-ink: #2b1a12;
+    --rs-soft: #6d564a;
+    --rs-paper: #fffdfa;
+    --rs-tint: #fff1e2;
+    --rs-line: #f3dfcc;
+    --rs-deep: #7c2d12;
+    --rs-radius: 28px;
+    --trv-radius: 999px;
+    --trv-radius-lg: 24px;
+}
+
+/* ---- Page: from edge to edge between the header and footer of the theme */
+.rs-tpl-page {
+    overflow-x: clip;
+}
+
+.readscope-full-width-page .readscope-block-main {
+    margin-block: 0;
+}
+
+.rs-tpl-page > .rs-tpl.alignfull {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+/* Classic themes often open a narrow column in their header. */
+.readscope-full-width-classic {
+    overflow-x: clip;
+}
+
+.readscope-full-width-classic .rs-tpl-page {
+    flex: none;
+    width: 100vw;
+    max-width: none;
+    margin-inline: calc(50% - 50vw);
+}
+
+/* ---- Text */
+.rs-tpl :is(h1, h2, h3).wp-block-heading {
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font-family: var(--rs-display, inherit);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    text-wrap: balance;
+}
+
+.rs-tpl h1.wp-block-heading {
+    font-size: clamp(38px, 5.6vw, 68px);
+    line-height: 1.04;
+}
+
+.rs-tpl h2.wp-block-heading {
+    font-size: clamp(28px, 3.4vw, 42px);
+}
+
+.rs-tpl h3.wp-block-heading {
+    font-size: 21px;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+}
+
+.rs-tpl-hotel :is(h1, h2, h3).wp-block-heading {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+}
+
+.rs-tpl-daytours :is(h1, h2).wp-block-heading {
+    font-weight: 800;
+    letter-spacing: -0.035em;
+}
+
+/* Bengali letters are taller and join at the top: more room, no tightening. */
+.rs-tpl:lang(bn) :is(h1, h2, h3).wp-block-heading {
+    letter-spacing: 0;
+    line-height: 1.3;
+}
+
+.rs-tpl p {
+    margin: 0;
+    color: var(--rs-soft);
+    text-wrap: pretty;
+}
+
+.rs-tpl .rs-tpl-lead {
+    max-width: 38em;
+    font-size: clamp(18px, 1.7vw, 21px);
+    line-height: 1.55;
+}
+
+.rs-tpl figure.wp-block-image {
+    margin: 0;
+}
+
+.rs-tpl .wp-block-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Blocks of the theme add space between parts; the gaps here are set by the grids. */
+.rs-tpl .wp-block-group,
+.rs-tpl .wp-block-group > *,
+.rs-tpl.wp-block-group > * {
+    margin-block: 0;
+    max-width: none;
+}
+
+/* ---- Buttons */
+.rs-tpl .rs-tpl-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.rs-tpl .rs-tpl-button .wp-block-button__link {
+    display: inline-block;
+    padding: 14px 26px;
+    border: 1px solid var(--trv-primary, #0369a1);
+    border-radius: var(--trv-radius, 8px);
+    background: var(--trv-primary, #0369a1);
+    color: var(--trv-btn-color, #fff);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.rs-tpl .rs-tpl-button .wp-block-button__link:hover {
+    border-color: var(--trv-primary-hover, #075985);
+    background: var(--trv-primary-hover, #075985);
+    color: var(--trv-btn-color, #fff);
+}
+
+.rs-tpl .rs-tpl-button-quiet .wp-block-button__link,
+.rs-tpl .rs-tpl-head .rs-tpl-button .wp-block-button__link {
+    border-color: currentColor;
+    background: transparent;
+    color: var(--rs-ink);
+}
+
+.rs-tpl .rs-tpl-button-quiet .wp-block-button__link:hover,
+.rs-tpl .rs-tpl-head .rs-tpl-button .wp-block-button__link:hover {
+    background: var(--rs-ink);
+    color: var(--rs-paper, #fff);
+}
+
+.rs-tpl .rs-tpl-head .rs-tpl-button .wp-block-button__link {
+    padding: 10px 20px;
+    border-color: var(--rs-line);
+    font-size: 15px;
+}
+
+.rs-tpl-hotel .rs-tpl-button .wp-block-button__link {
+    padding: 15px 30px;
+    font-weight: 500;
+}
+
+/* ---- Heading of a part, with a link on the other side */
+.rs-tpl .rs-tpl-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px 32px;
+    margin-bottom: 32px;
+}
+
+.rs-tpl .rs-tpl-head-text {
+    display: grid;
+    gap: 10px;
+    max-width: 640px;
+}
+
+/* ---- Top of an inner page */
+.rs-tpl-intro {
+    display: grid;
+    gap: 16px;
+    padding-top: clamp(48px, 7vw, 96px);
+    padding-bottom: clamp(24px, 3vw, 40px);
+}
+
+.rs-tpl-intro h1.wp-block-heading {
+    font-size: clamp(34px, 4.6vw, 56px);
+}
+
+.rs-tpl-operator.rs-tpl-intro,
+.rs-tpl-daytours.rs-tpl-intro {
+    padding-block: clamp(48px, 6vw, 80px);
+    background: var(--rs-tint);
+}
+
+.rs-tpl-hotel.rs-tpl-intro {
+    justify-items: center;
+    text-align: center;
+}
+
+.rs-tpl-intro + .rs-tpl {
+    padding-top: clamp(32px, 4vw, 56px);
+}
+
+/* ---- Photo beside text */
+.rs-tpl-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(32px, 6vw, 80px);
+}
+
+.rs-tpl .rs-tpl-photo {
+    aspect-ratio: 5 / 4;
+    overflow: hidden;
+    border-radius: var(--rs-radius);
+}
+
+.rs-tpl .rs-tpl-split-text {
+    display: grid;
+    gap: 18px;
+}
+
+.rs-tpl .rs-tpl-split-text .rs-tpl-buttons {
+    margin-top: 8px;
+}
+
+.rs-tpl-contact {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+}
+
+.rs-tpl .rs-tpl-contact-side {
+    display: grid;
+    gap: 14px;
+}
+
+.rs-tpl .rs-tpl-contact-side h3.wp-block-heading {
+    margin-top: 12px;
+}
+
+.rs-tpl .rs-tpl-contact-side .rs-tpl-photo {
+    aspect-ratio: 3 / 2;
+}
+
+/* ---- Short texts next to each other */
+.rs-tpl .rs-tpl-points {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px clamp(24px, 4vw, 56px);
+}
+
+.rs-tpl .rs-tpl-point {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+}
+
+.rs-tpl-steps > h2.wp-block-heading,
+.rs-tpl-facts > h2.wp-block-heading,
+.rs-tpl-day > h2.wp-block-heading,
+.rs-tpl-policy > h2.wp-block-heading {
+    margin-bottom: 32px;
+}
+
+.rs-tpl-operator .rs-tpl-point {
+    padding-top: 20px;
+    border-top: 2px solid var(--rs-ink);
+}
+
+.rs-tpl .rs-tpl-numbered {
+    counter-reset: rs-step;
+}
+
+.rs-tpl .rs-tpl-numbered .rs-tpl-point::before {
+    content: counter(rs-step);
+    counter-increment: rs-step;
+    color: var(--trv-primary, #0369a1);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.rs-tpl:lang(bn) .rs-tpl-numbered .rs-tpl-point::before {
+    content: counter(rs-step, bengali);
+}
+
+/* ---- Questions */
+.rs-tpl .rs-tpl-answers {
+    display: grid;
+    max-width: 820px;
+}
+
+.rs-tpl-hotel .rs-tpl-answers {
+    margin-inline: auto;
+}
+
+.rs-tpl .rs-tpl-answers .rs-tpl-point {
+    padding: 24px 0;
+    border-top: 1px solid var(--rs-line);
+}
+
+.rs-tpl-policy > p {
+    max-width: 640px;
+    margin-block: -16px 32px !important;
+}
+
+/* ---- Invitation at the end of a page */
+.rs-tpl .rs-tpl-invite-box {
+    display: grid;
+    justify-items: start;
+    gap: 16px;
+    padding: clamp(32px, 6vw, 72px);
+    border-radius: var(--rs-radius);
+    background: var(--rs-deep);
+    color: #fff;
+}
+
+.rs-tpl .rs-tpl-invite-box p {
+    max-width: 34em;
+    color: rgba(255, 255, 255, 0.84);
+}
+
+.rs-tpl .rs-tpl-invite-box .rs-tpl-buttons {
+    margin-top: 12px;
+}
+
+.rs-tpl .rs-tpl-invite-box .rs-tpl-button .wp-block-button__link {
+    border-color: #fff;
+    background: #fff;
+    color: var(--rs-deep);
+}
+
+.rs-tpl .rs-tpl-invite-box .rs-tpl-button-quiet .wp-block-button__link {
+    border-color: rgba(255, 255, 255, 0.5);
+    background: transparent;
+    color: #fff;
+}
+
+.rs-tpl .rs-tpl-invite-box .rs-tpl-button .wp-block-button__link:hover {
+    border-color: #fff;
+    background: var(--rs-tint);
+    color: var(--rs-deep);
+}
+
+.rs-tpl-invite {
+    padding-bottom: var(--rs-gap);
+}
+
+.rs-tpl-hotel .rs-tpl-invite-box {
+    justify-items: center;
+    text-align: center;
+}
+
+/* ==== Tour operator: photo stage with the search bar across its lower edge */
+.rs-tpl-operator.rs-tpl-hero {
+    padding-top: 12px;
+}
+
+.rs-tpl-operator .rs-tpl-hero-stage {
+    display: grid;
+    min-height: clamp(440px, 62vh, 620px);
+    overflow: hidden;
+    border-radius: 28px;
+    background: var(--rs-deep);
+    color: #fff;
+}
+
+.rs-tpl-operator .rs-tpl-hero-stage > * {
+    grid-area: 1 / 1;
+}
+
+.rs-tpl-operator .rs-tpl-hero-photo {
+    position: relative;
+    height: 100%;
+    min-height: 0;
+}
+
+.rs-tpl-operator .rs-tpl-hero-photo img {
+    position: absolute;
+    inset: 0;
+}
+
+.rs-tpl-operator .rs-tpl-hero-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(75deg, rgba(5, 26, 40, 0.86) 0%, rgba(5, 26, 40, 0.6) 42%, rgba(5, 26, 40, 0.08) 80%);
+}
+
+.rs-tpl-operator .rs-tpl-hero-text {
+    position: relative;
+    display: grid;
+    align-self: center;
+    gap: 18px;
+    max-width: 640px;
+    padding: 40px clamp(24px, 5vw, 72px) 96px;
+}
+
+.rs-tpl-operator .rs-tpl-hero-text p {
+    max-width: 28em;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.rs-tpl-operator.rs-tpl-hero > :not(.rs-tpl-hero-stage) {
+    position: relative;
+    z-index: 2;
+    width: min(100% - 48px, 1080px);
+    margin: -56px auto 0;
+}
+
+/* ==== Boutique hotel: words on paper, a tall photo to the edge of the window */
+.rs-tpl-hotel.rs-tpl-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: stretch;
+    gap: clamp(32px, 6vw, 88px);
+    padding-block: 0;
+    padding-right: 0;
+}
+
+.rs-tpl-hotel .rs-tpl-hero-text {
+    display: grid;
+    align-content: center;
+    gap: 22px;
+    padding-block: clamp(56px, 9vw, 128px);
+}
+
+.rs-tpl-hotel .rs-tpl-hero-text h1.wp-block-heading {
+    font-size: clamp(44px, 6.4vw, 88px);
+    line-height: 1;
+}
+
+.rs-tpl-hotel:lang(bn) .rs-tpl-hero-text h1.wp-block-heading {
+    font-size: clamp(38px, 5vw, 66px);
+    line-height: 1.25;
+}
+
+.rs-tpl-hotel .rs-tpl-name {
+    color: var(--trv-primary-text, #7c5a2e);
+    font-family: var(--rs-display);
+    font-size: 20px;
+}
+
+.rs-tpl-hotel .rs-tpl-hero-photo {
+    min-height: clamp(420px, 72vh, 720px);
+    position: relative;
+}
+
+.rs-tpl-hotel .rs-tpl-hero-photo img {
+    position: absolute;
+    inset: 0;
+}
+
+.rs-tpl .rs-tpl-moments {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(20px, 3vw, 40px);
+}
+
+.rs-tpl .rs-tpl-moment {
+    display: grid;
+    gap: 8px;
+}
+
+.rs-tpl .rs-tpl-moment .rs-tpl-photo {
+    aspect-ratio: 4 / 5;
+    margin-bottom: 12px;
+}
+
+.rs-tpl .rs-tpl-moment:nth-child(2) {
+    margin-top: 48px;
+}
+
+.rs-tpl-hotel.rs-tpl-facts {
+    background: var(--rs-tint);
+}
+
+.rs-tpl-hotel .readscope-card {
+    background: transparent;
+    border-color: var(--rs-line);
+}
+
+/* ==== Day tours: big friendly words and three photos on a pile */
+.rs-tpl-daytours.rs-tpl-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 72px);
+    padding-block: clamp(40px, 6vw, 88px);
+    background: var(--rs-tint);
+}
+
+.rs-tpl-daytours .rs-tpl-hero-text {
+    display: grid;
+    gap: 22px;
+}
+
+.rs-tpl-daytours .rs-tpl-collage {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(12, clamp(28px, 3.4vw, 42px));
+}
+
+.rs-tpl-daytours .rs-tpl-collage > * {
+    overflow: hidden;
+    border: 8px solid #fff;
+    border-radius: 24px;
+    box-shadow: 0 18px 40px -20px rgba(80, 35, 10, 0.5);
+}
+
+.rs-tpl-daytours .rs-tpl-collage > :nth-child(1) {
+    grid-area: 1 / 1 / 9 / 9;
+}
+
+.rs-tpl-daytours .rs-tpl-collage > :nth-child(2) {
+    z-index: 1;
+    grid-area: 3 / 8 / 9 / 13;
+}
+
+.rs-tpl-daytours .rs-tpl-collage > :nth-child(3) {
+    z-index: 2;
+    grid-area: 7 / 3 / 13 / 10;
+}
+
+.rs-tpl-daytours.rs-tpl-steps .rs-tpl-point {
+    padding: 28px;
+    border-radius: var(--rs-radius);
+    background: var(--rs-tint);
+}
+
+/* ==== In the block editor */
+.editor-styles-wrapper .rs-tpl.wp-block {
+    margin-block: 0;
+    overflow-x: clip;
+}
+
+/* The editor writes "height: auto" on the photo itself. */
+.editor-styles-wrapper .rs-tpl .wp-block-image img {
+    height: 100% !important;
+}
+
+/* Themes without a theme.json get an extra box inside each group here. */
+.editor-styles-wrapper .rs-tpl .wp-block-group__inner-container,
+.editor-styles-wrapper .rs-tpl > .wp-block-group__inner-container {
+    display: contents;
+}
+
+/* ---- Small screens */
+@media (max-width: 860px) {
+    .rs-tpl-split,
+    .rs-tpl-hotel.rs-tpl-hero,
+    .rs-tpl-daytours.rs-tpl-hero {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rs-tpl .rs-tpl-points,
+    .rs-tpl .rs-tpl-moments {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rs-tpl .rs-tpl-moment:nth-child(2) {
+        margin-top: 0;
+    }
+
+    .rs-tpl .rs-tpl-moment .rs-tpl-photo {
+        aspect-ratio: 3 / 2;
+    }
+
+    .rs-tpl-split > .rs-tpl-photo {
+        order: -1;
+    }
+
+    .rs-tpl-hotel.rs-tpl-hero {
+        gap: 0;
+        padding-left: 0;
+    }
+
+    .rs-tpl-hotel .rs-tpl-hero-text {
+        padding: 48px 20px;
+    }
+
+    .rs-tpl-hotel .rs-tpl-hero-photo {
+        order: -1;
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+    }
+
+    .rs-tpl-operator.rs-tpl-hero {
+        padding-inline: 12px;
+    }
+
+    .rs-tpl-operator .rs-tpl-hero-stage {
+        min-height: 460px;
+        border-radius: 22px;
+    }
+
+    .rs-tpl-operator .rs-tpl-hero-text {
+        align-self: end;
+    }
+
+    .rs-tpl-operator .rs-tpl-hero-photo::after {
+        background: linear-gradient(0deg, rgba(5, 26, 40, 0.92) 20%, rgba(5, 26, 40, 0.1) 90%);
+    }
+}
+
+/* ---- Bar below a preview */
+.rs-tpl-preview-bar {
+    position: fixed;
+    z-index: 9999;
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    max-width: 1100px;
+    margin-inline: auto;
+    padding: 10px 10px 10px 20px;
+    border-radius: 14px;
+    background: #14202b;
+    color: #fff;
+    font: 500 14px/1.4 system-ui, sans-serif;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.rs-tpl-preview-bar strong {
+    flex: none;
+}
+
+.rs-tpl-preview-pages {
+    display: flex;
+    flex: 1;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.rs-tpl-preview-bar a {
+    flex: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: #dbe5ec;
+    text-decoration: none;
+}
+
+.rs-tpl-preview-bar a:hover,
+.rs-tpl-preview-bar a[aria-current] {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+}
+
+.rs-tpl-preview-bar .rs-tpl-preview-use {
+    background: #fff;
+    color: #14202b;
+    font-weight: 600;
+}
+
+.rs-tpl-preview-bar .rs-tpl-preview-use:hover {
+    background: #e6edf2;
+    color: #14202b;
+}
+
+@media (max-width: 600px) {
+    .rs-tpl-preview-bar strong {
+        display: none;
+    }
+}

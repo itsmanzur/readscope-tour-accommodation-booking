@@ -38,6 +38,7 @@ final class FrontendAssets
         'panel'    => ['file' => 'js/readscope-panel.js', 'selector' => '.readscope-booking-panel'],
         'search'   => ['file' => 'js/readscope-search.js', 'selector' => '.readscope-search-form, .readscope-guest-stepper'],
         'filters'  => ['file' => 'js/readscope-filters.js', 'selector' => '.readscope-live-filter-wrapper'],
+        'contact'  => ['file' => 'js/readscope-contact.js', 'selector' => '.readscope-contact-form'],
         'lightbox' => ['file' => 'js/readscope-lightbox.js', 'selector' => '.readscope-hero-img, .readscope-featured-banner, .readscope-gallery-item, .readscope-gallery-grid, .readscope-room-card-img'],
     ];
 
@@ -99,6 +100,35 @@ final class FrontendAssets
         if ($first) {
             do_action('readscope/assets/enqueued');
         }
+    }
+
+    /**
+     * The colours and corners chosen in Settings, as CSS variables.
+     */
+    public static function colorVariables(): string
+    {
+        $primaryColor = (string) Config::get('primary_color', '#0d9488');
+        $primaryHover = (string) Config::get('primary_hover', '#0f766e');
+        $accentColor  = (string) Config::get('accent_color', '#f59e0b');
+        $borderRadius = (string) Config::get('border_radius', '8px');
+        $btnTextColor = (string) Config::get('button_text_color', '#ffffff');
+
+        $primaryText = $primaryColor;
+        // WCAG 2.2 AA: keep button text and brand-coloured text readable whatever colours the admin picked.
+        if (apply_filters('readscope/enforce_color_contrast', true)) {
+            $primaryText  = Color::ensureContrast($primaryColor, '#f1f5f9');
+            $primaryColor = Color::ensureContrast($primaryColor, $btnTextColor);
+            $primaryHover = Color::ensureContrast($primaryHover, $btnTextColor);
+        }
+
+        return ":root {
+            --trv-primary: {$primaryColor};
+            --trv-primary-text: {$primaryText};
+            --trv-primary-hover: {$primaryHover};
+            --trv-accent: {$accentColor};
+            --trv-radius: {$borderRadius};
+            --trv-btn-color: {$btnTextColor};
+        }";
     }
 
     public static function moduleHandle(string $module): string

@@ -29,6 +29,7 @@ final class PortalAssets
         'my-bookings'  => ['style' => 'css/readscope-my-bookings.css', 'script' => 'js/readscope-my-bookings.js', 'global' => 'readscopeMyBookingsConfig'],
         'lookup'       => ['style' => 'css/readscope-booking-lookup.css', 'script' => 'js/readscope-booking-lookup.js', 'global' => 'readscopeLookupConfig'],
         'voucher'      => ['style' => 'css/readscope-voucher.css', 'script' => 'js/readscope-voucher.js'],
+        'template-library' => ['style' => 'css/readscope-template-library.css', 'script' => 'js/readscope-template-library.js', 'global' => 'readscopeTemplatesConfig'],
         'setup-wizard' => ['style' => 'css/readscope-setup-wizard.css', 'script' => 'js/readscope-setup-wizard.js', 'global' => 'readscopeWizardConfig'],
     ];
 

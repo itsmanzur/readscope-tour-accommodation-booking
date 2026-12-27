@@ -86,12 +86,12 @@ parameters:
 			path: app/Support/ClientIp.php
 
 		-
-			message: "#^Offset 'script' on array\\{style\\: 'css/readscope\\-my…', script\\: 'js/readscope\\-my…', global\\: 'readscopeMyBookings…'\\}\\|array\\{style\\: 'css/readscope\\-setup…', script\\: 'js/readscope\\-setup…', global\\: 'readscopeWizardConf…'\\}\\|array\\{style\\: 'css/readscope\\-thank…', script\\: 'js/readscope\\-thank…', global\\: 'readscopeThankYouCo…'\\}\\|array\\{style\\: 'css/readscope…', script\\: 'js/readscope…', global\\: 'readscopeLookupConf…'\\}\\|array\\{style\\: 'css/readscope…', script\\: 'js/readscope…'\\} in isset\\(\\) always exists and is not nullable\\.$#"
+			message: "#^Offset 'script' on array.* in isset\\(\\) always exists and is not nullable\\.$#"
 			count: 2
 			path: app/Support/PortalAssets.php
 
 		-
-			message: "#^Offset 'style' on array\\{style\\: 'css/readscope\\-my…', script\\: 'js/readscope\\-my…', global\\: 'readscopeMyBookings…'\\}\\|array\\{style\\: 'css/readscope\\-setup…', script\\: 'js/readscope\\-setup…', global\\: 'readscopeWizardConf…'\\}\\|array\\{style\\: 'css/readscope\\-thank…', script\\: 'js/readscope\\-thank…', global\\: 'readscopeThankYouCo…'\\}\\|array\\{style\\: 'css/readscope…', script\\: 'js/readscope…', global\\: 'readscopeLookupConf…'\\}\\|array\\{style\\: 'css/readscope…', script\\: 'js/readscope…'\\} in isset\\(\\) always exists and is not nullable\\.$#"
+			message: "#^Offset 'style' on array.* in isset\\(\\) always exists and is not nullable\\.$#"
 			count: 2
 			path: app/Support/PortalAssets.php
 

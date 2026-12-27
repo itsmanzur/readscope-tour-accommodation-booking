@@ -64,7 +64,7 @@ class ImagesTest extends TestCase
     {
         $css = str_replace("\r\n", "\n", $this->source('assets/css/frontend.css'));
 
-        foreach (['.readscope-hero-img' => 'height:', '.readscope-card-thumb' => 'height:', '.room-thumb-col' => 'aspect-ratio:'] as $selector => $property) {
+        foreach (['.readscope-hero-img' => 'height:', '.readscope-card-thumb' => 'aspect-ratio:', '.room-thumb-col' => 'aspect-ratio:'] as $selector => $property) {
             $this->assertTrue(preg_match('/^' . preg_quote($selector, '/') . ' \{[^}]*\b' . $property . '/m', $css) === 1, $selector);
         }
     }

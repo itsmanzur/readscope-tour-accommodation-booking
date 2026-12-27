@@ -62,7 +62,7 @@ class AccessibilityTest extends TestCase
 
     public function test_frontend_brand_colours_go_through_the_contrast_helper(): void
     {
-        $provider = $this->source('app/Providers/TemplateServiceProvider.php');
+        $provider = $this->source('app/Support/FrontendAssets.php');
         $this->assertStringContainsString('--trv-primary-text: {$primaryText}', $provider);
         $this->assertStringContainsString('Color::ensureContrast($primaryColor, $btnTextColor)', $provider);
 
@@ -129,6 +129,6 @@ class AccessibilityTest extends TestCase
             $this->assertStringContainsString('min-height: 24px', $css, $name);
         }
         $css = $this->source('assets/css/frontend.css');
-        $this->assertStringContainsString("background: #c2410c;", $css, 'ribbon contrast');
+        $this->assertStringContainsString("background: #fff;\n    color: #0f172a;", str_replace("\r\n", "\n", $css), 'ribbon contrast');
     }
 }

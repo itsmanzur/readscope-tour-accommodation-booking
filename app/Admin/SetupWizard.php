@@ -11,6 +11,9 @@ use Readscope\PostTypes\HotelPostType;
 use Readscope\PostTypes\RoomPostType;
 use Readscope\PostTypes\TourPostType;
 use Readscope\Shortcodes\CurrencySwitcherShortcode;
+use Readscope\Templates\Installer;
+use Readscope\Templates\Library;
+use Readscope\Templates\Preview;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -34,6 +37,7 @@ class SetupWizard
         'sunset' => ['#c2410c', '#9a3412', '#0891b2'],
         'berry'  => ['#be185d', '#9d174d', '#f59e0b'],
         'night'  => ['#1e293b', '#0f172a', '#d97706'],
+        'earth'  => ['#7c5a2e', '#5f4421', '#b08d57'],
     ];
 
     /**
@@ -52,6 +56,7 @@ class SetupWizard
                 'i18n'    => [
                     'saving'          => __('Saving...', 'the-readscope-tour-and-accommodation-booking'),
                     'importing'       => __('Adding sample tours and photos. This can take a minute...', 'the-readscope-tour-and-accommodation-booking'),
+                    'creating'        => __('Creating your pages...', 'the-readscope-tour-and-accommodation-booking'),
                     'failed'          => __('This step could not be saved. Please try again.', 'the-readscope-tour-and-accommodation-booking'),
                     'connectionError' => __('Connection problem. Please try again.', 'the-readscope-tour-and-accommodation-booking'),
                     'choosePhoto'     => __('Choose a photo', 'the-readscope-tour-and-accommodation-booking'),
@@ -137,6 +142,7 @@ class SetupWizard
         $color       = strtolower((string) Config::get('primary_color', '#0d9488'));
         $isOwnColor  = !in_array($color, array_column(self::COLORS, 0), true);
         $hasDemo     = Seeder::hasExistingDemoData();
+        $activeDesign = Installer::activeSlug();
         $bankEnabled = (bool) Config::get('bank_transfer_enabled', true);
         $cashEnabled = (bool) Config::get('cash_on_arrival_enabled', true);
         $dashboard   = admin_url('admin.php?page=readscope');
@@ -160,6 +166,7 @@ class SetupWizard
             'sunset' => __('Sunset', 'the-readscope-tour-and-accommodation-booking'),
             'berry'  => __('Berry', 'the-readscope-tour-and-accommodation-booking'),
             'night'  => __('Night', 'the-readscope-tour-and-accommodation-booking'),
+            'earth'  => __('Earth', 'the-readscope-tour-and-accommodation-booking'),
         ];
         $pages = [
             'tours'       => [__('Tours', 'the-readscope-tour-and-accommodation-booking'), 'tours'],
@@ -274,8 +281,21 @@ class SetupWizard
             <form class="wizard-content-card" data-step="3" data-action="readscope_wizard_create_pages" hidden>
                 <div class="card-intro">
                     <h2 tabindex="-1"><?php esc_html_e('Look & pages', 'the-readscope-tour-and-accommodation-booking'); ?></h2>
-                    <p><?php esc_html_e('Pick a colour for buttons and links. Your theme keeps its own design.', 'the-readscope-tour-and-accommodation-booking'); ?></p>
+                    <p><?php esc_html_e('Start with a ready-made website or keep your own, and pick a colour for buttons and links.', 'the-readscope-tour-and-accommodation-booking'); ?></p>
                 </div>
+                <fieldset class="wizard-designs">
+                    <legend><?php esc_html_e('Start with a complete website', 'the-readscope-tour-and-accommodation-booking'); ?></legend>
+                    <?php foreach (Library::all() as $slug => $design) : ?>
+                        <div class="wizard-design">
+                            <label for="wz_design_<?php echo esc_attr($slug); ?>"><?php TemplatesPage::frame($slug); ?></label>
+                            <label><input type="radio" id="wz_design_<?php echo esc_attr($slug); ?>" name="design" value="<?php echo esc_attr($slug); ?>" data-color="<?php echo esc_attr((string) array_search($design->colors()[0], array_map('current', self::COLORS), true)); ?>" <?php checked($activeDesign, $slug); ?>> <?php echo esc_html($design->name()); ?></label>
+                            <a href="<?php echo esc_url(Preview::url($slug)); ?>" target="_blank" rel="noopener"><?php esc_html_e('Preview', 'the-readscope-tour-and-accommodation-booking'); ?><span class="screen-reader-text"> <?php echo esc_html($design->name()); ?></span></a>
+                        </div>
+                    <?php endforeach; ?>
+                    <div class="wizard-design wizard-design--none">
+                        <label><input type="radio" name="design" value="" <?php checked($activeDesign, ''); ?>> <?php esc_html_e('Keep my own homepage and only add the booking pages', 'the-readscope-tour-and-accommodation-booking'); ?></label>
+                    </div>
+                </fieldset>
                 <fieldset class="wizard-colors">
                     <legend class="screen-reader-text"><?php esc_html_e('Colour', 'the-readscope-tour-and-accommodation-booking'); ?></legend>
                     <?php if ($isOwnColor) : ?>
@@ -298,7 +318,7 @@ class SetupWizard
                             </span>
                         </label>
                     <?php endif; ?>
-                    <label class="wizard-check-item">
+                    <label class="wizard-check-item" data-without-design>
                         <input type="checkbox" name="pages[]" value="travel_homepage" <?php checked((bool) Config::get('travel_homepage', 0)); ?>>
                         <span class="check-text">
                             <strong><?php esc_html_e('Turn my homepage into a travel homepage', 'the-readscope-tour-and-accommodation-booking'); ?></strong>
@@ -418,6 +438,7 @@ class SetupWizard
                 <p><?php esc_html_e('Make a test booking to see what travelers see. You can delete it afterwards.', 'the-readscope-tour-and-accommodation-booking'); ?></p>
                 <div class="wizard-done-actions">
                     <a class="wizard-btn wizard-btn-primary" data-done-link href="<?php echo esc_url(SetupGuide::testBookingUrl() ?: home_url('/')); ?>" target="_blank" rel="noopener"><?php esc_html_e('Make a test booking', 'the-readscope-tour-and-accommodation-booking'); ?></a>
+                    <a class="wizard-btn wizard-btn-secondary" data-site-link href="<?php echo esc_url(home_url('/')); ?>" target="_blank" rel="noopener" hidden><?php esc_html_e('See the website', 'the-readscope-tour-and-accommodation-booking'); ?></a>
                     <a class="wizard-btn wizard-btn-secondary" data-edit-link href="#" hidden><?php esc_html_e('Add details to my listing', 'the-readscope-tour-and-accommodation-booking'); ?></a>
                     <a class="wizard-btn wizard-btn-secondary" href="<?php echo esc_url($dashboard); ?>"><?php esc_html_e('Go to the dashboard', 'the-readscope-tour-and-accommodation-booking'); ?></a>
                 </div>

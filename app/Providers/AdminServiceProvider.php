@@ -11,6 +11,7 @@ use Readscope\Admin\InquiriesTable;
 use Readscope\Admin\ScriptTexts;
 use Readscope\Admin\SettingsPage;
 use Readscope\Admin\SetupWizard;
+use Readscope\Admin\TemplatesPage;
 use Readscope\Common\Abstracts\ServiceProvider;
 use Readscope\Common\Container;
 use Readscope\Admin\SetupGuide;
@@ -115,6 +116,7 @@ class AdminServiceProvider extends ServiceProvider
 
         // Setup Wizard AJAX Handlers
         SetupGuide::boot();
+        TemplatesPage::boot();
         $this->addAction('wp_ajax_readscope_wizard_save_step', [SetupWizard::class, 'handleSaveStep']);
         $this->addAction('wp_ajax_readscope_wizard_create_first', [SetupWizard::class, 'handleCreateFirst']);
         $this->addAction('wp_ajax_readscope_wizard_save_step1', [SetupWizard::class, 'handleSaveStep1']);
@@ -240,6 +242,15 @@ class AdminServiceProvider extends ServiceProvider
 
         add_submenu_page(
             'readscope',
+            __('Templates', 'the-readscope-tour-and-accommodation-booking'),
+            __('Templates', 'the-readscope-tour-and-accommodation-booking'),
+            'manage_readscope_settings',
+            TemplatesPage::SLUG,
+            [TemplatesPage::class, 'render']
+        );
+
+        add_submenu_page(
+            'readscope',
             __('Setup Wizard', 'the-readscope-tour-and-accommodation-booking'),
             __('Setup Wizard', 'the-readscope-tour-and-accommodation-booking'),
             'manage_readscope_settings',
@@ -269,6 +280,9 @@ class AdminServiceProvider extends ServiceProvider
         $page = isset($_GET['page']) ? sanitize_key(wp_unslash((string) $_GET['page'])) : '';
         if ('readscope-setup-wizard' === $page) {
             SetupWizard::enqueueAssets();
+        }
+        if (in_array($page, ['readscope-setup-wizard', TemplatesPage::SLUG], true)) {
+            TemplatesPage::enqueueAssets();
         }
 
         $isReadscopeScreen = str_contains($hook, 'readscope') || in_array($hook, ['index.php', 'plugins.php', 'edit.php'], true);

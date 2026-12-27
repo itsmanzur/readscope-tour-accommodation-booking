@@ -42,13 +42,17 @@ class TemplateServiceProvider extends ServiceProvider
         // Public search filters (date, guests, destination) are WordPress query vars read from the parsed request.
         \Readscope\Support\PublicSearch::register();
 
+        \Readscope\Templates\Preview::register();
+        \Readscope\Templates\PageView::register();
+
         // Template loader hooks
         $this->addFilter('template_include', [$this, 'loadPostTemplates']);
         $this->addFilter('get_the_archive_title', [$this, 'cleanArchiveTitle'], 10, 3);
         $this->addFilter('document_title_parts', [$this, 'cleanArchiveDocumentTitle']);
 
         // Frontend assets and Readscope Booking's own listing pages
-        $this->addAction('wp_enqueue_scripts', [$this, 'enqueueFrontendAssets']);
+        // After the theme (10): the general button and field styles of many themes would win over ours otherwise.
+        $this->addAction('wp_enqueue_scripts', [$this, 'enqueueFrontendAssets'], 15);
         add_action('readscope/assets/enqueue', [\Readscope\Support\FrontendAssets::class, 'need']);
         \Readscope\Support\PortalAssets::boot();
         \Readscope\Support\Typography::registerThemeFontScript();
@@ -61,12 +65,16 @@ class TemplateServiceProvider extends ServiceProvider
         $this->addAction('loop_start', [$this, 'renderTourSearchSummary']);
 
         // The site's homepage, footer and menus belong to the owner: change them only when they opt in.
-        if ((bool) apply_filters('readscope/travel_homepage', (bool) \Readscope\Config\Config::get('travel_homepage', false))) {
+        $travelHomepage = (bool) apply_filters('readscope/travel_homepage', (bool) \Readscope\Config\Config::get('travel_homepage', false));
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Preview::start() checks who asks.
+        if ($travelHomepage || \Readscope\Templates\Installer::activeSlug() !== '' || isset($_GET['readscope_template'])) {
             $this->addFilter('block_core_navigation_render_fallback', [$this, 'guestNavigationFallback']);
             $this->addFilter('block_core_navigation_render_inner_blocks', [$this, 'guestFooterNavigation']);
             $this->addFilter('pre_render_block', [$this, 'watchFooterScope'], 20, 2);
             $this->addFilter('render_block', [$this, 'replaceThemeFooterCredit'], 12, 2);
             $this->addFilter('render_block', [$this, 'fillFooterTagline'], 13, 2);
+        }
+        if ($travelHomepage) {
             $this->addFilter('render_block', [$this, 'prependHomeSearch'], 9, 2);
             $this->addFilter('render_block', [$this, 'hideHomeBlog'], 11, 2);
             $this->addAction('pre_get_posts', [$this, 'hideClassicHomePosts']);
@@ -192,7 +200,8 @@ class TemplateServiceProvider extends ServiceProvider
         $hotels = get_post_type_archive_link('readscope_hotel');
         $track = get_page_by_path('track-booking');
         $trackUrl = $track instanceof \WP_Post ? get_permalink($track) : home_url('/track-booking/');
-        $items = [
+        // The pages of the design in use, when there is one.
+        $items = \Readscope\Templates\PageView::menuLinks() ?: [
             [_x('Tours', 'public archive title', 'the-readscope-tour-and-accommodation-booking'), is_string($tours) && $tours !== '' ? $tours : home_url('/tours/')],
             [_x('Hotels', 'public archive title', 'the-readscope-tour-and-accommodation-booking'), is_string($hotels) && $hotels !== '' ? $hotels : home_url('/hotels/')],
             [__('Track My Booking', 'the-readscope-tour-and-accommodation-booking'), is_string($trackUrl) && $trackUrl !== '' ? $trackUrl : home_url('/track-booking/')],
@@ -303,6 +312,10 @@ class TemplateServiceProvider extends ServiceProvider
             'innerContent' => [],
         ];
 
+        if (\Readscope\Templates\PageView::menuLinks() !== []) {
+            $half = intdiv(count($links) + 1, 2);
+            return ['places' => array_slice($links, 0, $half), 'plan' => array_slice($links, $half)][$column] ?? $links;
+        }
         if ($column === 'places') {
             return array_slice($links, 0, 2);
         }
@@ -634,29 +647,7 @@ class TemplateServiceProvider extends ServiceProvider
             $cssVer
         );
 
-        $primaryColor = (string) \Readscope\Config\Config::get('primary_color', '#0d9488');
-        $primaryHover = (string) \Readscope\Config\Config::get('primary_hover', '#0f766e');
-        $accentColor  = (string) \Readscope\Config\Config::get('accent_color', '#f59e0b');
-        $borderRadius = (string) \Readscope\Config\Config::get('border_radius', '8px');
-        $btnTextColor = (string) \Readscope\Config\Config::get('button_text_color', '#ffffff');
-
-        $primaryText = $primaryColor;
-        // WCAG 2.2 AA: keep button text and brand-coloured text readable whatever colours the admin picked.
-        if (apply_filters('readscope/enforce_color_contrast', true)) {
-            $primaryText  = \Readscope\Support\Color::ensureContrast($primaryColor, '#f1f5f9');
-            $primaryColor = \Readscope\Support\Color::ensureContrast($primaryColor, $btnTextColor);
-            $primaryHover = \Readscope\Support\Color::ensureContrast($primaryHover, $btnTextColor);
-        }
-
-        $customCss = ":root {
-            --trv-primary: {$primaryColor};
-            --trv-primary-text: {$primaryText};
-            --trv-primary-hover: {$primaryHover};
-            --trv-accent: {$accentColor};
-            --trv-radius: {$borderRadius};
-            --trv-btn-color: {$btnTextColor};
-        }";
-        wp_add_inline_style('readscope-frontend', $customCss);
+        wp_add_inline_style('readscope-frontend', \Readscope\Support\FrontendAssets::colorVariables());
 
         wp_register_script(
             'readscope-frontend',

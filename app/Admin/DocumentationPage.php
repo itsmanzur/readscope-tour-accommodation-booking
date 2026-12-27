@@ -426,6 +426,30 @@ class DocumentationPage
                                 </tr>
                                 <tr>
                                     <td>
+                                        <strong><?php esc_html_e('Readscope Destinations', 'the-readscope-tour-and-accommodation-booking'); ?></strong>
+                                        <br><small><?php esc_html_e('Photo tiles of your destinations. The photo is that of the newest tour there.', 'the-readscope-tour-and-accommodation-booking'); ?></small>
+                                    </td>
+                                    <td><code>[readscope_destinations count="6"]</code></td>
+                                    <td><button type="button" class="button copy-code-btn" data-code='[readscope_destinations count="6"]'><?php esc_html_e('Copy', 'the-readscope-tour-and-accommodation-booking'); ?></button></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong><?php esc_html_e('Readscope Rooms', 'the-readscope-tour-and-accommodation-booking'); ?></strong>
+                                        <br><small><?php esc_html_e('Room cards with price. Each leads to the room on its hotel page.', 'the-readscope-tour-and-accommodation-booking'); ?></small>
+                                    </td>
+                                    <td><code>[readscope_rooms count="6" columns="3"]</code></td>
+                                    <td><button type="button" class="button copy-code-btn" data-code='[readscope_rooms count="6" columns="3"]'><?php esc_html_e('Copy', 'the-readscope-tour-and-accommodation-booking'); ?></button></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong><?php esc_html_e('Readscope Contact Form', 'the-readscope-tour-and-accommodation-booking'); ?></strong>
+                                        <br><small><?php esc_html_e('Visitors write to you. Messages arrive under Inquiries.', 'the-readscope-tour-and-accommodation-booking'); ?></small>
+                                    </td>
+                                    <td><code>[readscope_contact_form]</code></td>
+                                    <td><button type="button" class="button copy-code-btn" data-code='[readscope_contact_form]'><?php esc_html_e('Copy', 'the-readscope-tour-and-accommodation-booking'); ?></button></td>
+                                </tr>
+                                <tr>
+                                    <td>
                                         <strong><?php esc_html_e('Traveler Wishlist & Favorites Page', 'the-readscope-tour-and-accommodation-booking'); ?></strong>
                                         <br><small><?php esc_html_e('Displays all saved tours and hotels stored in traveler wishlist.', 'the-readscope-tour-and-accommodation-booking'); ?></small>
                                     </td>

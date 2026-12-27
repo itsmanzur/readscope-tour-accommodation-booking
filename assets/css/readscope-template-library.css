@@ -1,0 +1,188 @@
+/* Cards of the template library (Readscope > Templates and the setup wizard). */
+.readscope-design-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.readscope-design {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.readscope-design.is-active {
+    border-color: #0d9488;
+    box-shadow: 0 0 0 1px #0d9488;
+}
+
+.readscope-design-frame {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f1f5f9;
+}
+
+.readscope-design-frame iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1280px;
+    height: 960px;
+    border: 0;
+    transform: scale(var(--readscope-scale, 0.3));
+    transform-origin: 0 0;
+    pointer-events: none;
+}
+
+.readscope-design-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+}
+
+.readscope-design-text h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 18px;
+}
+
+.readscope-design-text p {
+    margin: 0;
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.readscope-design-text .readscope-design-pages {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.readscope-design-badge {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #ccfbf1;
+    color: #115e59;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.readscope-design-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.readscope-design-text .readscope-design-note,
+.readscope-design-warning {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fef3c7;
+    color: #78350f;
+}
+
+.readscope-design-error {
+    color: #b91c1c;
+    font-weight: 600;
+}
+
+.readscope-design-dialog {
+    width: min(480px, calc(100vw - 32px));
+    padding: 28px;
+    border: 0;
+    border-radius: 14px;
+    color: #334155;
+    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.35);
+}
+
+.readscope-design-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+}
+
+.readscope-design-dialog h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.readscope-design-dialog p {
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.readscope-design-dialog label {
+    display: block;
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+/* Setup wizard: pick a design */
+.wizard-designs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 14px;
+    margin: 0 0 24px;
+    padding: 0;
+    border: 0;
+}
+
+.wizard-designs legend {
+    margin-bottom: 10px;
+    padding: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.wizard-design {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.wizard-design:has(:checked) {
+    border-color: #0d9488;
+}
+
+.wizard-design:has(:focus-visible) {
+    outline: 3px solid rgba(13, 148, 136, 0.45);
+    outline-offset: 2px;
+}
+
+.wizard-design label {
+    display: block;
+    padding: 12px 14px 4px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.wizard-design > label:first-child {
+    padding: 0;
+}
+
+.wizard-design a {
+    padding: 0 14px 12px 38px;
+    font-size: 13px;
+}
+
+.wizard-design--none {
+    grid-column: 1 / -1;
+    border-width: 1px;
+}
+
+.wizard-design--none > label:first-child {
+    padding: 12px 14px;
+}

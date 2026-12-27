@@ -80,13 +80,13 @@ class FilterSearchShortcode
                 <div class="readscope-filter-grid">
                     <!-- Keyword Search -->
                     <div class="readscope-filter-col filter-keyword">
-                        <label for="filter-keyword-<?php echo esc_attr($type); ?>">🔍 <?php esc_html_e('Search', 'the-readscope-tour-and-accommodation-booking'); ?></label>
+                        <label for="filter-keyword-<?php echo esc_attr($type); ?>"><?php esc_html_e('Search', 'the-readscope-tour-and-accommodation-booking'); ?></label>
                         <input type="text" id="filter-keyword-<?php echo esc_attr($type); ?>" name="s" class="readscope-filter-input" placeholder="<?php echo $type === 'hotel' ? esc_attr__('Search hotels, cities...', 'the-readscope-tour-and-accommodation-booking') : esc_attr__('Search trips, keywords...', 'the-readscope-tour-and-accommodation-booking'); ?>">
                     </div>
 
                     <!-- Destination -->
                     <div class="readscope-filter-col filter-destination">
-                        <label for="filter-dest-<?php echo esc_attr($type); ?>">📍 <?php esc_html_e('Destination', 'the-readscope-tour-and-accommodation-booking'); ?></label>
+                        <label for="filter-dest-<?php echo esc_attr($type); ?>"><?php esc_html_e('Destination', 'the-readscope-tour-and-accommodation-booking'); ?></label>
                         <select id="filter-dest-<?php echo esc_attr($type); ?>" name="destination" class="readscope-filter-select">
                             <option value=""><?php esc_html_e('All Destinations', 'the-readscope-tour-and-accommodation-booking'); ?></option>
                             <?php if (!empty($destinations) && !is_wp_error($destinations)) : foreach ($destinations as $dest) : ?>
@@ -98,7 +98,7 @@ class FilterSearchShortcode
                     <?php if ($type === 'tour') : ?>
                         <!-- Activity Type -->
                         <div class="readscope-filter-col filter-activity">
-                            <label for="filter-act-<?php echo esc_attr($type); ?>">🏷️ <?php esc_html_e('Activity', 'the-readscope-tour-and-accommodation-booking'); ?></label>
+                            <label for="filter-act-<?php echo esc_attr($type); ?>"><?php esc_html_e('Activity', 'the-readscope-tour-and-accommodation-booking'); ?></label>
                             <select id="filter-act-<?php echo esc_attr($type); ?>" name="activity" class="readscope-filter-select">
                                 <option value=""><?php esc_html_e('All Activities', 'the-readscope-tour-and-accommodation-booking'); ?></option>
                                 <?php if (!empty($activities) && !is_wp_error($activities)) : foreach ($activities as $act) : ?>
@@ -109,7 +109,7 @@ class FilterSearchShortcode
 
                         <!-- Duration Filter -->
                         <div class="readscope-filter-col filter-duration">
-                            <label for="filter-dur-<?php echo esc_attr($type); ?>">⏱️ <?php esc_html_e('Duration', 'the-readscope-tour-and-accommodation-booking'); ?></label>
+                            <label for="filter-dur-<?php echo esc_attr($type); ?>"><?php esc_html_e('Duration', 'the-readscope-tour-and-accommodation-booking'); ?></label>
                             <select id="filter-dur-<?php echo esc_attr($type); ?>" name="duration" class="readscope-filter-select">
                                 <option value=""><?php esc_html_e('Any Duration', 'the-readscope-tour-and-accommodation-booking'); ?></option>
                                 <option value="short"><?php esc_html_e('1 - 3 Days', 'the-readscope-tour-and-accommodation-booking'); ?></option>
@@ -120,7 +120,7 @@ class FilterSearchShortcode
                     <?php else : ?>
                         <!-- Star Rating for Hotels -->
                         <div class="readscope-filter-col filter-rating">
-                            <label for="filter-stars-<?php echo esc_attr($type); ?>">⭐ <?php esc_html_e('Star Rating', 'the-readscope-tour-and-accommodation-booking'); ?></label>
+                            <label for="filter-stars-<?php echo esc_attr($type); ?>"><?php esc_html_e('Star Rating', 'the-readscope-tour-and-accommodation-booking'); ?></label>
                             <select id="filter-stars-<?php echo esc_attr($type); ?>" name="star_rating" class="readscope-filter-select">
                                 <option value=""><?php esc_html_e('All Ratings', 'the-readscope-tour-and-accommodation-booking'); ?></option>
                                 <option value="5">★★★★★ (5 Star)</option>
@@ -133,15 +133,15 @@ class FilterSearchShortcode
                     <!-- Price Range Slider -->
                     <div class="readscope-filter-col filter-price">
                         <div class="price-header-labels">
-                            <label>💰 <?php esc_html_e('Max Budget:', 'the-readscope-tour-and-accommodation-booking'); ?></label>
+                            <label for="filter-price-<?php echo esc_attr($type); ?>"><?php esc_html_e('Max Budget:', 'the-readscope-tour-and-accommodation-booking'); ?></label>
                             <span class="readscope-price-display"><strong><?php echo esc_html($currency); ?><span class="price-val-indicator"><?php echo esc_html((string) $priceCeiling); ?></span></strong></span>
                         </div>
-                        <input type="range" name="max_price" class="readscope-filter-range" min="0" max="<?php echo esc_attr((string) $priceCeiling); ?>" step="<?php echo esc_attr((string) self::PRICE_STEP); ?>" value="<?php echo esc_attr((string) $priceCeiling); ?>">
+                        <input type="range" id="filter-price-<?php echo esc_attr($type); ?>" name="max_price" class="readscope-filter-range" min="0" max="<?php echo esc_attr((string) $priceCeiling); ?>" step="<?php echo esc_attr((string) self::PRICE_STEP); ?>" value="<?php echo esc_attr((string) $priceCeiling); ?>">
                     </div>
 
                     <!-- Sort Order -->
                     <div class="readscope-filter-col filter-sort">
-                        <label for="filter-sort-<?php echo esc_attr($type); ?>">🔀 <?php esc_html_e('Sort By', 'the-readscope-tour-and-accommodation-booking'); ?></label>
+                        <label for="filter-sort-<?php echo esc_attr($type); ?>"><?php esc_html_e('Sort By', 'the-readscope-tour-and-accommodation-booking'); ?></label>
                         <select id="filter-sort-<?php echo esc_attr($type); ?>" name="orderby" class="readscope-filter-select">
                             <option value="newest"><?php esc_html_e('Newest First', 'the-readscope-tour-and-accommodation-booking'); ?></option>
                             <option value="price_low"><?php esc_html_e('Price: Low to High', 'the-readscope-tour-and-accommodation-booking'); ?></option>
@@ -371,7 +371,6 @@ class FilterSearchShortcode
 
         if (!$query->have_posts()) {
             return '<div class="readscope-no-results-msg" style="grid-column: 1 / -1; text-align: center; padding: 40px 20px; color: #64748b;">
-                <div style="font-size: var(--trv-text-3xl); margin-bottom: 8px;">🔍</div>
                 <p><strong>' . esc_html__('No results found matching your filters.', 'the-readscope-tour-and-accommodation-booking') . '</strong></p>
                 <small>' . esc_html__('Try adjusting your keywords, budget, or destination criteria.', 'the-readscope-tour-and-accommodation-booking') . '</small>
             </div>';
