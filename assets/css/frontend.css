@@ -1193,6 +1193,24 @@
     padding: 0 20px;
 }
 
+/* Block themes hold the title and search bar to the text width: give them the width of the list below. */
+.post-type-archive-readscope_tour main.is-layout-constrained > :is(.wp-block-query-title, .readscope-destination-search),
+.post-type-archive-readscope_hotel main.is-layout-constrained > :is(.wp-block-query-title, .readscope-destination-search) {
+    max-width: 1060px;
+}
+
+.readscope-amenities-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+
+.readscope-amenities-tags .amenity-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
 .readscope-home-tours-head {
     display: flex;
     align-items: baseline;

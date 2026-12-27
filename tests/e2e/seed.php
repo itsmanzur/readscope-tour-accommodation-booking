@@ -52,7 +52,7 @@ if (empty($readscopeSettings['lookup_page_id'])) {
 }
 update_option('readscope_settings', $readscopeSettings);
 
-// Demo content has no photos: give every tour, hotel and room one generated landscape picture.
+// Demo items without a photo (photos stop after a while on slow servers) get one generated landscape picture.
 $readscopeE2ePhoto = (int) get_option('readscope_e2e_photo', 0);
 if (!$readscopeE2ePhoto || !get_post($readscopeE2ePhoto)) {
     require_once ABSPATH . 'wp-admin/includes/image.php';

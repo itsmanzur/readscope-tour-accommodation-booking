@@ -30,7 +30,7 @@ async function pluginLayoutShift(page, path) {
 
 test('tour cover photo is responsive and fetched first', async ({ page }) => {
     await page.goto(TOUR);
-    const cover = page.locator('.readscope-featured-banner img');
+    const cover = page.locator('.readscope-featured-banner .readscope-hero-img');
     await expect(cover).toHaveAttribute('fetchpriority', 'high');
     await expect(cover).not.toHaveAttribute('loading', 'lazy');
     await expect(cover).toHaveAttribute('srcset', /\s\d+w,/);
@@ -62,7 +62,7 @@ test('photos do not shift the layout on a phone', async ({ page }) => {
 
 test('lightbox shows the full size cover photo', async ({ page }) => {
     await page.goto(TOUR);
-    const cover = page.locator('.readscope-featured-banner img');
+    const cover = page.locator('.readscope-featured-banner .readscope-hero-img');
     const full = await cover.getAttribute('data-full-src');
     await cover.click();
     await expect(page.locator('.readscope-lightbox-img')).toHaveAttribute('src', String(full));

@@ -127,11 +127,12 @@ Readscope Booking is engineered from the ground up for strict privacy regulation
 
 == Screenshots ==
 
-1. Readscope Booking Admin Dashboard with Live Booking KPIs and Quick Actions.
-2. Tabbed Tour Settings Editor with Day-by-Day Itinerary Builder.
-3. Single Tour Page with Sticky Interactive Booking Sidebar.
-4. Hotel & Room Listings with Individual Nightly Rates.
-5. Search Bar and Responsive Tour Grid.
+1. Tour page with photo gallery, live availability calendar and booking panel.
+2. Tour list with search bar and destinations.
+3. Hotel page with photo gallery, amenities and rooms.
+4. On phones, the price and booking button stay in reach.
+5. Five-step setup: what you sell, your business, look, payment and first listing.
+6. Dashboard with setup checklist, key numbers and recent bookings.
 
 ---
 
@@ -147,6 +148,7 @@ Readscope Booking is engineered from the ground up for strict privacy regulation
 * The rating summary is hidden until a tour or hotel has reviews, instead of showing 0.0.
 * Price fields in the tour and room editors show your own currency symbol.
 * Fixed: pages with the search bar could scroll sideways on phones.
+* Fixed: on block themes, the search bar above the tour and hotel lists is as wide as the list, and hotel amenities no longer break in the middle of a name.
 * Fixed: messages of admin actions follow the plugin language when it differs from the site language.
 
 = 1.3.1 =
