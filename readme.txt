@@ -143,7 +143,7 @@ Readscope Booking is engineered from the ground up for strict privacy regulation
 * New: photo galleries for tours, hotels and rooms. Pick several photos at once and drag them into order; visitors open them in the photo viewer, also with the keyboard.
 * New: on phones, a bar with the price and a "Book now" button stays at the bottom of tour and hotel pages.
 * New: Settings > Your Business. Menus for what you do not sell are hidden while they are empty, and your phone number can be shown in booking emails.
-* Sample content now follows your business type, language and currency, with prices rounded to sensible amounts.
+* Sample content now comes with photos and follows your business type, language and currency, with prices rounded to sensible amounts.
 * The rating summary is hidden until a tour or hotel has reviews, instead of showing 0.0.
 * Price fields in the tour and room editors show your own currency symbol.
 * Fixed: pages with the search bar could scroll sideways on phones.
@@ -234,5 +234,7 @@ Readscope Booking is developed and maintained by itsmanzur (The Readscope).
 Third-party resources bundled with the plugin:
 
 * **Anek Bangla Font** by The Anek Project Authors / Ek Type (https://github.com/EkType/Anek), licensed under SIL Open Font License 1.1 (assets/fonts/OFL.txt). Served from your own site; nothing is loaded from Google Fonts or any other CDN.
+
+* **Demo photos** from the WordPress Photo Directory (https://wordpress.org/photos/), public domain under CC0 (assets/demo/CREDITS.txt has the source of each photo). They are copied to your media library only when you import the sample content.
 
 No other third-party libraries are bundled: the booking panel, calendar and photo lightbox are written for Readscope Booking, and admin icons come from the Dashicons set that ships with WordPress.

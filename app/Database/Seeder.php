@@ -30,11 +30,14 @@ class Seeder
     /** Meta fields that hold an amount of money. */
     private const PRICES = ['_readscope_base_price', '_readscope_sale_price', '_readscope_nightly_price'];
 
+    /** Seconds after which no further photo is added. */
+    private const PHOTO_SECONDS = 18;
+
     /** Photos of each item in assets/demo/ (without .webp), the cover first. Credits: assets/demo/CREDITS.txt. */
     private const PHOTOS = [
         'tour_1'   => ['bali-1', 'bali-2', 'bali-3'],
         'tour_2'   => ['alps-1', 'alps-2', 'alps-3'],
-        'tour_3'   => ['dubai-1', 'dubai-2', 'dubai-3'],
+        'tour_3'   => ['dubai-2', 'dubai-1', 'dubai-3'],
         'tour_4'   => ['coxsbazar-1', 'coxsbazar-2'],
         'tour_5'   => ['sajek-1', 'sajek-2'],
         'hotel_1'  => ['resort-1', 'resort-2', 'room-1'],
@@ -779,21 +782,27 @@ class Seeder
     private static function addPhotos(array $postIds): void
     {
         $stored = [];
-        foreach ($postIds as $key => $postId) {
-            $ids = [];
-            foreach (self::PHOTOS[$key] ?? [] as $name) {
-                $stored[$name] ??= self::storePhoto($name);
-                if ($stored[$name] > 0) {
-                    $ids[] = $stored[$name];
-                }
-            }
-            if ($ids === []) {
-                continue;
+        // Resizing is slow on small servers: covers come first, and photos stop before a usual 30-second limit.
+        $deadline = microtime(true) + self::PHOTO_SECONDS;
+        $store    = static function (string $name) use (&$stored, $deadline): int {
+            if (!isset($stored[$name]) && microtime(true) < $deadline) {
+                $stored[$name] = self::storePhoto($name);
             }
 
-            set_post_thumbnail($postId, $ids[0]);
-            if (count($ids) > 1) {
-                update_post_meta($postId, Gallery::META, implode(',', array_slice($ids, 1)));
+            return $stored[$name] ?? 0;
+        };
+
+        foreach ($postIds as $key => $postId) {
+            $cover = isset(self::PHOTOS[$key]) ? $store(self::PHOTOS[$key][0]) : 0;
+            if ($cover > 0) {
+                set_post_thumbnail($postId, $cover);
+            }
+        }
+
+        foreach ($postIds as $key => $postId) {
+            $ids = array_filter(array_map($store, array_slice(self::PHOTOS[$key] ?? [], 1)));
+            if ($ids !== []) {
+                update_post_meta($postId, Gallery::META, implode(',', $ids));
             }
         }
     }

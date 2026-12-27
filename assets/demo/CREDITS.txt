@@ -1,0 +1,30 @@
+Demo photos
+===========
+
+All photos in this folder come from the WordPress Photo Directory and are in the
+public domain (CC0): https://wordpress.org/photos/license/
+They were scaled down and saved as WebP; room-2 is also cropped.
+
+bali-1.webp  https://wordpress.org/photos/photo/3967d173a1/
+bali-2.webp  https://wordpress.org/photos/photo/92769ff096/
+bali-3.webp  https://wordpress.org/photos/photo/75367d3593/
+alps-1.webp  https://wordpress.org/photos/photo/4176622bf3/
+alps-2.webp  https://wordpress.org/photos/photo/9646a2beac/
+alps-3.webp  https://wordpress.org/photos/photo/852685b222/
+dubai-1.webp  https://wordpress.org/photos/photo/70863fe59d/
+dubai-2.webp  https://wordpress.org/photos/photo/45665573fd/
+dubai-3.webp  https://wordpress.org/photos/photo/79865c0aff/
+coxsbazar-1.webp  https://wordpress.org/photos/photo/466667cf56/
+coxsbazar-2.webp  https://wordpress.org/photos/photo/892666347f/
+sajek-1.webp  https://wordpress.org/photos/photo/630642fe79/
+sajek-2.webp  https://wordpress.org/photos/photo/87564812cc/
+resort-1.webp  https://wordpress.org/photos/photo/54269cfb6c/
+resort-2.webp  https://wordpress.org/photos/photo/34682723ad/
+lodge-1.webp  https://wordpress.org/photos/photo/5396911588/
+beach-hotel-1.webp  https://wordpress.org/photos/photo/691653a23c/
+hill-resort-1.webp  https://wordpress.org/photos/photo/71163628b5/
+room-1.webp  https://wordpress.org/photos/photo/24689419ca/
+room-2.webp  https://wordpress.org/photos/photo/36168414d8/
+room-3.webp  https://wordpress.org/photos/photo/1276a00258/
+room-4.webp  https://wordpress.org/photos/photo/16865c3bde/
+room-5.webp  https://wordpress.org/photos/photo/48068d22bb/
