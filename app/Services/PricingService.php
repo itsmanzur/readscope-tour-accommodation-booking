@@ -201,6 +201,12 @@ class PricingService
             }
 
             $dates = $this->inventoryService->generateDateList($checkIn, $checkOut, false);
+            if ($dates === [] || $checkOut <= $checkIn) {
+                return [
+                    'success' => false,
+                    'message' => __('Please select a check-out date after the check-in date, within 365 days.', 'the-readscope-tour-and-accommodation-booking'),
+                ];
+            }
             $nights = max(1, count($dates));
 
             // Sum daily rates across date range

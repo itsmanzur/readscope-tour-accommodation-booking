@@ -15,7 +15,7 @@ if (!isset($hotel) || !($hotel instanceof \Readscope\Models\Hotel)) {
 }
 
 $readscopeMinPrice = $hotel->getMinPrice();
-$readscopeSymbol = (string) apply_filters('readscope/currency_symbol', '$');
+$readscopeSymbol = (string) apply_filters('readscope/currency_symbol', (string) \Readscope\Config\Config::get('currency_symbol', '$'));
 ?>
 <div class="readscope-card readscope-hotel-card">
     <div class="readscope-card-thumb">

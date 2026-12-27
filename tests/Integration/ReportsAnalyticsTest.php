@@ -193,8 +193,8 @@ class ReportsAnalyticsTest extends TestCase
         // Total Discounts: 20.00
         $this->assertEquals(20.00, $metrics['total_discount']);
 
-        // Net Revenue: Gross (800) - Tax (80) - Discount (20) = 700.00
-        $this->assertEquals(700.00, $metrics['net_revenue']);
+        // Net Revenue: Gross (800, already after the discount) - Tax (80) = 720.00
+        $this->assertEquals(720.00, $metrics['net_revenue']);
 
         // Due Amount: 300.00
         $this->assertEquals(300.00, $metrics['due_amount']);

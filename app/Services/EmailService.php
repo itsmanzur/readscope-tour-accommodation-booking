@@ -58,10 +58,9 @@ class EmailService
         if (empty($email) || !is_email($email)) {
             $email = (string) get_option('admin_email', '');
         }
-        if (empty($email) || !is_email($email)) {
-            $email = 'admin@example.com';
-        }
-        return $email;
+
+        // No made-up fallback: booking details must never go to an address the owner does not control.
+        return is_email($email) ? $email : '';
     }
 
     /**
@@ -444,9 +443,15 @@ class EmailService
         // Header injection sanitization
         $headers = [
             'Content-Type: text/html; charset=UTF-8',
-            'From: ' . $fromName . ' <' . $fromEmail . '>',
-            'Reply-To: ' . $this->replyTo($emailType, $data, $fromName),
         ];
+        // Without a sender address WordPress uses its own default.
+        if ($fromEmail !== '') {
+            $headers[] = 'From: ' . $fromName . ' <' . $fromEmail . '>';
+        }
+        $replyTo = $this->replyTo($emailType, $data, $fromName);
+        if ($replyTo !== '') {
+            $headers[] = 'Reply-To: ' . $replyTo;
+        }
 
         // Attach plain text AltBody via phpmailer_init action hook
         $altBodyHook = static function ($phpmailer) use ($plainText) {
@@ -493,7 +498,9 @@ class EmailService
             }
         }
 
-        return $fromName . ' <' . $this->sanitizeHeader($this->getAdminEmail()) . '>';
+        $adminEmail = $this->sanitizeHeader($this->getAdminEmail());
+
+        return $adminEmail !== '' ? $fromName . ' <' . $adminEmail . '>' : '';
     }
 
     /**
@@ -743,9 +750,9 @@ class EmailService
             '{discount}'       => (string) ($data['discount_amount'] ?? ''),
             '{total}'          => (string) ($data['total_amount'] ?? ''),
             '{total_amount}'   => (string) ($data['total_amount'] ?? ''),
-            '{status}'         => ucfirst((string) ($data['booking_status'] ?? 'pending')),
-            '{payment_status}' => ucfirst((string) ($data['payment_status'] ?? 'pending')),
-            '{payment_method}' => ucwords(str_replace('_', ' ', (string) ($data['payment_method'] ?? 'offline'))),
+            '{status}'         => \Readscope\Support\Labels::bookingStatus((string) ($data['booking_status'] ?? 'pending')),
+            '{payment_status}' => \Readscope\Support\Labels::paymentStatus((string) ($data['payment_status'] ?? 'pending')),
+            '{payment_method}' => \Readscope\Support\Labels::paymentMethod((string) ($data['payment_method'] ?? 'offline')),
             '{voucher_url}'    => (string) ($data['voucher_url'] ?? ''),
             '{lookup_url}'     => (string) ($data['lookup_url'] ?? ''),
             '{inquiry_message}'=> (string) ($data['message'] ?? ''),

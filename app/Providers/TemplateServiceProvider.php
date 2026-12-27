@@ -81,6 +81,8 @@ class TemplateServiceProvider extends ServiceProvider
         // Wishlist AJAX
         $this->addAction('wp_ajax_readscope_get_wishlist_items', [$this, 'handleGetWishlistItems']);
         $this->addAction('wp_ajax_nopriv_readscope_get_wishlist_items', [$this, 'handleGetWishlistItems']);
+        $this->addAction('wp_ajax_readscope_refresh_tokens', [$this, 'handleRefreshTokens']);
+        $this->addAction('wp_ajax_nopriv_readscope_refresh_tokens', [$this, 'handleRefreshTokens']);
         $this->addAction('wp_ajax_readscope_sync_wishlist', [$this, 'handleSyncWishlist']);
         $this->addAction('wp_ajax_nopriv_readscope_sync_wishlist', [$this, 'handleSyncWishlist']);
     }
@@ -507,6 +509,24 @@ class TemplateServiceProvider extends ServiceProvider
     }
 
     /**
+     * Hand out fresh security tokens.
+     *
+     * A page cache can serve a page long after its tokens expired, and every form on it would then fail. The
+     * script asks here once and sends the form again. Only a script on this site can read the answer (no CORS
+     * headers), which is exactly what the tokens prove.
+     *
+     * @return void
+     */
+    public function handleRefreshTokens(): void
+    {
+        nocache_headers();
+        wp_send_json_success((array) apply_filters('readscope/frontend_tokens', [
+            'nonce'         => wp_create_nonce('wp_rest'),
+            'frontendNonce' => wp_create_nonce('readscope_frontend_nonce'),
+        ]));
+    }
+
+    /**
      * Handle AJAX fetching of saved wishlist cards.
      *
      * @return void
@@ -516,7 +536,8 @@ class TemplateServiceProvider extends ServiceProvider
         check_ajax_referer('readscope_frontend_nonce', 'nonce');
 
         $rawIds = isset($_POST['ids']) && is_array($_POST['ids']) ? array_map('absint', wp_unslash($_POST['ids'])) : [];
-        $ids = array_values(array_filter($rawIds, fn($id) => $id > 0));
+        // Public endpoint: bounded like the sync below, so one request cannot ask for thousands of cards.
+        $ids = array_slice(array_values(array_unique(array_filter($rawIds, fn($id) => $id > 0))), 0, self::WISHLIST_MAX);
 
         if (empty($ids)) {
             wp_send_json_success([
@@ -676,6 +697,27 @@ class TemplateServiceProvider extends ServiceProvider
                 'night'           => __('night', 'the-readscope-tour-and-accommodation-booking'),
                 'person'          => __('person', 'the-readscope-tour-and-accommodation-booking'),
                 'calculating'     => __('Calculating the price...', 'the-readscope-tour-and-accommodation-booking'),
+                'saved' => __('Saved', 'the-readscope-tour-and-accommodation-booking'),
+                'save' => __('Save', 'the-readscope-tour-and-accommodation-booking'),
+                'chooseDates' => __('Choose your travel dates before applying a code.', 'the-readscope-tour-and-accommodation-booking'),
+                /* translators: 1: price per night, 2: number of rooms, 3: number of nights */
+                'roomCalc' => __('%1$s × %2$s room(s) × %3$s night(s)', 'the-readscope-tour-and-accommodation-booking'),
+                /* translators: 1: price per person, 2: number of guests */
+                'guestCalc' => __('%1$s × %2$s guest(s)', 'the-readscope-tour-and-accommodation-booking'),
+                'discount' => __('Discount', 'the-readscope-tour-and-accommodation-booking'),
+                'available' => __('Available', 'the-readscope-tour-and-accommodation-booking'),
+                'unavailable' => __('Sold out or unavailable', 'the-readscope-tour-and-accommodation-booking'),
+                'notConfigured' => __('Booking is not available right now. Please contact us.', 'the-readscope-tour-and-accommodation-booking'),
+                'processingBooking' => __('Processing your booking...', 'the-readscope-tour-and-accommodation-booking'),
+                'bookingReceived' => __('Your booking has been received.', 'the-readscope-tour-and-accommodation-booking'),
+                'checkInputs' => __('Please check your details and try again.', 'the-readscope-tour-and-accommodation-booking'),
+                'networkError' => __('Connection problem. Please try again.', 'the-readscope-tour-and-accommodation-booking'),
+                'sendingInquiry' => __('Sending your inquiry...', 'the-readscope-tour-and-accommodation-booking'),
+                'inquirySent' => __('Inquiry sent successfully!', 'the-readscope-tour-and-accommodation-booking'),
+                'inquiryFailed' => __('Your inquiry could not be sent. Please try again.', 'the-readscope-tour-and-accommodation-booking'),
+                'close' => __('Close', 'the-readscope-tour-and-accommodation-booking'),
+                'previous' => __('Previous', 'the-readscope-tour-and-accommodation-booking'),
+                'next' => __('Next', 'the-readscope-tour-and-accommodation-booking'),
             ],
             'calendar'        => [
                 'weekdays'     => [

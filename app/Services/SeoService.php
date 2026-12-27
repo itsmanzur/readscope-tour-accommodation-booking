@@ -63,7 +63,7 @@ class SeoService
         }
 
         $defaultEnable = !$this->hasThirdPartySeoPlugin();
-        $enableSchema  = (bool) apply_filters('readscope/enable_schema', $defaultEnable);
+        $enableSchema  = (bool) apply_filters('readscope/enable_schema', $defaultEnable && (bool) Config::get('enable_schema', 1));
 
         if (!$enableSchema) {
             return;
@@ -432,7 +432,7 @@ class SeoService
         }
 
         $defaultEnable = !$this->hasThirdPartySeoPlugin();
-        $enableOg      = (bool) apply_filters('readscope/enable_og', apply_filters('readscope/enable_opengraph', $defaultEnable));
+        $enableOg      = (bool) apply_filters('readscope/enable_og', apply_filters('readscope/enable_opengraph', $defaultEnable && (bool) Config::get('enable_opengraph', 1)));
 
         if (!$enableOg) {
             return;

@@ -52,7 +52,7 @@ $readscopeTour   = new \Readscope\Models\Tour($readscopeTourId);
                     )
                 );
                 ?></span>
-                <span class="meta-tag"><span class="dashicons dashicons-tag"></span> <?php echo esc_html(ucwords(str_replace('_', ' ', $readscopeTour->getTourType()))); ?></span>
+                <span class="meta-tag"><span class="dashicons dashicons-tag"></span> <?php echo esc_html(\Readscope\Support\Labels::tourType($readscopeTour->getTourType())); ?></span>
                 <?php if ($readscopeTour->getReviewCount() > 0) : ?>
                     <a href="#readscope-reviews" class="meta-tag meta-rating-link">
                         <span class="rating-star">★</span> <?php echo esc_html(number_format($readscopeTour->getAverageRating(), 1)); ?> (<?php echo esc_html((string)$readscopeTour->getReviewCount()); ?> <?php esc_html_e('reviews', 'the-readscope-tour-and-accommodation-booking'); ?>)

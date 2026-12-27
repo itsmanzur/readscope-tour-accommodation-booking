@@ -48,7 +48,7 @@ class AdminDashboard
         }
         // phpcs:enable WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 
-        $currencySymbol = (string) apply_filters('readscope/currency_symbol', '$');
+        $currencySymbol = (string) apply_filters('readscope/currency_symbol', (string) \Readscope\Config\Config::get('currency_symbol', '$'));
         ?>
         <div class="wrap readscope-admin-wrap">
             <div class="readscope-page-header">
@@ -136,10 +136,10 @@ class AdminDashboard
                                             <td><strong><?php echo esc_html(\Readscope\Support\Money::format((float)$bk->total_amount)); ?></strong></td>
                                             <td>
                                                 <span class="readscope-badge readscope-badge-<?php echo esc_attr($bk->booking_status); ?>">
-                                                    <?php echo esc_html(ucfirst($bk->booking_status)); ?>
+                                                    <?php echo esc_html(\Readscope\Support\Labels::bookingStatus((string) $bk->booking_status)); ?>
                                                 </span>
                                             </td>
-                                            <td><?php echo esc_html(gmdate('M d, Y', strtotime($bk->created_at))); ?></td>
+                                            <td><?php echo esc_html(\Readscope\Support\SiteTime::formatGmt((string) $bk->created_at, 'M d, Y')); ?></td>
                                         </tr>
                                     <?php endforeach; ?>
                                 </tbody>

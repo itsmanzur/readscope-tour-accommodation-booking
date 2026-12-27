@@ -207,7 +207,7 @@ class InquiryService
         // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
         $updated = $wpdb->update(
             $table,
-            ['status' => $status, 'updated_at' => current_time('mysql')],
+            ['status' => $status, 'updated_at' => current_time('mysql', true)],
             ['id' => $id]
         );
         // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching

@@ -26,6 +26,9 @@ if (!defined('ABSPATH')) {
  */
 class InventoryService
 {
+    /** Most tours or hotels one date search looks at. */
+    private const SEARCH_ITEM_LIMIT = 500;
+
     /**
      * Inventory Repository.
      *
@@ -203,7 +206,7 @@ class InventoryService
         ?string $holdToken = null
     ): array {
         $timeSlot = self::normalizeTimeSlot($timeSlot);
-        $currencySymbol = (string) apply_filters('readscope/currency_symbol', '$');
+        $currencySymbol = (string) apply_filters('readscope/currency_symbol', (string) \Readscope\Config\Config::get('currency_symbol', '$'));
         $defaultCapacity = $this->getDefaultCapacity($itemId, $itemType);
         $dates = $this->generateDateList($startDate, $endDate, $enforceFuture);
 
@@ -299,7 +302,7 @@ class InventoryService
     {
         $timeSlot = self::normalizeTimeSlot($timeSlot);
         $itemType = ($itemType === 'hotel_room' || $itemType === 'room') ? 'room' : 'tour';
-        $currencySymbol = (string) apply_filters('readscope/currency_symbol', '$');
+        $currencySymbol = (string) apply_filters('readscope/currency_symbol', (string) \Readscope\Config\Config::get('currency_symbol', '$'));
         $defaultCapacity = $this->getDefaultCapacity($itemId, $itemType);
 
         // Sanitize year & month bounds
@@ -668,7 +671,7 @@ class InventoryService
     public function generateDateList(string $startDate, ?string $endDate = null, bool $enforceFuture = true): array
     {
         // 1. Strict Y-m-d validation
-        $start = DateTime::createFromFormat('Y-m-d', trim($startDate));
+        $start = DateTime::createFromFormat('!Y-m-d', trim($startDate));
         if (!$start || $start->format('Y-m-d') !== trim($startDate)) {
             return [];
         }
@@ -682,7 +685,7 @@ class InventoryService
             return [$start->format('Y-m-d')];
         }
 
-        $end = DateTime::createFromFormat('Y-m-d', trim($endDate));
+        $end = DateTime::createFromFormat('!Y-m-d', trim($endDate));
         if (!$end || $end->format('Y-m-d') !== trim($endDate)) {
             return [$start->format('Y-m-d')];
         }
@@ -715,7 +718,7 @@ class InventoryService
      * @param string               $itemType 'tour' or 'room'
      * @param string               $startDate (Y-m-d)
      * @param string|null          $endDate   (Y-m-d)
-     * @param array<string, mixed> $changes   ['status' => 'available'|'blocked', 'capacity' => int, 'price_override' => float, 'reset_price' => bool, 'days_of_week' => array<int>]
+     * @param array<string, mixed> $changes   ['status' => 'available'|'blocked', 'capacity' => int, 'price_override' => float, 'reset_price' => bool, 'days_of_week' => array<int>, 'dates' => array<string>]
      * @param bool                 $force     Force-block dates with existing bookings without cancelling them
      * @param string               $timeSlot
      * @return array{success: bool, message: string, updated_count?: int, updated_dates?: array<string>}
@@ -780,8 +783,17 @@ class InventoryService
             }
         }
 
-        // Generate date list
-        $dates = $this->generateDateList($startDate, $endDate, false);
+        // Generate date list. Hand-picked dates are updated one by one: the days between them were not selected.
+        if (isset($changes['dates']) && is_array($changes['dates'])) {
+            $dates = [];
+            foreach (array_slice($changes['dates'], 0, 366) as $picked) {
+                $dates = array_merge($dates, $this->generateDateList((string) $picked, null, false));
+            }
+            $dates = array_values(array_unique($dates));
+            sort($dates);
+        } else {
+            $dates = $this->generateDateList($startDate, $endDate, false);
+        }
         if (empty($dates)) {
             return [
                 'success' => false,
@@ -1215,7 +1227,7 @@ class InventoryService
         $rooms = get_posts([
             'post_type'      => 'readscope_room',
             'post_status'    => 'publish',
-            'posts_per_page' => 200,
+            'posts_per_page' => self::SEARCH_ITEM_LIMIT * 4,
             'fields'         => 'ids',
             'no_found_rows'  => true,
             'meta_query'     => [
@@ -1295,7 +1307,7 @@ class InventoryService
         $args = [
             'post_type'      => 'readscope_tour',
             'post_status'    => 'publish',
-            'posts_per_page' => 80,
+            'posts_per_page' => self::SEARCH_ITEM_LIMIT,
             'fields'         => 'ids',
             'no_found_rows'  => true,
             'orderby'        => 'title',
@@ -1330,7 +1342,7 @@ class InventoryService
         $args = [
             'post_type'      => 'readscope_hotel',
             'post_status'    => 'publish',
-            'posts_per_page' => 80,
+            'posts_per_page' => self::SEARCH_ITEM_LIMIT,
             'fields'         => 'ids',
             'no_found_rows'  => true,
             'orderby'        => 'date',

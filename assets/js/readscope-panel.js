@@ -10,6 +10,8 @@
     }
     api.loaded.panel = true;
     const formatMoney = api.formatMoney;
+    const text = api.text;
+    const fill = (template, ...values) => template.replace(/%(\d)\$s/g, (match, index) => values[index - 1] ?? match);
 
     function initBookingPanel(panel) {
         const itemId = panel.dataset.itemId;
@@ -58,8 +60,7 @@
                 status.className = 'readscope-calculating';
                 priceBox.appendChild(status);
             }
-            const label = window.readscopeData && window.readscopeData.i18n && window.readscopeData.i18n.calculating;
-            status.textContent = label || 'Calculating the price...';
+            status.textContent = text('calculating', 'Calculating the price...');
         }
 
         function syncCheckoutStep(available) {
@@ -131,7 +132,7 @@
         panel.querySelector('.readscope-apply-coupon')?.addEventListener('click', function () {
             if (checkInInput && !checkInInput.value) {
                 if (couponMessage) {
-                    couponMessage.textContent = 'Choose your travel dates before applying a code.';
+                    couponMessage.textContent = text('chooseDates', 'Choose your travel dates before applying a code.');
                 }
                 return;
             }
@@ -434,7 +435,7 @@
 
         // 3. Recalculate Live Price, Breakdown & Availability
         function recalculatePrice() {
-            const currentUnitPrice = parseFloat(panel.dataset.convertedUnitPrice) || baseUnitPrice;
+            const currentUnitPrice = baseUnitPrice;
             const currencySymbol = panel.dataset.currency || '$';
             const adults = parseInt(adultsInput ? adultsInput.value : 1, 10) || 1;
             const children = parseInt(childrenInput ? childrenInput.value : 0, 10) || 0;
@@ -457,12 +458,12 @@
             if (itemType === 'room') {
                 estimatedTotal = currentUnitPrice * rooms * nightsCount;
                 if (calcLabel) {
-                    calcLabel.textContent = `${formatPrice(currentUnitPrice, currencySymbol)} × ${rooms} Room(s) × ${nightsCount} Night(s)`;
+                    calcLabel.textContent = fill(text('roomCalc', '%1$s × %2$s room(s) × %3$s night(s)'), formatPrice(currentUnitPrice, currencySymbol), rooms, nightsCount);
                 }
             } else {
                 estimatedTotal = currentUnitPrice * (adults + children);
                 if (calcLabel) {
-                    calcLabel.textContent = `${formatPrice(currentUnitPrice, currencySymbol)} × ${adults + children} Guest(s)`;
+                    calcLabel.textContent = fill(text('guestCalc', '%1$s × %2$s guest(s)'), formatPrice(currentUnitPrice, currencySymbol), adults + children);
                 }
             }
 
@@ -567,7 +568,7 @@
                                         discountRow.style.display = 'flex';
                                         discountVal.textContent = '-' + formatPrice(shownDiscount, symbol);
                                         if (discountLabel) {
-                                            discountLabel.textContent = (quote.coupon && quote.coupon.label) ? quote.coupon.label : 'Discount';
+                                            discountLabel.textContent = (quote.coupon && quote.coupon.label) ? quote.coupon.label : text('discount', 'Discount');
                                         }
                                     } else {
                                         discountRow.style.display = 'none';
@@ -619,12 +620,12 @@
                                 if (data.available) {
                                     badge.style.background = '#dcfce7';
                                     badge.style.color = '#15803d';
-                                    badge.textContent = '✓ ' + (data.message || 'Available');
+                                    badge.textContent = '✓ ' + (data.message || text('available', 'Available'));
                                     if (submitBtn) submitBtn.disabled = false;
                                 } else {
                                     badge.style.background = '#fee2e2';
                                     badge.style.color = '#991b1b';
-                                    badge.textContent = '✕ ' + (data.message || 'Sold Out / Unavailable');
+                                    badge.textContent = '✕ ' + (data.message || text('unavailable', 'Sold out or unavailable'));
                                     if (submitBtn) submitBtn.disabled = true;
                                 }
                                 statusBadge.appendChild(badge);
@@ -648,7 +649,7 @@
                 e.preventDefault();
 
                 if (!window.readscopeData || !window.readscopeData.restUrl) {
-                    alert('Readscope Booking REST API endpoint is not configured.');
+                    alert(text('notConfigured', 'Booking is not available right now. Please contact us.'));
                     return;
                 }
 
@@ -681,25 +682,28 @@
                     custom_fields: customFields,
                 };
 
+                // Whatever the button says (a theme or Pro may have changed it) comes back after the request.
+                const buttonHtml = submitBtn.innerHTML;
                 submitBtn.disabled = true;
-                submitBtn.innerHTML = '<span class="dashicons dashicons-update spin"></span> Processing Booking...';
+                submitBtn.innerHTML = '<span class="dashicons dashicons-update spin"></span> ';
+                submitBtn.append(text('processingBooking', 'Processing your booking...'));
                 if (alertBox) {
                     alertBox.style.display = 'none';
                     alertBox.textContent = '';
                 }
 
-                fetch(window.readscopeData.restUrl + 'readscope/v1/bookings/direct', {
+                api.withFreshTokens(() => fetch(window.readscopeData.restUrl + 'readscope/v1/bookings/direct', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
                         'X-WP-Nonce': window.readscopeData.nonce || '',
                     },
                     body: JSON.stringify(payload),
-                })
+                }))
                     .then(res => res.json())
                     .then(data => {
                         submitBtn.disabled = false;
-                        submitBtn.innerHTML = '<span class="dashicons dashicons-lock"></span> Book Now (Pay Offline)';
+                        submitBtn.innerHTML = buttonHtml;
 
                         if (data.success) {
                             if (data.redirect_mode === 'thankyou' && data.redirect_url) {
@@ -708,24 +712,24 @@
                             }
                             if (alertBox) {
                                 alertBox.className = 'panel-alert alert-success';
-                                alertBox.textContent = 'Success! ' + (data.message || 'Your booking has been received.');
+                                alertBox.textContent = data.message || text('bookingReceived', 'Your booking has been received.');
                                 alertBox.style.display = 'block';
                             }
                             bookingForm.reset();
                         } else {
                             if (alertBox) {
                                 alertBox.className = 'panel-alert alert-error';
-                                alertBox.textContent = 'Booking Failed: ' + (data.message || 'Please check your inputs.');
+                                alertBox.textContent = data.message || text('checkInputs', 'Please check your details and try again.');
                                 alertBox.style.display = 'block';
                             }
                         }
                     })
                     .catch(() => {
                         submitBtn.disabled = false;
-                        submitBtn.innerHTML = '<span class="dashicons dashicons-lock"></span> Book Now (Pay Offline)';
+                        submitBtn.innerHTML = buttonHtml;
                         if (alertBox) {
                             alertBox.className = 'panel-alert alert-error';
-                            alertBox.textContent = 'An unexpected network error occurred. Please try again.';
+                            alertBox.textContent = text('networkError', 'Connection problem. Please try again.');
                             alertBox.style.display = 'block';
                         }
                     });
@@ -791,30 +795,31 @@
                 e.preventDefault();
 
                 if (!window.readscopeData || !window.readscopeData.ajaxUrl) {
-                    alert('AJAX URL is not configured.');
+                    alert(text('notConfigured', 'Booking is not available right now. Please contact us.'));
                     return;
                 }
 
+                const inquiryButtonHtml = inquirySubmitBtn.innerHTML;
                 inquirySubmitBtn.disabled = true;
-                inquirySubmitBtn.innerHTML = '<span class="dashicons dashicons-update spin"></span> Sending Inquiry...';
+                inquirySubmitBtn.innerHTML = '<span class="dashicons dashicons-update spin"></span> ';
+                inquirySubmitBtn.append(text('sendingInquiry', 'Sending your inquiry...'));
                 if (inquiryAlert) inquiryAlert.style.display = 'none';
 
                 const formData = new FormData(inquiryForm);
-                formData.append('_wpnonce', window.readscopeData.frontendNonce || '');
 
-                fetch(window.readscopeData.ajaxUrl, {
-                    method: 'POST',
-                    body: formData,
+                api.withFreshTokens(() => {
+                    formData.set('nonce', window.readscopeData.frontendNonce || '');
+                    return fetch(window.readscopeData.ajaxUrl, { method: 'POST', body: formData });
                 })
                     .then(res => res.json())
                     .then(data => {
                         inquirySubmitBtn.disabled = false;
-                        inquirySubmitBtn.innerHTML = '✈️ Send Inquiry to Specialists';
+                        inquirySubmitBtn.innerHTML = inquiryButtonHtml;
 
                         if (data.success) {
                             if (inquiryAlert) {
                                 inquiryAlert.className = 'inquiry-alert alert-success';
-                                inquiryAlert.textContent = data.data ? data.data.message : 'Inquiry sent successfully!';
+                                inquiryAlert.textContent = (data.data && data.data.message) || text('inquirySent', 'Inquiry sent successfully!');
                                 inquiryAlert.style.display = 'block';
                             }
                             inquiryForm.reset();
@@ -824,17 +829,17 @@
                         } else {
                             if (inquiryAlert) {
                                 inquiryAlert.className = 'inquiry-alert alert-error';
-                                inquiryAlert.textContent = data.data ? data.data.message : 'Failed to send inquiry.';
+                                inquiryAlert.textContent = (data.data && data.data.message) || text('inquiryFailed', 'Your inquiry could not be sent. Please try again.');
                                 inquiryAlert.style.display = 'block';
                             }
                         }
                     })
                     .catch(() => {
                         inquirySubmitBtn.disabled = false;
-                        inquirySubmitBtn.innerHTML = '✈️ Send Inquiry to Specialists';
+                        inquirySubmitBtn.innerHTML = inquiryButtonHtml;
                         if (inquiryAlert) {
                             inquiryAlert.className = 'inquiry-alert alert-error';
-                            inquiryAlert.textContent = 'Connection error. Please try again.';
+                            inquiryAlert.textContent = text('networkError', 'Connection problem. Please try again.');
                             inquiryAlert.style.display = 'block';
                         }
                     });

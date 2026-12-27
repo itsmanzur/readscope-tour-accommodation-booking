@@ -35,6 +35,12 @@ namespace {
         }
     }
 
+    if (!function_exists('current_datetime')) {
+        function current_datetime(): DateTimeImmutable {
+            return new DateTimeImmutable('now', new DateTimeZone('UTC'));
+        }
+    }
+
     if (!function_exists('__')) {
         function __(string $text, string $domain = 'default'): string {
             return $text;
@@ -42,7 +48,7 @@ namespace {
     }
 
     if (!function_exists('current_time')) {
-        function current_time(string $type, int $gmt = 0): string {
+        function current_time(string $type, int|bool $gmt = 0): string {
             return gmdate('Y-m-d H:i:s');
         }
     }
@@ -117,7 +123,7 @@ namespace Readscope\Tests {
             // Do not call parent constructor
         }
 
-        public function commitBooking(int $itemId, string $itemType, string $startDate, ?string $endDate = null, string $timeSlot = 'all_day', int $count = 1, ?string $holdToken = null): bool
+        public function commitBooking(int $itemId, string $itemType, string $startDate, ?string $endDate = null, string $timeSlot = 'all_day', int $count = 1, ?string $holdToken = null, bool $enforceFuture = true): bool
         {
             $this->commitCalls++;
             return $this->commitShouldSucceed;

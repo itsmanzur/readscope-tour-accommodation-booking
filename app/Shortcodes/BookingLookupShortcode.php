@@ -388,7 +388,7 @@ class BookingLookupShortcode
      */
     public static function formatLookupResponseData(object $booking, array $items): array
     {
-        $currencySymbol = (string) apply_filters('readscope/currency_symbol', '$');
+        $currencySymbol = (string) apply_filters('readscope/currency_symbol', (string) \Readscope\Config\Config::get('currency_symbol', '$'));
         $voucherToken   = self::generateVoucherToken((int) $booking->id, (string) $booking->customer_email, $booking->access_key ?? null);
         $voucherUrl     = add_query_arg([
             'action' => 'readscope_print_voucher',
@@ -455,11 +455,11 @@ class BookingLookupShortcode
             'customer_name'    => (string) $booking->customer_name,
             'customer_email'   => (string) $booking->customer_email,
             'created_at'       => $createdFormatted,
-            'booking_status'   => ucfirst($bookingStatus),
+            'booking_status'   => \Readscope\Support\Labels::bookingStatus($bookingStatus),
             'status_color'     => $statusColors[$bookingStatus] ?? '#64748b',
-            'payment_status'   => ucfirst($paymentStatus),
+            'payment_status'   => \Readscope\Support\Labels::paymentStatus($paymentStatus),
             'payment_color'    => $paymentColors[$paymentStatus] ?? '#64748b',
-            'payment_method'   => ucwords(str_replace('_', ' ', (string) $booking->payment_method)),
+            'payment_method'   => \Readscope\Support\Labels::paymentMethod((string) $booking->payment_method),
             'total_amount'     => Money::format((float) $booking->total_amount, $currencySymbol),
             'items_html'       => $itemsHtml,
             'voucher_url'      => esc_url_raw($voucherUrl),

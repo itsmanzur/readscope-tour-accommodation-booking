@@ -35,6 +35,10 @@ $paymentBadgeColor = ($paymentStatus === 'paid') ? '#15803d' : '#475569';
         'ajaxUrl'   => admin_url('admin-ajax.php'),
         'i18n'      => [
             'submitReference' => __('Submit Reference', 'the-readscope-tour-and-accommodation-booking'),
+            'submitting'      => __('Submitting...', 'the-readscope-tour-and-accommodation-booking'),
+            'submitted'       => __('Reference submitted successfully!', 'the-readscope-tour-and-accommodation-booking'),
+            'submitFailed'    => __('Submission failed. Please try again.', 'the-readscope-tour-and-accommodation-booking'),
+            'networkError'    => __('Connection problem. Please try again.', 'the-readscope-tour-and-accommodation-booking'),
         ],
         'dataLayer' => !empty($enableDataLayer) ? [
             'code'     => (string) $booking->booking_code,
@@ -68,13 +72,13 @@ $paymentBadgeColor = ($paymentStatus === 'paid') ? '#15803d' : '#475569';
         <div>
             <span class="readscope-overview-label"><?php esc_html_e('Reservation Status', 'the-readscope-tour-and-accommodation-booking'); ?></span>
             <span class="readscope-badge" style="background: <?php echo esc_attr($statusBadgeBg); ?>; color: <?php echo esc_attr($statusBadgeColor); ?>;">
-                <?php echo esc_html(ucfirst($bookingStatus)); ?>
+                <?php echo esc_html(\Readscope\Support\Labels::bookingStatus((string) $bookingStatus)); ?>
             </span>
         </div>
         <div>
             <span class="readscope-overview-label"><?php esc_html_e('Payment Status', 'the-readscope-tour-and-accommodation-booking'); ?></span>
             <span class="readscope-badge" style="background: <?php echo esc_attr($paymentBadgeBg); ?>; color: <?php echo esc_attr($paymentBadgeColor); ?>;">
-                <?php echo esc_html(strtoupper((string) $booking->payment_method) . ' &bull; ' . ucfirst($paymentStatus)); ?>
+                <?php echo esc_html(\Readscope\Support\Labels::paymentMethod((string) $booking->payment_method) . ' • ' . \Readscope\Support\Labels::paymentStatus((string) $paymentStatus)); ?>
             </span>
         </div>
     </div>

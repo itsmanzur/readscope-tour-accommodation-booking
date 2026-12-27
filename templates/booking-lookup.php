@@ -28,6 +28,7 @@ $readscopeLookupToken = !empty($readscopeNonce) ? $readscopeNonce : wp_create_no
             'confirmCancellation'          => __('Confirm Cancellation', 'the-readscope-tour-and-accommodation-booking'),
             'requestSubmittedSuccessfully' => __('Request submitted successfully.', 'the-readscope-tour-and-accommodation-booking'),
             'failedToSubmitCancellation'   => __('Failed to submit cancellation request.', 'the-readscope-tour-and-accommodation-booking'),
+            'cancelled'                    => __('Cancelled', 'the-readscope-tour-and-accommodation-booking'),
             'bookedOn'                     => __('Booked on:', 'the-readscope-tour-and-accommodation-booking'),
         ],
     ]

@@ -3,6 +3,24 @@
  */
 
 document.addEventListener('DOMContentLoaded', function () {
+    // Text in the site language, looked up by its English wording. Extra values fill %s, %1$s, %2$s.
+    const t = (english, ...values) => {
+        const texts = (window.readscopeAdminConfig && window.readscopeAdminConfig.texts) || {};
+        return (texts[english] || english).replace(/%(?:(\d)\$)?s/g, (match, index) => values[(index || 1) - 1] ?? match);
+    };
+    const statusLabel = (status) => {
+        const labels = (window.readscopeAdminConfig && window.readscopeAdminConfig.statuses) || {};
+        return labels[status] || status;
+    };
+    // An amount the way the store writes it.
+    const money = (amount) => {
+        const m = (window.readscopeAdminConfig && window.readscopeAdminConfig.money) || {};
+        const [whole, fraction] = (Number(amount) || 0).toFixed(m.decimals ?? 2).split('.');
+        const number = whole.replace(/\B(?=(\d{3})+(?!\d))/g, m.thousand ?? ',') + (fraction ? (m.decimal ?? '.') + fraction : '');
+        const symbol = m.symbol ?? '';
+        return { right: number + symbol, left_space: symbol + ' ' + number, right_space: number + ' ' + symbol }[m.position] || symbol + number;
+    };
+
     // 1. Documentation Tab Navigation (Sidebar + In-Content Deep Links)
     function switchDocTab(targetId) {
         if (!targetId || !targetId.startsWith('#doc-')) return;
@@ -54,7 +72,7 @@ document.addEventListener('DOMContentLoaded', function () {
         function showSuccess() {
             if (!btnElement) return;
             const originalText = btnElement.textContent;
-            btnElement.textContent = '✓ Copied!';
+            btnElement.textContent = '✓ ' + t('Copied!');
             btnElement.classList.add('button-primary');
             btnElement.style.background = '#15803d';
             btnElement.style.borderColor = '#15803d';
@@ -94,10 +112,10 @@ document.addEventListener('DOMContentLoaded', function () {
             if (successful) {
                 callback();
             } else {
-                prompt('Copy this shortcode manually:', text);
+                prompt(t('Copy this shortcode manually:'), text);
             }
         } catch (err) {
-            prompt('Copy this shortcode manually:', text);
+            prompt(t('Copy this shortcode manually:'), text);
         } finally {
             document.body.removeChild(textarea);
         }
@@ -119,7 +137,7 @@ document.addEventListener('DOMContentLoaded', function () {
     importButtons.forEach(btn => {
         btn.addEventListener('click', function () {
             const nonce = this.dataset.nonce || (window.readscopeAdminConfig ? window.readscopeAdminConfig.nonce : '');
-            if (!confirm('Are you sure you want to import sample tours, hotels, and rooms data? This will add starter packages.')) {
+            if (!confirm(t('Are you sure you want to import sample tours, hotels, and rooms data? This will add starter packages.'))) {
                 return;
             }
 
@@ -127,7 +145,7 @@ document.addEventListener('DOMContentLoaded', function () {
             importButtons.forEach(b => {
                 b.dataset.label = b.dataset.label || b.innerHTML;
                 b.disabled = true;
-                b.innerHTML = '<span class="dashicons dashicons-update spin"></span> Importing Starter Packages...';
+                b.innerHTML = '<span class="dashicons dashicons-update spin"></span> ' + t('Importing Starter Packages...');
             });
 
             const formData = new FormData();
@@ -140,15 +158,24 @@ document.addEventListener('DOMContentLoaded', function () {
             })
                 .then(res => res.json())
                 .then(data => {
+                    if (!data.success) {
+                        importButtons.forEach(b => {
+                            b.disabled = false;
+                            b.innerHTML = b.dataset.label || b.innerHTML;
+                        });
+                        alert(data.data && data.data.message ? data.data.message : t('An error occurred while importing sample data.'));
+                        return;
+                    }
+
                     importButtons.forEach(b => {
                         b.disabled = false;
-                        b.innerHTML = '<span class="dashicons dashicons-yes"></span> Imported Successfully!';
+                        b.innerHTML = '<span class="dashicons dashicons-yes"></span> ' + t('Imported Successfully!');
                     });
 
                     document.querySelectorAll('.readscope-seeder-notice, #readscope-seeder-notice').forEach(noticeBox => {
                         noticeBox.className = 'notice notice-success inline';
                         const noticeText = document.createElement('p');
-                        noticeText.textContent = data.data ? data.data.message : 'Sample data imported successfully!';
+                        noticeText.textContent = data.data ? data.data.message : t('Sample data imported successfully!');
                         noticeBox.replaceChildren(noticeText);
                         noticeBox.style.display = 'block';
                     });
@@ -162,7 +189,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         b.disabled = false;
                         b.innerHTML = b.dataset.label || b.innerHTML;
                     });
-                    alert('An error occurred while importing sample data.');
+                    alert(t('An error occurred while importing sample data.'));
                 });
         });
     });
@@ -191,7 +218,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const newStatus = this.dataset.status;
             const nonce = this.dataset.nonce;
 
-            if (!confirm(`Change status of booking #${bookingId} to "${newStatus}"?`)) {
+            if (!confirm(t('Change status of booking #%1$s to "%2$s"?', bookingId, statusLabel(newStatus)))) {
                 return;
             }
 
@@ -213,14 +240,16 @@ document.addEventListener('DOMContentLoaded', function () {
                         const badge = document.getElementById('status-badge-' + bookingId);
                         if (badge) {
                             badge.className = 'readscope-badge readscope-badge-' + newStatus;
-                            badge.textContent = newStatus.charAt(0).toUpperCase() + newStatus.slice(1);
+                            badge.textContent = statusLabel(newStatus);
                         }
                     } else {
-                        alert(data.data ? data.data.message : 'Could not update status.');
+                        this.disabled = false;
+                        alert(data.data ? data.data.message : t('Could not update status.'));
                     }
                 })
                 .catch(() => {
-                    alert('Network error while updating booking status.');
+                    this.disabled = false;
+                    alert(t('Network error while updating booking status.'));
                 });
         });
     });
@@ -228,7 +257,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // 4b. Revoke previously shared voucher / calendar links of a booking
     document.querySelectorAll('.revoke-links-btn').forEach(btn => {
         btn.addEventListener('click', function () {
-            if (!confirm(`Revoke all voucher and calendar links already shared for booking #${this.dataset.id}?`)) {
+            if (!confirm(t('Revoke all voucher and calendar links already shared for booking #%s?', this.dataset.id))) {
                 return;
             }
 
@@ -242,11 +271,11 @@ document.addEventListener('DOMContentLoaded', function () {
             fetch(ajaxurl, { method: 'POST', body: formData })
                 .then(res => res.json())
                 .then(data => {
-                    alert(data.data ? data.data.message : 'Request finished.');
+                    alert(data.data ? data.data.message : t('Request finished.'));
                     this.disabled = false;
                 })
                 .catch(() => {
-                    alert('Network error while revoking links.');
+                    alert(t('Network error while revoking links.'));
                     this.disabled = false;
                 });
         });
@@ -284,8 +313,9 @@ document.addEventListener('DOMContentLoaded', function () {
             e.preventDefault();
 
             const submitBtn = document.getElementById('manual-booking-submit-btn');
+            const buttonHtml = submitBtn.innerHTML;
             submitBtn.disabled = true;
-            submitBtn.textContent = 'Creating Booking...';
+            submitBtn.textContent = t('Creating Booking...');
 
             const formData = new FormData(manualBookingForm);
             formData.append('action', 'readscope_create_manual_booking');
@@ -298,19 +328,19 @@ document.addEventListener('DOMContentLoaded', function () {
                 .then(res => res.json())
                 .then(data => {
                     submitBtn.disabled = false;
-                    submitBtn.textContent = '✓ Confirm & Create Booking';
+                    submitBtn.innerHTML = buttonHtml;
 
                     if (data.success) {
-                        alert(data.data ? data.data.message : 'Booking created successfully!');
+                        alert(data.data ? data.data.message : t('Booking created successfully!'));
                         window.location.reload();
                     } else {
-                        alert(data.data ? data.data.message : 'Error creating manual booking.');
+                        alert(data.data ? data.data.message : t('Error creating manual booking.'));
                     }
                 })
                 .catch(() => {
                     submitBtn.disabled = false;
-                    submitBtn.textContent = '✓ Confirm & Create Booking';
-                    alert('Network error creating booking.');
+                    submitBtn.innerHTML = buttonHtml;
+                    alert(t('Network error creating booking.'));
                 });
         });
     }
@@ -335,7 +365,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 .then(res => res.json())
                 .then(data => {
                     if (!data.success) {
-                        alert(data.data ? data.data.message : 'Error updating inquiry.');
+                        alert(data.data ? data.data.message : t('Error updating inquiry.'));
                     }
                 });
         });
@@ -346,7 +376,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const inqId = this.dataset.id;
             const nonce = this.dataset.nonce;
 
-            if (!confirm('Are you sure you want to permanently delete this inquiry?')) {
+            if (!confirm(t('Are you sure you want to permanently delete this inquiry?'))) {
                 return;
             }
 
@@ -364,7 +394,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (data.success) {
                         document.getElementById('inquiry-row-' + inqId)?.remove();
                     } else {
-                        alert(data.data ? data.data.message : 'Error deleting inquiry.');
+                        alert(data.data ? data.data.message : t('Error deleting inquiry.'));
                     }
                 });
         });
@@ -421,13 +451,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function performTestEmailSend(btn, email, emailType, nonce) {
         if (!email) {
-            alert('Please enter an email address.');
+            alert(t('Please enter an email address.'));
             return;
         }
 
         const origHtml = btn.innerHTML;
         btn.disabled = true;
-        btn.innerHTML = '<span class="dashicons dashicons-update spin"></span> Sending...';
+        btn.innerHTML = '<span class="dashicons dashicons-update spin"></span> ' + t('Sending...');
         if (testEmailAlert) testEmailAlert.style.display = 'none';
 
         const formData = new FormData();
@@ -448,10 +478,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (testEmailAlert) {
                     if (data.success) {
                         testEmailAlert.style.color = '#15803d';
-                        testEmailAlert.textContent = `✓ ${data.data ? data.data.message : 'Test email sent!'}`;
+                        testEmailAlert.textContent = `✓ ${data.data ? data.data.message : t('Test email sent!')}`;
                     } else {
                         testEmailAlert.style.color = '#b91c1c';
-                        testEmailAlert.textContent = `✕ ${data.data ? data.data.message : 'Failed to send.'}`;
+                        testEmailAlert.textContent = `✕ ${data.data ? data.data.message : t('Failed to send.')}`;
                     }
                     testEmailAlert.style.display = 'block';
                 }
@@ -461,7 +491,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 btn.innerHTML = origHtml;
                 if (testEmailAlert) {
                     testEmailAlert.style.color = '#b91c1c';
-                    testEmailAlert.innerHTML = '✕ Network error while sending test email.';
+                    testEmailAlert.innerHTML = '✕ ' + t('Network error while sending test email.');
                     testEmailAlert.style.display = 'block';
                 }
             });
@@ -491,9 +521,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (genSecretBtn && secretInput) {
         genSecretBtn.addEventListener('click', function () {
             const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            const random = window.crypto.getRandomValues(new Uint32Array(32));
             let secret = 'sec_trv_';
-            for (let i = 0; i < 24; i++) {
-                secret += chars.charAt(Math.floor(Math.random() * chars.length));
+            for (let i = 0; i < random.length; i++) {
+                secret += chars.charAt(random[i] % chars.length);
             }
             secretInput.value = secret;
         });
@@ -511,13 +542,13 @@ document.addEventListener('DOMContentLoaded', function () {
             const nonce = this.dataset.nonce;
 
             if (!url) {
-                alert('Please enter a Webhook Target URL first.');
+                alert(t('Please enter a Webhook Target URL first.'));
                 return;
             }
 
             sendTestWebhookBtn.dataset.label = sendTestWebhookBtn.dataset.label || sendTestWebhookBtn.innerHTML;
             sendTestWebhookBtn.disabled = true;
-            sendTestWebhookBtn.innerHTML = '<span class="dashicons dashicons-update spin"></span> Testing...';
+            sendTestWebhookBtn.innerHTML = '<span class="dashicons dashicons-update spin"></span> ' + t('Testing...');
             if (testWebhookAlert) testWebhookAlert.style.display = 'none';
 
             const formData = new FormData();
@@ -538,10 +569,10 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (testWebhookAlert) {
                         if (data.success) {
                             testWebhookAlert.style.color = '#15803d';
-                            testWebhookAlert.textContent = `✓ ${data.data ? data.data.message : 'Webhook test successful!'}`;
+                            testWebhookAlert.textContent = `✓ ${data.data ? data.data.message : t('Webhook test successful!')}`;
                         } else {
                             testWebhookAlert.style.color = '#b91c1c';
-                            testWebhookAlert.textContent = `✕ ${data.data ? data.data.message : 'Webhook ping failed.'}`;
+                            testWebhookAlert.textContent = `✕ ${data.data ? data.data.message : t('Webhook ping failed.')}`;
                         }
                         testWebhookAlert.style.display = 'block';
                     }
@@ -551,7 +582,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     sendTestWebhookBtn.innerHTML = sendTestWebhookBtn.dataset.label;
                     if (testWebhookAlert) {
                         testWebhookAlert.style.color = '#b91c1c';
-                        testWebhookAlert.innerHTML = '✕ Network error while contacting test endpoint.';
+                        testWebhookAlert.innerHTML = '✕ ' + t('Network error while contacting test endpoint.');
                         testWebhookAlert.style.display = 'block';
                     }
                 });
@@ -576,7 +607,7 @@ document.addEventListener('DOMContentLoaded', function () {
             currentTimelineNonce = this.dataset.nonce;
 
             if (timelineModal) {
-                document.getElementById('timeline-modal-code').textContent = `Booking #${code}`;
+                document.getElementById('timeline-modal-code').textContent = t('Booking #%s', code);
                 document.getElementById('timeline-modal-name').textContent = name;
                 document.getElementById('timeline-modal-email').textContent = email;
                 document.getElementById('timeline-modal-phone').textContent = phone;
@@ -600,7 +631,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function fetchTimelineLogs(bookingId, nonce) {
         if (!logsContainer) return;
-        logsContainer.innerHTML = '<div class="timeline-loading" style="text-align:center; color:#64748b; padding:10px;"><span class="dashicons dashicons-update spin"></span> Loading activity logs...</div>';
+        logsContainer.innerHTML = '<div class="timeline-loading" style="text-align:center; color:#64748b; padding:10px;"><span class="dashicons dashicons-update spin"></span> ' + t('Loading activity logs...') + '</div>';
 
         const formData = new FormData();
         formData.append('action', 'readscope_get_booking_timeline');
@@ -616,11 +647,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (data.success && data.data) {
                     logsContainer.innerHTML = data.data.html;
                 } else {
-                    logsContainer.innerHTML = '<div style="color:#ef4444; padding:8px;">Failed to load logs.</div>';
+                    logsContainer.innerHTML = '<div style="color:#ef4444; padding:8px;">' + t('Failed to load logs.') + '</div>';
                 }
             })
             .catch(() => {
-                logsContainer.innerHTML = '<div style="color:#ef4444; padding:8px;">Error loading logs.</div>';
+                logsContainer.innerHTML = '<div style="color:#ef4444; padding:8px;">' + t('Failed to load logs.') + '</div>';
             });
     }
 
@@ -633,8 +664,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
             if (!noteInput || !noteInput.value.trim()) return;
 
+            const buttonHtml = submitBtn.innerHTML;
             submitBtn.disabled = true;
-            submitBtn.textContent = 'Adding...';
+            submitBtn.textContent = t('Adding...');
 
             const formData = new FormData();
             formData.append('action', 'readscope_add_booking_note');
@@ -649,19 +681,19 @@ document.addEventListener('DOMContentLoaded', function () {
                 .then(res => res.json())
                 .then(data => {
                     submitBtn.disabled = false;
-                    submitBtn.textContent = '➕ Add Note';
+                    submitBtn.innerHTML = buttonHtml;
 
                     if (data.success) {
                         noteInput.value = '';
                         fetchTimelineLogs(bookingId, currentTimelineNonce);
                     } else {
-                        alert(data.data ? data.data.message : 'Error recording note.');
+                        alert(data.data ? data.data.message : t('Error recording note.'));
                     }
                 })
                 .catch(() => {
                     submitBtn.disabled = false;
-                    submitBtn.textContent = '➕ Add Note';
-                    alert('Network error while adding note.');
+                    submitBtn.innerHTML = buttonHtml;
+                    alert(t('Network error while adding note.'));
                 });
         });
     }
@@ -675,7 +707,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const nonce = this.dataset.nonce || (window.readscopeAdminConfig ? window.readscopeAdminConfig.nonce : '');
             retentionDryRunBtn.dataset.label = retentionDryRunBtn.dataset.label || retentionDryRunBtn.textContent;
             retentionDryRunBtn.disabled = true;
-            retentionDryRunBtn.textContent = 'Calculating...';
+            retentionDryRunBtn.textContent = t('Calculating...');
             retentionDryRunResult.style.display = 'none';
 
             const formData = new FormData();
@@ -694,15 +726,15 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (data.success && data.data) {
                         retentionDryRunResult.style.color = '#0f766e';
                         const scanLabel = document.createElement('strong');
-                        scanLabel.textContent = 'Dry-Run Scan Results:';
+                        scanLabel.textContent = t('Dry-Run Scan Results:');
                         retentionDryRunResult.replaceChildren(
                             scanLabel,
-                            document.createTextNode(` ${Number(data.data.bookings_to_anonymize)} completed/cancelled booking(s) eligible for anonymization, and ${Number(data.data.inquiries_to_delete)} inquiry/inquiries eligible for deletion.`)
+                            document.createTextNode(' ' + t('%1$s completed or cancelled booking(s) can be anonymized, and %2$s inquiries can be deleted.', Number(data.data.bookings_to_anonymize), Number(data.data.inquiries_to_delete)))
                         );
                         retentionDryRunResult.style.display = 'block';
                     } else {
                         retentionDryRunResult.style.color = '#b91c1c';
-                        retentionDryRunResult.textContent = 'Failed to calculate retention counts.';
+                        retentionDryRunResult.textContent = t('Failed to calculate retention counts.');
                         retentionDryRunResult.style.display = 'block';
                     }
                 })
@@ -710,7 +742,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     retentionDryRunBtn.disabled = false;
                     retentionDryRunBtn.textContent = retentionDryRunBtn.dataset.label;
                     retentionDryRunResult.style.color = '#b91c1c';
-                    retentionDryRunResult.textContent = 'Network error during dry-run scan.';
+                    retentionDryRunResult.textContent = t('Network error during dry-run scan.');
                     retentionDryRunResult.style.display = 'block';
                 });
         });
@@ -837,7 +869,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const search = document.getElementById('export_search')?.value || '';
 
             previewCountEl.textContent = '...';
-            previewRevenueEl.textContent = 'calculating';
+            previewRevenueEl.textContent = '...';
 
             const formData = new FormData();
             formData.append('action', 'readscope_get_export_preview');
@@ -858,10 +890,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 .then(data => {
                     if (data.success && data.data) {
                         previewCountEl.textContent = Number(data.data.count).toLocaleString();
-                        previewRevenueEl.textContent = data.data.formatted_total || `$${Number(data.data.total_amount).toFixed(2)}`;
+                        previewRevenueEl.textContent = data.data.formatted_total || money(data.data.total_amount);
                     } else {
                         previewCountEl.textContent = '0';
-                        previewRevenueEl.textContent = '$0.00';
+                        previewRevenueEl.textContent = money(0);
                     }
                 })
                 .catch(() => {
@@ -905,7 +937,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const customer = this.dataset.customer;
                 const total = parseFloat(this.dataset.total) || 0;
                 const paid = parseFloat(this.dataset.paid) || 0;
-                const due = parseFloat(this.dataset.due) || Math.max(0, total - paid);
+                const due = this.dataset.due !== undefined && this.dataset.due !== '' ? Math.max(0, parseFloat(this.dataset.due) || 0) : Math.max(0, total - paid);
                 const paymentStatus = this.dataset.paymentStatus || 'pending';
                 const paymentMethod = this.dataset.paymentMethod || 'bank_transfer';
                 const txnId = this.dataset.transactionId || '';
@@ -916,12 +948,14 @@ document.addEventListener('DOMContentLoaded', function () {
                 bNonceInput.value = nonce;
                 bCodeSpan.textContent = '#' + bookingCode;
                 bCustomerEl.textContent = customer || '—';
-                bTotalEl.textContent = '$' + total.toFixed(2);
-                bPaidEl.textContent = '$' + paid.toFixed(2);
-                bDueEl.textContent = '$' + due.toFixed(2);
+                bTotalEl.textContent = money(total);
+                bPaidEl.textContent = money(paid);
+                bDueEl.textContent = money(due);
 
-                // Default amount to due amount (or total if due is 0)
-                amountInput.value = due > 0 ? due.toFixed(2) : total.toFixed(2);
+                // What is still due. A fully paid booking has nothing left to record.
+                amountInput.value = due.toFixed(2);
+                paymentModal.dataset.paid = paid.toFixed(2);
+                paymentModal.dataset.due = due.toFixed(2);
                 statusSelect.value = due <= 0 ? 'paid' : (paid > 0 ? 'partially_paid' : 'paid');
                 methodSelect.value = (paymentMethod && methodSelect.querySelector(`option[value="${paymentMethod}"]`)) ? paymentMethod : 'bank_transfer';
                 txnIdInput.value = txnId;
@@ -940,6 +974,11 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
 
+        // A refund gives money back, so it starts from what was paid.
+        statusSelect.addEventListener('change', function () {
+            amountInput.value = (this.value === 'refunded' ? paymentModal.dataset.paid : paymentModal.dataset.due) || '0.00';
+        });
+
         // Close modal buttons & background overlay
         paymentModal.querySelectorAll('.close-modal-btn, .readscope-modal-overlay').forEach(el => {
             el.addEventListener('click', () => {
@@ -952,8 +991,9 @@ document.addEventListener('DOMContentLoaded', function () {
             e.preventDefault();
             if (!bIdInput.value) return;
 
+            const buttonHtml = submitBtn.innerHTML;
             submitBtn.disabled = true;
-            submitBtn.textContent = 'Saving...';
+            submitBtn.textContent = t('Saving...');
             if (alertBox) alertBox.style.display = 'none';
 
             const formData = new FormData(paymentForm);
@@ -966,14 +1006,14 @@ document.addEventListener('DOMContentLoaded', function () {
                 .then(res => res.json())
                 .then(data => {
                     submitBtn.disabled = false;
-                    submitBtn.textContent = '✓ Save Payment Record';
+                    submitBtn.innerHTML = buttonHtml;
 
                     if (data.success) {
                         if (alertBox) {
                             alertBox.style.display = 'block';
                             alertBox.style.background = '#dcfce7';
                             alertBox.style.color = '#15803d';
-                            alertBox.textContent = data.data.message || 'Payment updated successfully!';
+                            alertBox.textContent = data.data.message || t('Payment updated successfully!');
                         }
                         setTimeout(() => {
                             window.location.reload();
@@ -983,18 +1023,18 @@ document.addEventListener('DOMContentLoaded', function () {
                             alertBox.style.display = 'block';
                             alertBox.style.background = '#fee2e2';
                             alertBox.style.color = '#991b1b';
-                            alertBox.textContent = data.data?.message || 'Failed to update payment.';
+                            alertBox.textContent = data.data?.message || t('Failed to update payment.');
                         }
                     }
                 })
                 .catch(() => {
                     submitBtn.disabled = false;
-                    submitBtn.textContent = '✓ Save Payment Record';
+                    submitBtn.innerHTML = buttonHtml;
                     if (alertBox) {
                         alertBox.style.display = 'block';
                         alertBox.style.background = '#fee2e2';
                         alertBox.style.color = '#991b1b';
-                        alertBox.textContent = 'Connection error. Please try again.';
+                        alertBox.textContent = t('Connection error. Please try again.');
                     }
                 });
         });

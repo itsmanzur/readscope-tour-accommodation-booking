@@ -65,6 +65,8 @@ class EndpointSecurityTest extends TestCase
         'wp_ajax_nopriv_readscope_request_booking_cancellation' => 'nonce + code and email + rate limit',
         'wp_ajax_readscope_get_lookup_nonce'                   => 'issues a nonce only (cached pages)',
         'wp_ajax_nopriv_readscope_get_lookup_nonce'            => 'issues a nonce only (cached pages)',
+        'wp_ajax_readscope_refresh_tokens'                     => 'issues nonces only (cached pages)',
+        'wp_ajax_nopriv_readscope_refresh_tokens'              => 'issues nonces only (cached pages)',
         'wp_ajax_readscope_my_bookings_cancel'                 => 'logged in + nonce + ownership',
         'wp_ajax_readscope_my_bookings_details'                => 'logged in + nonce + ownership',
         'wp_ajax_readscope_get_my_bookings_nonce'              => 'issues a nonce only',

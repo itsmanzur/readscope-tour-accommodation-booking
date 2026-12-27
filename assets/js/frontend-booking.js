@@ -34,6 +34,37 @@ function formatMoney(amount, symbol) {
 window.readscopeFrontend = window.readscopeFrontend || { loaded: {} };
 window.readscopeFrontend.formatMoney = formatMoney;
 
+// Text from WordPress in the site language; the fallback only shows when the page data is missing.
+window.readscopeFrontend.text = function (key, fallback) {
+    const texts = (window.readscopeData && window.readscopeData.i18n) || {};
+    return texts[key] || fallback;
+};
+
+/**
+ * Send a request, and once more with new security tokens when the server refuses the old ones (403). A cached
+ * page carries tokens that may have expired. send() must read the tokens from readscopeData each time it runs.
+ */
+window.readscopeFrontend.withFreshTokens = function (send) {
+    return send().then(function (response) {
+        const data = window.readscopeData;
+        if (response.status !== 403 || !data || !data.ajaxUrl) return response;
+
+        return fetch(data.ajaxUrl + '?action=readscope_refresh_tokens', { method: 'POST', credentials: 'same-origin' })
+            .then(function (res) { return res.json(); })
+            .then(function (fresh) {
+                if (!fresh || !fresh.success || !fresh.data) return response;
+                window.readscopeFrontend.tokens = fresh.data;
+                data.nonce = fresh.data.nonce;
+                data.frontendNonce = fresh.data.frontendNonce;
+                return send();
+            })
+            .catch(function (err) {
+                if (err && err.name === 'AbortError') throw err;
+                return response;
+            });
+    });
+};
+
 document.addEventListener('DOMContentLoaded', function () {
     /* =======================================================
        TRAVELER WISHLIST CONTROLLER
@@ -56,11 +87,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // Background server sync if available
         if (window.readscopeData && window.readscopeData.ajaxUrl) {
-            const fd = new FormData();
-            fd.append('action', 'readscope_sync_wishlist');
-            fd.append('nonce', window.readscopeData.frontendNonce || '');
-            ids.forEach(id => fd.append('ids[]', id));
-            fetch(window.readscopeData.ajaxUrl, { method: 'POST', body: fd }).catch(() => {});
+            window.readscopeFrontend.withFreshTokens(function () {
+                const fd = new FormData();
+                fd.append('action', 'readscope_sync_wishlist');
+                fd.append('nonce', window.readscopeData.frontendNonce || '');
+                ids.forEach(id => fd.append('ids[]', id));
+                return fetch(window.readscopeData.ajaxUrl, { method: 'POST', body: fd });
+            }).catch(() => {});
         }
     }
 
@@ -96,10 +129,10 @@ document.addEventListener('DOMContentLoaded', function () {
             const label = btn.querySelector('.wishlist-btn-label');
             if (list.includes(id)) {
                 btn.classList.add('is-active');
-                if (label) label.textContent = 'Saved';
+                if (label) label.textContent = window.readscopeFrontend.text('saved', 'Saved');
             } else {
                 btn.classList.remove('is-active');
-                if (label) label.textContent = 'Save';
+                if (label) label.textContent = window.readscopeFrontend.text('save', 'Save');
             }
         });
     }
@@ -150,14 +183,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (!window.readscopeData || !window.readscopeData.ajaxUrl) return;
 
-        const formData = new FormData();
-        formData.append('action', 'readscope_get_wishlist_items');
-        formData.append('nonce', window.readscopeData.frontendNonce || '');
-        savedIds.forEach(id => formData.append('ids[]', id));
+        window.readscopeFrontend.withFreshTokens(function () {
+            const formData = new FormData();
+            formData.append('action', 'readscope_get_wishlist_items');
+            formData.append('nonce', window.readscopeData.frontendNonce || '');
+            savedIds.forEach(id => formData.append('ids[]', id));
 
-        fetch(window.readscopeData.ajaxUrl, {
-            method: 'POST',
-            body: formData,
+            return fetch(window.readscopeData.ajaxUrl, { method: 'POST', body: formData });
         })
             .then(res => res.json())
             .then(res => {
@@ -250,34 +282,39 @@ document.addEventListener('DOMContentLoaded', function () {
             currencySelect.value = storedCurrency;
         }
 
-        currencySelect.addEventListener('change', function () {
-            const selectedOpt = this.options[this.selectedIndex];
+        // Rates are per US dollar, so an amount in the store currency is first divided by the store's own rate.
+        const baseOption = currencySelect.querySelector('option[data-base="1"]');
+        const baseRate = (baseOption && parseFloat(baseOption.dataset.rate)) || 1.0;
+
+        // Only the headline price is converted, as a guide. The breakdown and the total stay in the store
+        // currency, because that is what the traveler pays.
+        const applyCurrency = function () {
+            const selectedOpt = currencySelect.options[currencySelect.selectedIndex];
+            if (!selectedOpt) return;
             const code = selectedOpt.value;
             const symbol = selectedOpt.dataset.symbol || '$';
-            const rate = parseFloat(selectedOpt.dataset.rate) || 1.0;
+            const rate = (parseFloat(selectedOpt.dataset.rate) || 1.0) / baseRate;
+            const converted = selectedOpt !== baseOption;
 
             try {
                 localStorage.setItem('readscope_active_currency', code);
             } catch (e) {}
 
-            // Update live booking panel if present
             document.querySelectorAll('.readscope-booking-panel').forEach(panel => {
-                panel.dataset.currency = symbol;
                 const basePrice = parseFloat(panel.dataset.unitPrice) || 0;
-                panel.dataset.convertedUnitPrice = (basePrice * rate).toFixed(2);
-
                 const livePriceAmount = panel.querySelector('#readscope-live-price');
                 if (livePriceAmount) {
-                    livePriceAmount.textContent = formatMoney(basePrice * rate, symbol);
-                }
-
-                // Dispatch input event to recalculate
-                const checkInInput = panel.querySelector('#readscope-check-in');
-                if (checkInInput) {
-                    checkInInput.dispatchEvent(new Event('change'));
+                    livePriceAmount.textContent = converted
+                        ? '≈ ' + formatMoney(basePrice * rate, symbol)
+                        : formatMoney(basePrice);
                 }
             });
-        });
+        };
+
+        currencySelect.addEventListener('change', applyCurrency);
+        if (currencySelect.options[currencySelect.selectedIndex] !== baseOption) {
+            applyCurrency();
+        }
     }
 
     initCurrencySwitcher();

@@ -37,7 +37,8 @@ class BookingPanelShortcode
             'item_type' => 'tour',
         ], (array) $atts, 'readscope_booking_panel');
 
-        $itemId   = (int) $attributes['item_id'];
+        // The block's default is 0, which means "the tour or room this page is about".
+        $itemId   = (int) $attributes['item_id'] ?: (int) get_the_ID();
         $itemType = sanitize_text_field((string) $attributes['item_type']);
 
         if ($itemId <= 0) {

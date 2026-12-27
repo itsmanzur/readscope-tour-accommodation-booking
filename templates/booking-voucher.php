@@ -19,9 +19,9 @@ use Readscope\Support\Money;
 
 $readscopeCurrency = !empty($readscopeCurrencySymbol) ? $readscopeCurrencySymbol : '$';
 $readscopeSite     = !empty($readscopeSiteName) ? $readscopeSiteName : get_bloginfo('name');
-$readscopeStatus   = ucfirst((string) $readscopeBooking->booking_status);
-$readscopePayment  = ucfirst((string) $readscopeBooking->payment_status);
-$readscopeMethod   = ucwords(str_replace('_', ' ', (string) $readscopeBooking->payment_method));
+$readscopeStatus   = \Readscope\Support\Labels::bookingStatus((string) $readscopeBooking->booking_status);
+$readscopePayment  = \Readscope\Support\Labels::paymentStatus((string) $readscopeBooking->payment_status);
+$readscopeMethod   = \Readscope\Support\Labels::paymentMethod((string) $readscopeBooking->payment_method);
 ?>
 <!DOCTYPE html>
 <html lang="<?php echo esc_attr(get_locale()); ?>">
@@ -77,12 +77,12 @@ $readscopeMethod   = ucwords(str_replace('_', ' ', (string) $readscopeBooking->p
             <div class="info-block">
                 <h3>📋 <?php esc_html_e('Reservation Status', 'the-readscope-tour-and-accommodation-booking'); ?></h3>
                 <p><strong><?php esc_html_e('Booking Status:', 'the-readscope-tour-and-accommodation-booking'); ?></strong> 
-                    <span class="status-pill status-<?php echo esc_attr(strtolower($readscopeStatus)); ?>">
+                    <span class="status-pill status-<?php echo esc_attr((string) $readscopeBooking->booking_status); ?>">
                         <?php echo esc_html($readscopeStatus); ?>
                     </span>
                 </p>
                 <p><strong><?php esc_html_e('Payment Status:', 'the-readscope-tour-and-accommodation-booking'); ?></strong> 
-                    <span class="status-pill status-<?php echo esc_attr(strtolower($readscopePayment)); ?>">
+                    <span class="status-pill status-<?php echo esc_attr((string) $readscopeBooking->payment_status); ?>">
                         <?php echo esc_html($readscopePayment); ?>
                     </span>
                 </p>

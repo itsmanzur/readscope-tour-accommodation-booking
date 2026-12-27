@@ -84,6 +84,7 @@ $brandColor = !empty($primaryColor) ? $primaryColor : '#0d9488';
                 'placedOn' => __('Placed on:', 'the-readscope-tour-and-accommodation-booking'),
                 'reservedItems' => __('Reserved Items', 'the-readscope-tour-and-accommodation-booking'),
                 'paymentFinancialSummary' => __('Payment & Financial Summary', 'the-readscope-tour-and-accommodation-booking'),
+                'quantity' => __('Qty:', 'the-readscope-tour-and-accommodation-booking'),
                 'paymentMethod' => __('Payment Method:', 'the-readscope-tour-and-accommodation-booking'),
                 'paymentStatus' => __('Payment Status:', 'the-readscope-tour-and-accommodation-booking'),
                 'tax' => __('Tax:', 'the-readscope-tour-and-accommodation-booking'),
@@ -221,10 +222,10 @@ $brandColor = !empty($primaryColor) ? $primaryColor : '#0d9488';
 
                             <div class="readscope-card-badges">
                                 <span class="readscope-badge" style="background: <?php echo esc_attr($statusBg); ?>; color: <?php echo esc_attr($statusColor); ?>;">
-                                    <?php echo esc_html(ucfirst((string) $b['booking_status'])); ?>
+                                    <?php echo esc_html(\Readscope\Support\Labels::bookingStatus((string) $b['booking_status'])); ?>
                                 </span>
                                 <span class="readscope-badge" style="background: <?php echo esc_attr($payBg); ?>; color: <?php echo esc_attr($payColor); ?>;">
-                                    <?php echo esc_html(ucfirst((string) $b['payment_status'])); ?>
+                                    <?php echo esc_html(\Readscope\Support\Labels::paymentStatus((string) $b['payment_status'])); ?>
                                 </span>
                             </div>
                         </div>

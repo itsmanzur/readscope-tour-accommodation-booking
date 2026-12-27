@@ -56,7 +56,7 @@ class PricingController extends Controller
         $checkIn  = sanitize_text_field((string) $request->get_param('check_in'));
         $checkOut = sanitize_text_field((string) $request->get_param('check_out'));
         $timeSlot = sanitize_text_field((string) ($request->get_param('time_slot') ?: 'all_day'));
-        $adults   = max(0, min(100, (int) ($request->get_param('adults') ?: 1)));
+        $adults   = max(0, min(100, (int) ($request->get_param('adults') ?? 1)));
         $children = max(0, min(100, (int) ($request->get_param('children') ?: 0)));
         $infants  = max(0, min(100, (int) ($request->get_param('infants') ?: 0)));
         $rooms    = max(1, min(50, (int) ($request->get_param('rooms') ?: 1)));

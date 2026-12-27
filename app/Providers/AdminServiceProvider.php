@@ -8,6 +8,7 @@ use Readscope\Admin\AdminDashboard;
 use Readscope\Admin\BookingsTable;
 use Readscope\Admin\DocumentationPage;
 use Readscope\Admin\InquiriesTable;
+use Readscope\Admin\ScriptTexts;
 use Readscope\Admin\SettingsPage;
 use Readscope\Admin\SetupWizard;
 use Readscope\Common\Abstracts\ServiceProvider;
@@ -290,6 +291,18 @@ class AdminServiceProvider extends ServiceProvider
         wp_localize_script('readscope-admin-js', 'readscopeAdminConfig', [
             'ajaxUrl' => admin_url('admin-ajax.php'),
             'nonce'   => wp_create_nonce('readscope_admin_nonce'),
+            'texts'   => ScriptTexts::admin(),
+            'statuses' => array_combine(
+                ['pending', 'confirmed', 'on_hold', 'completed', 'cancelled'],
+                array_map([\Readscope\Support\Labels::class, 'bookingStatus'], ['pending', 'confirmed', 'on_hold', 'completed', 'cancelled'])
+            ),
+            'money'   => [
+                'symbol'   => (string) apply_filters('readscope/currency_symbol', (string) \Readscope\Config\Config::get('currency_symbol', '$')),
+                'position' => (string) apply_filters('readscope/currency_position', (string) \Readscope\Config\Config::get('currency_position', 'left')),
+                'decimals' => (int) apply_filters('readscope/number_of_decimals', (int) \Readscope\Config\Config::get('number_of_decimals', 2)),
+                'decimal'  => (string) apply_filters('readscope/decimal_separator', (string) \Readscope\Config\Config::get('decimal_separator', '.')),
+                'thousand' => (string) apply_filters('readscope/thousand_separator', (string) \Readscope\Config\Config::get('thousand_separator', ',')),
+            ],
         ]);
     }
 
@@ -640,7 +653,9 @@ class AdminServiceProvider extends ServiceProvider
         $adults        = isset($_POST['adults']) ? max(1, (int) $_POST['adults']) : 1;
         $children      = isset($_POST['children']) ? max(0, (int) $_POST['children']) : 0;
         $rooms         = isset($_POST['rooms']) ? max(1, (int) $_POST['rooms']) : 1;
-        $totalAmount   = isset($_POST['total_amount']) ? (float) $_POST['total_amount'] : 0.0;
+        // Left empty: the booking gets the normal price. Only a typed amount replaces it.
+        $rawTotal      = isset($_POST['total_amount']) ? trim(sanitize_text_field(wp_unslash((string) $_POST['total_amount']))) : '';
+        $totalAmount   = is_numeric($rawTotal) ? max(0.0, (float) $rawTotal) : null;
         $customerName  = isset($_POST['customer_name']) ? sanitize_text_field(wp_unslash($_POST['customer_name'])) : '';
         $customerEmail = isset($_POST['customer_email']) ? sanitize_email(wp_unslash($_POST['customer_email'])) : '';
         $customerPhone = isset($_POST['customer_phone']) ? sanitize_text_field(wp_unslash($_POST['customer_phone'])) : '';
@@ -853,7 +868,7 @@ class AdminServiceProvider extends ServiceProvider
                     <li class="timeline-item" style="padding: 8px 10px; margin-bottom: 8px; border-left: 3px solid <?php echo $isNote ? '#8b5cf6' : '#0284c7'; ?>; background: #f8fafc; border-radius: 0 6px 6px 0; font-size: var(--trv-admin-text-sm);">
                         <div style="display: flex; justify-content: space-between; margin-bottom: 2px;">
                             <strong><?php echo $isNote ? '📝 ' . esc_html__('Internal Staff Note', 'the-readscope-tour-and-accommodation-booking') : '📌 ' . esc_html(ucwords(str_replace('_', ' ', $log['action']))); ?></strong>
-                            <small style="color: #64748b;"><?php echo esc_html(gmdate('M d, Y g:i A', strtotime($log['created_at']))); ?></small>
+                            <small style="color: #64748b;"><?php echo esc_html(\Readscope\Support\SiteTime::formatGmt((string) $log['created_at'], 'M d, Y g:i A')); ?></small>
                         </div>
                         <div style="color: #334155; line-height: 1.4;"><?php echo nl2br(esc_html($log['details'])); ?></div>
                         <small style="color: #94a3b8; font-size: var(--trv-admin-text-xs);"><?php
@@ -962,7 +977,7 @@ class AdminServiceProvider extends ServiceProvider
         ));
         // phpcs:enable WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 
-        $readscopeCurrencySymbol = (string) apply_filters('readscope/currency_symbol', '$');
+        $readscopeCurrencySymbol = (string) apply_filters('readscope/currency_symbol', (string) \Readscope\Config\Config::get('currency_symbol', '$'));
         $readscopeSiteName       = get_bloginfo('name');
 
         include untrailingslashit(READSCOPE_PLUGIN_DIR) . '/templates/booking-voucher.php';
@@ -1099,7 +1114,7 @@ class AdminServiceProvider extends ServiceProvider
             'days'             => $calendar,
             'default_capacity' => $defaultCap,
             'base_price'       => $unitPrice,
-            'currency_symbol'  => (string) apply_filters('readscope/currency_symbol', '$'),
+            'currency_symbol'  => (string) apply_filters('readscope/currency_symbol', (string) \Readscope\Config\Config::get('currency_symbol', '$')),
         ]);
     }
 
@@ -1145,6 +1160,10 @@ class AdminServiceProvider extends ServiceProvider
 
         if (isset($_POST['days_of_week']) && is_array($_POST['days_of_week'])) {
             $changes['days_of_week'] = array_map('intval', wp_unslash($_POST['days_of_week']));
+        }
+
+        if (isset($_POST['dates']) && is_array($_POST['dates'])) {
+            $changes['dates'] = array_map('sanitize_text_field', wp_unslash($_POST['dates']));
         }
 
         $invService = Container::getInstance()->get(InventoryService::class);

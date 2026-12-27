@@ -138,7 +138,7 @@ class MyBookingsShortcode
             }
         }
 
-        $currencySymbol = (string) apply_filters('readscope/currency_symbol', '$');
+        $currencySymbol = (string) apply_filters('readscope/currency_symbol', (string) \Readscope\Config\Config::get('currency_symbol', '$'));
         $today          = SiteTime::today();
         $formattedList  = [];
 
@@ -185,7 +185,7 @@ class MyBookingsShortcode
                 'created_at'       => SiteTime::formatGmt((string) $booking->created_at, 'M d, Y'),
                 'booking_status'   => $bookingStatus,
                 'payment_status'   => $paymentStatus,
-                'payment_method'   => ucwords(str_replace('_', ' ', (string) $booking->payment_method)),
+                'payment_method'   => \Readscope\Support\Labels::paymentMethod((string) $booking->payment_method),
                 'total_amount'     => Money::format((float) $booking->total_amount, $currencySymbol),
                 'due_amount'       => Money::format((float) $booking->due_amount, $currencySymbol),
                 'category'         => $category,
@@ -291,7 +291,7 @@ class MyBookingsShortcode
             }
         }
 
-        $currencySymbol = (string) apply_filters('readscope/currency_symbol', '$');
+        $currencySymbol = (string) apply_filters('readscope/currency_symbol', (string) \Readscope\Config\Config::get('currency_symbol', '$'));
 
         return [
             'total'       => $total,
@@ -412,7 +412,7 @@ class MyBookingsShortcode
         ));
         // phpcs:enable WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 
-        $currencySymbol = (string) apply_filters('readscope/currency_symbol', '$');
+        $currencySymbol = (string) apply_filters('readscope/currency_symbol', (string) \Readscope\Config\Config::get('currency_symbol', '$'));
 
         $formattedItems = [];
         foreach ($items as $item) {
@@ -441,9 +441,9 @@ class MyBookingsShortcode
                 'customer_email'  => (string) $booking->customer_email,
                 'customer_phone'  => (string) $booking->customer_phone,
                 'billing_address' => (string) $booking->billing_address,
-                'booking_status'  => ucfirst((string) $booking->booking_status),
-                'payment_status'  => ucfirst((string) $booking->payment_status),
-                'payment_method'  => ucwords(str_replace('_', ' ', (string) $booking->payment_method)),
+                'booking_status'  => \Readscope\Support\Labels::bookingStatus((string) $booking->booking_status),
+                'payment_status'  => \Readscope\Support\Labels::paymentStatus((string) $booking->payment_status),
+                'payment_method'  => \Readscope\Support\Labels::paymentMethod((string) $booking->payment_method),
                 'total_amount'    => Money::format((float) $booking->total_amount, $currencySymbol),
                 'tax_amount'      => Money::format((float) $booking->tax_amount, $currencySymbol),
                 'discount_amount' => Money::format((float) $booking->discount_amount, $currencySymbol),

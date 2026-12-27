@@ -3,6 +3,16 @@
  */
 
 document.addEventListener('DOMContentLoaded', function () {
+    // Text in the site language, looked up by its English wording. Extra values fill %s, %1$s, %2$s.
+    const t = (english, ...values) => {
+        const texts = (window.readscopeAvailabilityConfig && window.readscopeAvailabilityConfig.texts) || {};
+        return (texts[english] || english).replace(/%(?:(\d)\$)?s/g, (match, index) => values[(index || 1) - 1] ?? match);
+    };
+    const attr = (value) => String(value).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+    // Never reuse a row's key: after a removal, counting rows would give a new row the key of an existing one
+    // and overwrite it on save.
+    const newRowKey = () => 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
     // 1. Tab switching
     document.addEventListener('click', function (e) {
         const link = e.target.closest('.readscope-tabs-nav li a');
@@ -31,33 +41,33 @@ document.addEventListener('DOMContentLoaded', function () {
     const itineraryContainer = document.getElementById('readscope-itinerary-repeater');
     if (addItineraryBtn && itineraryContainer) {
         addItineraryBtn.addEventListener('click', function () {
-            const index = itineraryContainer.querySelectorAll('.readscope-repeater-row').length;
-            const dayNum = index + 1;
+            const dayNum = itineraryContainer.querySelectorAll('.readscope-repeater-row').length + 1;
+            const rowKey = newRowKey();
 
             const rowHtml = `
                 <div class="readscope-repeater-row">
                     <div class="row-header">
-                        <strong>Day / Stage: ${dayNum}</strong>
+                        <strong>${attr(t('Day / Stage: %s', dayNum))}</strong>
                         <button type="button" class="button remove-row-btn">&times;</button>
                     </div>
                     <div class="row-body">
                         <div class="readscope-row">
                             <div class="readscope-col" style="flex: 0 0 100px;">
-                                <label>Day #</label>
-                                <input type="text" name="_readscope_itinerary[${index}][day]" value="${dayNum}">
+                                <label>${attr(t('Day #'))}</label>
+                                <input type="text" name="_readscope_itinerary[${rowKey}][day]" value="${dayNum}">
                             </div>
                             <div class="readscope-col">
-                                <label>Day Title</label>
-                                <input type="text" name="_readscope_itinerary[${index}][title]" placeholder="e.g. City Tour & Sunset Cruise">
+                                <label>${attr(t('Day Title'))}</label>
+                                <input type="text" name="_readscope_itinerary[${rowKey}][title]" placeholder="${attr(t('e.g. City Tour & Sunset Cruise'))}">
                             </div>
                             <div class="readscope-col" style="flex: 0 0 160px;">
-                                <label>Included Meals</label>
-                                <input type="text" name="_readscope_itinerary[${index}][meals]" placeholder="Breakfast, Lunch">
+                                <label>${attr(t('Included Meals'))}</label>
+                                <input type="text" name="_readscope_itinerary[${rowKey}][meals]" placeholder="${attr(t('Breakfast, Lunch'))}">
                             </div>
                         </div>
                         <div class="readscope-form-group" style="margin-top: 10px;">
-                            <label>Description & Details</label>
-                            <textarea rows="3" name="_readscope_itinerary[${index}][desc]"></textarea>
+                            <label>${attr(t('Description & Details'))}</label>
+                            <textarea rows="3" name="_readscope_itinerary[${rowKey}][desc]"></textarea>
                         </div>
                     </div>
                 </div>
@@ -74,7 +84,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const itemHtml = `
                 <div class="list-item-row">
                     <span class="dashicons dashicons-yes-alt" style="color: #10b981;"></span>
-                    <input type="text" name="_readscope_inclusions[]" placeholder="e.g. Hotel Pickup and Drop-off">
+                    <input type="text" name="_readscope_inclusions[]" placeholder="${attr(t('e.g. Hotel Pickup and Drop-off'))}">
                     <button type="button" class="button remove-list-item">&times;</button>
                 </div>
             `;
@@ -90,7 +100,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const itemHtml = `
                 <div class="list-item-row">
                     <span class="dashicons dashicons-dismiss" style="color: #ef4444;"></span>
-                    <input type="text" name="_readscope_exclusions[]" placeholder="e.g. Personal Expenses & Tips">
+                    <input type="text" name="_readscope_exclusions[]" placeholder="${attr(t('e.g. Personal Expenses & Tips'))}">
                     <button type="button" class="button remove-list-item">&times;</button>
                 </div>
             `;
@@ -103,21 +113,21 @@ document.addEventListener('DOMContentLoaded', function () {
     const faqList = document.getElementById('readscope-faqs-list');
     if (addFaqBtn && faqList) {
         addFaqBtn.addEventListener('click', function () {
-            const i = faqList.querySelectorAll('.readscope-repeater-row').length;
+            const rowKey = newRowKey();
             const faqHtml = `
                 <div class="readscope-repeater-row">
                     <div class="row-header">
-                        <strong>Question & Answer</strong>
+                        <strong>${attr(t('Question & Answer'))}</strong>
                         <button type="button" class="button remove-row-btn">&times;</button>
                     </div>
                     <div class="row-body">
                         <div class="readscope-form-group">
-                            <label>Question</label>
-                            <input type="text" name="_readscope_faqs[${i}][question]" placeholder="e.g. Is lunch provided?">
+                            <label>${attr(t('Question'))}</label>
+                            <input type="text" name="_readscope_faqs[${rowKey}][question]" placeholder="${attr(t('e.g. Is lunch provided?'))}">
                         </div>
                         <div class="readscope-form-group">
-                            <label>Answer</label>
-                            <textarea rows="2" name="_readscope_faqs[${i}][answer]"></textarea>
+                            <label>${attr(t('Answer'))}</label>
+                            <textarea rows="2" name="_readscope_faqs[${rowKey}][answer]"></textarea>
                         </div>
                     </div>
                 </div>
@@ -245,10 +255,10 @@ document.addEventListener('DOMContentLoaded', function () {
         .then(res => res.json())
         .then(response => {
             if (!response.success || !response.data) {
-                showAlert(response.data?.message || 'Failed to load availability calendar.', true);
+                showAlert(response.data?.message || t('Failed to load availability calendar.'), true);
                 const errorBox = document.createElement('div');
                 errorBox.style.cssText = 'grid-column: 1 / -1; text-align: center; padding: 30px; color: #ef4444;';
-                errorBox.textContent = response.data?.message || 'Error loading calendar.';
+                errorBox.textContent = response.data?.message || t('Error loading calendar.');
                 gridEl.replaceChildren(errorBox);
                 return;
             }
@@ -261,8 +271,8 @@ document.addEventListener('DOMContentLoaded', function () {
             renderDaysGrid(year, month, daysDataMap);
         })
         .catch(err => {
-            showAlert('Network error while loading availability.', true);
-            gridEl.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 30px; color: #ef4444;">Network connection error.</div>';
+            showAlert(t('Network error while loading availability.'), true);
+            gridEl.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 30px; color: #ef4444;">' + attr(t('Network connection error.')) + '</div>';
         });
     }
 
@@ -303,11 +313,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 ? config.i18n.statusBlocked
                 : (dayData.status === 'sold_out' ? config.i18n.statusSoldOut : config.i18n.statusAvailable);
 
-            const ariaLabel = `${dateStr}: ${statusLabel}, ${dayData.available_spots} available of ${dayData.total_capacity}, Price: ${dayData.formatted_price}`;
+            const ariaLabel = `${dateStr}: ${statusLabel}, ${t('%1$s of %2$s available, price %3$s', dayData.available_spots, dayData.total_capacity, dayData.formatted_price)}`;
             dayTile.setAttribute('aria-label', ariaLabel);
 
             const priceOverrideIcon = dayData.price_override !== null
-                ? '<span class="readscope-override-icon" title="Custom Price Override">★</span>'
+                ? `<span class="readscope-override-icon" title="${attr(t('Custom Price Override'))}">★</span>`
                 : '';
 
             dayTile.innerHTML = `
@@ -316,7 +326,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <span class="readscope-day-badge">${statusLabel}</span>
                 </div>
                 <div class="readscope-day-meta">
-                    <div>Cap: <strong>${formatNumber(dayData.total_capacity)}</strong> | Booked: <strong>${formatNumber(dayData.booked_count)}</strong></div>
+                    <div>${attr(t('Capacity:'))} <strong>${formatNumber(dayData.total_capacity)}</strong> | ${attr(t('Booked:'))} <strong>${formatNumber(dayData.booked_count)}</strong></div>
                 </div>
                 <div class="readscope-day-price">
                     <span>${escapeHtml(dayData.formatted_price)}</span>
@@ -475,6 +485,10 @@ document.addEventListener('DOMContentLoaded', function () {
             formData.append('item_type', itemType);
             formData.append('start_date', startDate);
             formData.append('end_date', endDate);
+            // Only the days picked in the calendar, not every day between the first and the last.
+            sortedDates.forEach(function (day) {
+                formData.append('dates[]', day);
+            });
             if (statusVal) formData.append('status', statusVal);
             if (capVal !== '') formData.append('capacity', capVal);
             if (priceVal !== '') formData.append('price_override', priceVal);
@@ -496,11 +510,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 applyBtn.classList.remove('updating-message');
 
                 if (!response.success) {
-                    showAlert(response.data?.message || 'Failed to update availability.', true);
+                    showAlert(response.data?.message || t('Failed to update availability.'), true);
                     return;
                 }
 
-                showAlert(response.data?.message || 'Availability updated successfully!', false);
+                showAlert(response.data?.message || t('Availability updated successfully!'), false);
 
                 // Reset bulk form inputs
                 if (document.getElementById('readscope-bulk-status')) document.getElementById('readscope-bulk-status').value = '';
@@ -514,7 +528,7 @@ document.addEventListener('DOMContentLoaded', function () {
             .catch(err => {
                 applyBtn.disabled = false;
                 applyBtn.classList.remove('updating-message');
-                showAlert('Network request failed.', true);
+                showAlert(t('Network request failed.'), true);
             });
         });
     }

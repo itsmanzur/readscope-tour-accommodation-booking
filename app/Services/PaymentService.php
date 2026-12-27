@@ -277,7 +277,7 @@ class PaymentService
             [
                 'transaction_id' => $cleanTxn,
                 'admin_notes'    => $newNotes,
-                'updated_at'     => $now,
+                'updated_at'     => current_time('mysql', true),
             ],
             ['id' => (int) $booking->id]
         );
@@ -343,10 +343,12 @@ class PaymentService
 
         $totalAmount   = (float) ($booking->total_amount ?? 0.0);
         $alreadyPaid   = max(0.0, (float) ($booking->paid_amount ?? 0.0));
-        $incoming      = isset($data['amount']) ? max(0.0, (float) $data['amount']) : max(0.0, $totalAmount - $alreadyPaid);
         $paymentStatus = in_array($data['payment_status'] ?? '', ['paid', 'partially_paid', 'pending', 'refunded'], true)
             ? (string) $data['payment_status']
             : '';
+        // Without an amount, a payment covers what is still due and a refund returns what was paid.
+        $fullAmount    = $paymentStatus === 'refunded' ? $alreadyPaid : max(0.0, $totalAmount - $alreadyPaid);
+        $incoming      = isset($data['amount']) ? max(0.0, (float) $data['amount']) : $fullAmount;
 
         if ($paymentStatus === 'refunded') {
             $paidAmount = max(0.0, round($alreadyPaid - $incoming, 2));
@@ -354,8 +356,10 @@ class PaymentService
             $paidAmount = min($totalAmount, round($alreadyPaid + $incoming, 2));
         }
 
-        if ($paymentStatus === '') {
-            $paymentStatus = $paidAmount >= $totalAmount ? 'paid' : ($paidAmount > 0 ? 'partially_paid' : 'pending');
+        // The status follows the money: "paid" with a balance left, or "pending" after a deposit, would
+        // hide the balance from the reports and the payment links.
+        if ($paymentStatus !== 'refunded') {
+            $paymentStatus = $paidAmount + 0.009 >= $totalAmount ? 'paid' : ($paidAmount > 0 ? 'partially_paid' : 'pending');
         }
 
         $dueAmount     = max(0.0, round($totalAmount - $paidAmount, 2));
@@ -371,8 +375,8 @@ class PaymentService
             $now,
             __('Payment Recorded', 'the-readscope-tour-and-accommodation-booking'),
             Money::format($incoming),
-            ucfirst($paymentStatus),
-            ucwords(str_replace('_', ' ', $paymentMethod)),
+            \Readscope\Support\Labels::paymentStatus($paymentStatus),
+            \Readscope\Support\Labels::paymentMethod($paymentMethod),
             $note
         );
         $newNotes = trim($oldNotes . "\n" . trim($noteText));
@@ -388,7 +392,7 @@ class PaymentService
                 'payment_method' => $paymentMethod,
                 'transaction_id' => $transactionId,
                 'admin_notes'    => $newNotes,
-                'updated_at'     => $now,
+                'updated_at'     => current_time('mysql', true),
             ],
             ['id' => $bookingId]
         );
@@ -408,8 +412,8 @@ class PaymentService
                 /* translators: 1: Amount formatted, 2: Payment status, 3: Method */
                 __('Admin recorded payment of %1$s (%2$s) via %3$s.', 'the-readscope-tour-and-accommodation-booking'),
                 Money::format($incoming),
-                ucfirst($paymentStatus),
-                ucwords(str_replace('_', ' ', $paymentMethod))
+                \Readscope\Support\Labels::paymentStatus($paymentStatus),
+                \Readscope\Support\Labels::paymentMethod($paymentMethod)
             )
         );
 

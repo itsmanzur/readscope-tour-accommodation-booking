@@ -30,7 +30,9 @@ class ReportingService
      */
     public function resolveDateRange(string $period = 'this_month', ?string $startDate = null, ?string $endDate = null): array
     {
-        $today = gmdate('Y-m-d');
+        // The owner's calendar, not the server's: in Dhaka a booking made at 5 a.m. belongs to that day.
+        $now   = current_datetime();
+        $today = $now->format('Y-m-d');
 
         switch ($period) {
             case 'today':
@@ -42,7 +44,7 @@ class ReportingService
                 ];
 
             case 'yesterday':
-                $yesterday = gmdate('Y-m-d', strtotime('-1 day'));
+                $yesterday = $now->modify('-1 day')->format('Y-m-d');
                 return [
                     'start'  => $yesterday . ' 00:00:00',
                     'end'    => $yesterday . ' 23:59:59',
@@ -51,7 +53,7 @@ class ReportingService
                 ];
 
             case 'last_7_days':
-                $sevenDaysAgo = gmdate('Y-m-d', strtotime('-6 days'));
+                $sevenDaysAgo = $now->modify('-6 days')->format('Y-m-d');
                 return [
                     'start'  => $sevenDaysAgo . ' 00:00:00',
                     'end'    => $today . ' 23:59:59',
@@ -60,8 +62,8 @@ class ReportingService
                 ];
 
             case 'last_month':
-                $startLastMonth = gmdate('Y-m-01', strtotime('first day of last month'));
-                $endLastMonth   = gmdate('Y-m-t', strtotime('last day of last month'));
+                $startLastMonth = $now->modify('first day of last month')->format('Y-m-d');
+                $endLastMonth   = $now->modify('last day of last month')->format('Y-m-d');
                 return [
                     'start'  => $startLastMonth . ' 00:00:00',
                     'end'    => $endLastMonth . ' 23:59:59',
@@ -70,7 +72,7 @@ class ReportingService
                 ];
 
             case 'this_year':
-                $startYear = gmdate('Y-01-01');
+                $startYear = $now->format('Y-01-01');
                 return [
                     'start'  => $startYear . ' 00:00:00',
                     'end'    => $today . ' 23:59:59',
@@ -79,7 +81,7 @@ class ReportingService
                 ];
 
             case 'custom':
-                $cleanStart = !empty($startDate) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $startDate) ? $startDate : gmdate('Y-m-01');
+                $cleanStart = !empty($startDate) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $startDate) ? $startDate : $now->format('Y-m-01');
                 $cleanEnd   = !empty($endDate) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $endDate) ? $endDate : $today;
                 if ($cleanStart > $cleanEnd) {
                     $tmp        = $cleanStart;
@@ -95,13 +97,25 @@ class ReportingService
 
             case 'this_month':
             default:
-                $startMonth = gmdate('Y-m-01');
+                $startMonth = $now->format('Y-m-01');
                 return [
                     'start'  => $startMonth . ' 00:00:00',
                     'end'    => $today . ' 23:59:59',
                     'label'  => __('This Month', 'the-readscope-tour-and-accommodation-booking'),
                     'period' => 'this_month',
                 ];
+        }
+    }
+
+    /**
+     * A site-time moment as stored in created_at (UTC).
+     */
+    private static function toUtc(string $local): string
+    {
+        try {
+            return (new \DateTimeImmutable($local, wp_timezone()))->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d H:i:s');
+        } catch (\Exception $e) {
+            return $local;
         }
     }
 
@@ -134,8 +148,8 @@ class ReportingService
         // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
         $bookings = (array) $wpdb->get_results($wpdb->prepare(
             "SELECT * FROM {$bookingsTable} WHERE created_at >= %s AND created_at <= %s ORDER BY id DESC",
-            $startDate,
-            $endDate
+            self::toUtc($startDate),
+            self::toUtc($endDate)
         ), ARRAY_A);
         // phpcs:enable WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 
@@ -171,7 +185,8 @@ class ReportingService
         }
 
         $activeCount = count($activeBookingsIds);
-        $netRevenue  = max(0.0, $grossRevenue - $totalTax - $totalDiscount);
+        // total_amount is already after discounts, so only the tax comes off.
+        $netRevenue  = max(0.0, $grossRevenue - $totalTax);
         $aov         = $activeCount > 0 ? round($grossRevenue / $activeCount, 2) : 0.0;
 
         // Total travelers count from active booking line items
@@ -180,19 +195,23 @@ class ReportingService
             $placeholders = implode(',', array_fill(0, count($activeBookingsIds), '%d'));
             // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
             $items = (array) $wpdb->get_results($wpdb->prepare(
-                "SELECT adults_count, children_count, infants_count, quantity FROM {$itemsTable} WHERE booking_id IN ({$placeholders})",
+                "SELECT booking_id, adults_count, children_count, infants_count, quantity FROM {$itemsTable} WHERE booking_id IN ({$placeholders})",
                 ...$activeBookingsIds
             ), ARRAY_A);
             // phpcs:enable WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 
+            // The items of one booking are the same party (tour + room of a package): count it once.
+            $partySizes = [];
             foreach ($items as $it) {
                 $adults   = (int) ($it['adults_count'] ?? 1);
                 $children = (int) ($it['children_count'] ?? 0);
                 $infants  = (int) ($it['infants_count'] ?? 0);
                 $qty      = max(1, (int) ($it['quantity'] ?? 1));
                 $guests   = ($adults + $children + $infants) ?: $qty;
-                $totalTravelers += $guests;
+                $bookingId = (int) ($it['booking_id'] ?? 0);
+                $partySizes[$bookingId] = max($partySizes[$bookingId] ?? 0, $guests);
             }
+            $totalTravelers = array_sum($partySizes);
         }
 
         return [
@@ -271,8 +290,8 @@ class ReportingService
         // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
         $bookings = (array) $wpdb->get_results($wpdb->prepare(
             "SELECT id FROM {$bookingsTable} WHERE booking_status != 'cancelled' AND created_at >= %s AND created_at <= %s",
-            $startDate,
-            $endDate
+            self::toUtc($startDate),
+            self::toUtc($endDate)
         ), ARRAY_A);
         // phpcs:enable WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 
@@ -367,8 +386,8 @@ class ReportingService
         // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
         $bookings = (array) $wpdb->get_results($wpdb->prepare(
             "SELECT created_at, total_amount, booking_status FROM {$bookingsTable} WHERE created_at >= %s AND created_at <= %s ORDER BY created_at ASC",
-            $startDate,
-            $endDate
+            self::toUtc($startDate),
+            self::toUtc($endDate)
         ), ARRAY_A);
         // phpcs:enable WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 
@@ -376,7 +395,7 @@ class ReportingService
 
         foreach ($bookings as $b) {
             $created = (string) ($b['created_at'] ?? '');
-            $day     = substr($created, 0, 10);
+            $day     = $created !== '' ? \Readscope\Support\SiteTime::formatGmt($created, 'Y-m-d') : '';
             if (empty($day)) {
                 continue;
             }
@@ -384,7 +403,7 @@ class ReportingService
             if (!isset($timeline[$day])) {
                 $timeline[$day] = [
                     'date'          => $day,
-                    'label'         => gmdate('M j', strtotime($day)),
+                    'label'         => \Readscope\Support\SiteTime::formatTripDate($day, 'M j'),
                     'booking_count' => 0,
                     'revenue'       => 0.0,
                 ];
@@ -423,8 +442,8 @@ class ReportingService
         // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
         $bookings = (array) $wpdb->get_results($wpdb->prepare(
             "SELECT * FROM {$bookingsTable} WHERE created_at >= %s AND created_at <= %s ORDER BY id DESC",
-            $startDate,
-            $endDate
+            self::toUtc($startDate),
+            self::toUtc($endDate)
         ), ARRAY_A);
         // phpcs:enable WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 
@@ -483,7 +502,7 @@ class ReportingService
             if (empty($items)) {
                 $row = [
                     $this->sanitizeCsvCell((string) ($b['booking_code'] ?? '')),
-                    $this->sanitizeCsvCell((string) ($b['created_at'] ?? '')),
+                    $this->sanitizeCsvCell(empty($b['created_at']) ? '' : \Readscope\Support\SiteTime::formatGmt((string) $b['created_at'], 'Y-m-d H:i:s')),
                     $this->sanitizeCsvCell(''),
                     $this->sanitizeCsvCell((string) ($b['customer_name'] ?? '')),
                     $this->sanitizeCsvCell((string) ($b['customer_email'] ?? '')),
@@ -508,7 +527,7 @@ class ReportingService
                 $isFirst = ($idx === 0);
                 $row = [
                     $this->sanitizeCsvCell((string) ($b['booking_code'] ?? '')),
-                    $this->sanitizeCsvCell((string) ($b['created_at'] ?? '')),
+                    $this->sanitizeCsvCell(empty($b['created_at']) ? '' : \Readscope\Support\SiteTime::formatGmt((string) $b['created_at'], 'Y-m-d H:i:s')),
                     $this->sanitizeCsvCell((string) ($it['check_in'] ?? '')),
                     $this->sanitizeCsvCell((string) ($b['customer_name'] ?? '')),
                     $this->sanitizeCsvCell((string) ($b['customer_email'] ?? '')),
@@ -519,7 +538,7 @@ class ReportingService
                     $isFirst ? number_format($subtotal, 2, '.', '') : '0.00',
                     $isFirst ? number_format($taxAmt, 2, '.', '') : '0.00',
                     $isFirst ? number_format($discAmt, 2, '.', '') : '0.00',
-                    $isFirst ? number_format($totalAmt, 2, '.', '') : number_format((float) ($it['total_price'] ?? 0.0), 2, '.', ''),
+                    $isFirst ? number_format($totalAmt, 2, '.', '') : '0.00',
                     $this->sanitizeCsvCell((string) ($b['payment_status'] ?? 'pending')),
                     $this->sanitizeCsvCell((string) ($b['payment_method'] ?? 'offline')),
                     $this->sanitizeCsvCell((string) ($b['transaction_id'] ?? '')),

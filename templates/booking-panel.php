@@ -28,7 +28,7 @@ $readscopeItemType       = isset($readscopeItemType) ? (string) $readscopeItemTy
 if ($readscopeItemType === 'hotel_room') {
     $readscopeItemType = 'room';
 }
-$readscopeCurrencySymbol = (string) apply_filters('readscope/currency_symbol', '$');
+$readscopeCurrencySymbol = (string) apply_filters('readscope/currency_symbol', (string) \Readscope\Config\Config::get('currency_symbol', '$'));
 
 if ($readscopeItemType === 'tour') {
     $readscopeTour          = new \Readscope\Models\Tour($readscopeItemId);

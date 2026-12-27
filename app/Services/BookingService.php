@@ -136,6 +136,11 @@ class BookingService
         if ($checkOut !== null && $checkOut < $checkIn) {
             return ['success' => false, 'message' => __('The check-out date cannot be earlier than the check-in date.', 'the-readscope-tour-and-accommodation-booking')];
         }
+        if (!$trusted && $itemType === 'tour') {
+            // A tour is priced and sold per departure date. A public request with a longer range would
+            // take seats on every date in between while paying for one.
+            $checkOut = null;
+        }
 
         // Consent verification for non-admin public bookings
         $requireConsent = (bool) Config::get('require_consent', false);
@@ -315,7 +320,11 @@ class BookingService
             $bookingStatus        = $this->defaultBookingStatus();
             $paymentStatus        = 'pending';
             // Add-ons that collect payment themselves (e.g. a WooCommerce checkout) register their method here.
-            $allowedPublicMethods = (array) apply_filters('readscope/public_payment_methods', ['offline', 'bank_transfer', 'cash_on_arrival'], $data);
+            $allowedPublicMethods = (array) apply_filters('readscope/public_payment_methods', array_values(array_filter([
+                'offline',
+                (bool) Config::get('bank_transfer_enabled', true) ? 'bank_transfer' : '',
+                (bool) Config::get('cash_on_arrival_enabled', true) ? 'cash_on_arrival' : '',
+            ])), $data);
             $reqMethod           = sanitize_text_field((string) ($data['payment_method'] ?? 'offline'));
             $paymentMethod        = in_array($reqMethod, $allowedPublicMethods, true) ? $reqMethod : 'offline';
         }
@@ -684,6 +693,11 @@ class BookingService
                         $this->lineInventoryUnits($cItem)
                     );
                 }
+                foreach ($lineItems as $item) {
+                    if (substr((string) $item->check_in, 0, 10) < \Readscope\Support\SiteTime::today()) {
+                        return ['success' => false, 'message' => __('Cannot reactivate booking. The trip date has already passed.', 'the-readscope-tour-and-accommodation-booking')];
+                    }
+                }
                 return ['success' => false, 'message' => __('Cannot reactivate booking. Required inventory spots are no longer available.', 'the-readscope-tour-and-accommodation-booking')];
             }
         }
@@ -753,8 +767,8 @@ class BookingService
             sprintf(
                 /* translators: 1: Old status, 2: New status */
                 __('Booking status changed from %1$s to %2$s', 'the-readscope-tour-and-accommodation-booking'),
-                ucfirst($oldStatus),
-                ucfirst($newStatus)
+                \Readscope\Support\Labels::bookingStatus($oldStatus),
+                \Readscope\Support\Labels::bookingStatus($newStatus)
             ) . $sourceNote
         );
 
@@ -1212,22 +1226,32 @@ class BookingService
         $rules = [
             'unverified_expired' => [
                 'cutoff' => gmdate('Y-m-d H:i:s', time() - ($unverifiedMinutes * 60)),
-                'sql'    => "SELECT id, booking_status, payment_status, email_verified_at FROM {$bookingsTable} WHERE email_verified_at IS NULL AND booking_status IN ('pending', 'confirmed') AND created_at <= %s ORDER BY id ASC LIMIT 100",
+                'sql'    => "SELECT id, booking_status, payment_status, email_verified_at FROM {$bookingsTable} WHERE email_verified_at IS NULL AND booking_status IN ('pending', 'confirmed') AND created_at <= %s AND id > %d ORDER BY id ASC LIMIT 100",
                 'key'    => 'unverified',
             ],
         ];
         if ($pendingHours > 0) {
             $rules['pending_expired'] = [
                 'cutoff' => gmdate('Y-m-d H:i:s', time() - ($pendingHours * 3600)),
-                'sql'    => "SELECT id, booking_status, payment_status, email_verified_at FROM {$bookingsTable} WHERE booking_status = 'pending' AND payment_status <> 'paid' AND created_at <= %s ORDER BY id ASC LIMIT 100",
+                'sql'    => "SELECT id, booking_status, payment_status, email_verified_at FROM {$bookingsTable} WHERE booking_status = 'pending' AND payment_status NOT IN ('paid', 'partially_paid') AND created_at <= %s AND id > %d ORDER BY id ASC LIMIT 100",
                 'key'    => 'pending',
             ];
         }
 
         foreach ($rules as $source => $rule) {
-            // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-            $rows = (array) $this->db->get_results($this->db->prepare($rule['sql'], $rule['cutoff']));
-            // phpcs:enable WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+            // In batches by ID: bookings a filter keeps must not block the ones behind them.
+            $rows   = [];
+            $lastId = 0;
+            for ($batch = 0; $batch < 10; $batch++) {
+                // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+                $found = (array) $this->db->get_results($this->db->prepare($rule['sql'], $rule['cutoff'], $lastId));
+                // phpcs:enable WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+                $rows  = array_merge($rows, $found);
+                if (count($found) < 100) {
+                    break;
+                }
+                $lastId = (int) end($found)->id;
+            }
 
             foreach ($rows as $row) {
                 // Re-check in PHP so the rules hold regardless of how the candidate list was produced.
@@ -1238,7 +1262,8 @@ class BookingService
                 if ($source === 'unverified_expired' && !empty($row->email_verified_at)) {
                     continue;
                 }
-                if ($source === 'pending_expired' && (string) $row->payment_status === 'paid') {
+                // A deposit is money received: only bookings nothing was paid on may expire.
+                if ($source === 'pending_expired' && in_array((string) $row->payment_status, ['paid', 'partially_paid'], true)) {
                     continue;
                 }
                 if (!(bool) apply_filters('readscope/expire_booking', true, $row, $source)) {

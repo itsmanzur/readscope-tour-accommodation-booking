@@ -159,7 +159,7 @@ window.ReadscopeMyBookings = {
                     html += '<span>' + esc(it.total_price) + '</span>';
                     html += '</div>';
                     html += '<div style="font-size: var(--trv-text-sm); color:#64748b; margin-top:4px;">';
-                    html += '📅 ' + range + (it.time_slot ? (' &bull; ⏰ ' + esc(it.time_slot)) : '') + ' &bull; 👥 Qty: ' + esc(it.quantity);
+                    html += '📅 ' + range + (it.time_slot ? (' &bull; ⏰ ' + esc(it.time_slot)) : '') + ' &bull; 👥 ' + esc(readscopeMyBookingsConfig.i18n.quantity) + ' ' + esc(it.quantity);
                     html += '</div>';
                     html += '</div>';
                 });

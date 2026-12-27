@@ -61,12 +61,14 @@
                     params.delete('max_price');
                 }
                 params.set('action', 'readscope_filter_items');
-                params.set('nonce', window.readscopeData.frontendNonce || '');
                 params.set('type', type);
                 params.set('count', count);
                 params.set('columns', cols);
 
-                fetch(`${window.readscopeData.ajaxUrl}?${params.toString()}`, { signal: filterAbortController.signal })
+                window.readscopeFrontend.withFreshTokens(() => {
+                    params.set('nonce', window.readscopeData.frontendNonce || '');
+                    return fetch(`${window.readscopeData.ajaxUrl}?${params.toString()}`, { signal: filterAbortController.signal });
+                })
                     .then(res => res.json())
                     .then(res => {
                         if (loader) loader.style.display = 'none';

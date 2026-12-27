@@ -906,6 +906,17 @@ if (file_exists($_tests_dir . '/includes/functions.php')) {
                 }
 
                 if (stripos($query, 'readscope_bookings') !== false && stripos($query, 'readscope_booking_items') !== false) {
+                    // Active bookings of one room or tour made with one payment method (Pro's calendar sync).
+                    if (preg_match("/i\.item_id\s*=\s*(\d+).*b\.payment_method\s*=\s*'([^']+)'.*b\.booking_status\s*<>\s*'cancelled'/is", $query, $mSync)) {
+                        $res = [];
+                        foreach ($this->booking_items as $item) {
+                            $b = $this->bookings[(int) ($item['booking_id'] ?? 0)] ?? null;
+                            if ($b && (int) $item['item_id'] === (int) $mSync[1] && ($b['payment_method'] ?? '') === $mSync[2] && ($b['booking_status'] ?? '') !== 'cancelled') {
+                                $res[] = ($output === ARRAY_A) ? $b : (object) $b;
+                            }
+                        }
+                        return $res;
+                    }
                     if (preg_match("/DATE\(i\.check_in\)\s*=\s*'([^']+)'/i", $query, $mDate)) {
                         $targetDate = $mDate[1];
                         $res = [];

@@ -47,7 +47,7 @@ class ReportsPage
         $topItems = $reporting->getTopPerformingItems($range['start'], $range['end'], 5);
         $timeline = $reporting->getTimelineData($range['start'], $range['end']);
 
-        $currency = (string) apply_filters('readscope/currency_symbol', '$');
+        $currency = (string) apply_filters('readscope/currency_symbol', (string) \Readscope\Config\Config::get('currency_symbol', '$'));
         $adminUrl = admin_url('admin.php?page=readscope-reports');
 
         $presets = [

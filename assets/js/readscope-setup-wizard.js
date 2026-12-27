@@ -34,6 +34,14 @@ document.addEventListener('DOMContentLoaded', function() {
     var btn1 = document.getElementById('btnSaveStep1');
     if (btn1) {
         btn1.addEventListener('click', function() {
+            var nameInput = document.getElementById('wz_agency_name');
+            var emailInput = document.getElementById('wz_notify_email');
+            if (!nameInput.value.trim() || !emailInput.value.trim() || !emailInput.checkValidity()) {
+                alert(readscopeWizardConfig.i18n.checkFields);
+                (nameInput.value.trim() ? emailInput : nameInput).focus();
+                return;
+            }
+
             btn1.disabled = true;
             btn1.textContent = readscopeWizardConfig.i18n.saving;
 
@@ -54,13 +62,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (data.success) {
                     ReadscopeWizard.goToStep(2);
                 } else {
-                    alert(data.data && data.data.message ? data.data.message : 'Error saving settings.');
+                    alert(data.data && data.data.message ? data.data.message : readscopeWizardConfig.i18n.saveFailed);
                 }
             })
             .catch(function() {
                 btn1.disabled = false;
                 btn1.textContent = readscopeWizardConfig.i18n.continueToPages;
-                alert('Connection error.');
+                alert(readscopeWizardConfig.i18n.connectionError);
             });
         });
     }
@@ -87,12 +95,22 @@ document.addEventListener('DOMContentLoaded', function() {
             .then(function(data) {
                 btn2.disabled = false;
                 btn2.textContent = readscopeWizardConfig.i18n.generatePagesNext;
+                if (!data.success) {
+                    alert(data.data && data.data.message ? data.data.message : readscopeWizardConfig.i18n.pagesFailed);
+                    return;
+                }
+                // The last step links to the pages that now exist, whatever address they got.
+                var pages = (data.data && data.data.pages) || {};
+                document.querySelectorAll('[data-wizard-page]').forEach(function(link) {
+                    var url = pages[link.getAttribute('data-wizard-page')];
+                    if (url) link.href = url;
+                });
                 ReadscopeWizard.goToStep(3);
             })
             .catch(function() {
                 btn2.disabled = false;
                 btn2.textContent = readscopeWizardConfig.i18n.generatePagesNext;
-                ReadscopeWizard.goToStep(3);
+                alert(readscopeWizardConfig.i18n.connectionError);
             });
         });
     }
@@ -113,11 +131,17 @@ document.addEventListener('DOMContentLoaded', function() {
             .then(function(res) { return res.json(); })
             .then(function(data) {
                 if (progBox) progBox.style.display = 'none';
+                btn3.disabled = false;
+                if (!data.success) {
+                    alert(data.data && data.data.message ? data.data.message : readscopeWizardConfig.i18n.demoFailed);
+                    return;
+                }
                 ReadscopeWizard.goToStep(4);
             })
             .catch(function() {
                 if (progBox) progBox.style.display = 'none';
-                ReadscopeWizard.goToStep(4);
+                btn3.disabled = false;
+                alert(readscopeWizardConfig.i18n.connectionError);
             });
         });
     }

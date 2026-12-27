@@ -196,19 +196,14 @@ if (!function_exists('readscope_get_template_part')) {
      */
     function readscope_get_template_part(string $slug, string $name = '', array $args = []): void
     {
-        $template = '';
-
-        if (!empty($name)) {
-            $template = readscope_locate_template("{$slug}-{$name}.php");
+        // Hand over the template name, not a located file: readscope_get_template() resolves the theme
+        // override itself, and "cards/" has to stay part of the name.
+        if ($name !== '' && file_exists(readscope_locate_template("{$slug}-{$name}.php"))) {
+            readscope_get_template("{$slug}-{$name}.php", $args);
+            return;
         }
 
-        if (empty($template) || !file_exists($template)) {
-            $template = readscope_locate_template("{$slug}.php");
-        }
-
-        if (!empty($template) && file_exists($template)) {
-            readscope_get_template(basename($template), $args, dirname($template));
-        }
+        readscope_get_template("{$slug}.php", $args);
     }
 }
 

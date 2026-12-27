@@ -128,6 +128,7 @@ class MetaBoxServiceProvider extends ServiceProvider
                 __('Sat', 'the-readscope-tour-and-accommodation-booking'),
                 __('Sun', 'the-readscope-tour-and-accommodation-booking'),
             ],
+            'texts'            => \Readscope\Admin\ScriptTexts::metabox(),
             'i18n'             => [
                 'loading'         => __('Loading availability calendar...', 'the-readscope-tour-and-accommodation-booking'),
                 'applying'        => __('Applying changes...', 'the-readscope-tour-and-accommodation-booking'),
@@ -176,12 +177,12 @@ class MetaBoxServiceProvider extends ServiceProvider
 
         switch ($column) {
             case 'tour_type':
-                echo esc_html(ucwords(str_replace('_', ' ', $tour->getTourType())));
+                echo esc_html(\Readscope\Support\Labels::tourType($tour->getTourType()));
                 break;
             case 'price':
                 echo '<strong>' . esc_html($tour->getFormattedPrice()) . '</strong>';
-                if ($tour->getSalePrice()) {
-                    echo ' <del style="color:#94a3b8; font-size: var(--trv-admin-text-xs);">$' . esc_html((string)$tour->getPrice()) . '</del>';
+                if ($tour->isOnSale()) {
+                    echo ' <del style="color:#94a3b8; font-size: var(--trv-admin-text-xs);">' . esc_html($tour->getFormattedRegularPrice()) . '</del>';
                 }
                 break;
             case 'duration':

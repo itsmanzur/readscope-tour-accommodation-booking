@@ -28,13 +28,18 @@
             overlay = document.createElement('div');
             overlay.id = 'readscope-lightbox-overlay';
             overlay.className = 'readscope-lightbox-overlay';
+            const label = (key, fallback) => {
+                const holder = document.createElement('i');
+                holder.textContent = window.readscopeFrontend.text(key, fallback);
+                return holder.innerHTML.replace(/"/g, '&quot;');
+            };
             overlay.innerHTML = `
                 <div class="readscope-lightbox-container">
-                    <button type="button" class="readscope-lightbox-close" aria-label="Close">&times;</button>
-                    <button type="button" class="readscope-lightbox-prev" aria-label="Previous">&#8249;</button>
+                    <button type="button" class="readscope-lightbox-close" aria-label="${label('close', 'Close')}">&times;</button>
+                    <button type="button" class="readscope-lightbox-prev" aria-label="${label('previous', 'Previous')}">&#8249;</button>
                     <img class="readscope-lightbox-img" src="" alt="">
                     <div class="readscope-lightbox-caption"></div>
-                    <button type="button" class="readscope-lightbox-next" aria-label="Next">&#8250;</button>
+                    <button type="button" class="readscope-lightbox-next" aria-label="${label('next', 'Next')}">&#8250;</button>
                 </div>
             `;
             document.body.appendChild(overlay);

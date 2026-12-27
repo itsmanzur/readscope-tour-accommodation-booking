@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         if (data.data.mode === 'cancelled') {
                             var statusBadge = document.getElementById('resBookingStatus');
                             if (statusBadge) {
-                                statusBadge.textContent = 'Cancelled';
+                                statusBadge.textContent = readscopeLookupConfig.i18n.cancelled;
                                 statusBadge.style.backgroundColor = '#ef4444';
                             }
                             if (cancelBtn) cancelBtn.style.display = 'none';
@@ -202,7 +202,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         if (cancelBtn) {
-            cancelBtn.style.display = (b.allow_cancel && b.booking_status !== 'Cancelled') ? 'inline-block' : 'none';
+            cancelBtn.style.display = b.allow_cancel ? 'inline-block' : 'none';
             if (b.cancel_requested) {
                 cancelBtn.disabled = true;
             }

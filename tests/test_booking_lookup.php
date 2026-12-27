@@ -59,6 +59,24 @@ namespace {
         }
     }
 
+    if (!function_exists('wp_rand')) {
+        function wp_rand(int $min = 0, int $max = 0): int {
+            return random_int($min, max($min, $max));
+        }
+    }
+
+    if (!function_exists('wp_verify_nonce')) {
+        function wp_verify_nonce(string $nonce, string $action = ''): bool {
+            return $nonce === 'valid';
+        }
+    }
+
+    if (!function_exists('wp_date')) {
+        function wp_date(string $format, ?int $timestamp = null, ?DateTimeZone $timezone = null): string|false {
+            return gmdate($format, $timestamp ?? time());
+        }
+    }
+
     if (!function_exists('__')) {
         function __(string $text, string $domain = 'default'): string {
             return $text;
@@ -174,12 +192,23 @@ namespace Readscope\Tests {
     class FakeWpdb
     {
         public string $prefix = 'wp_';
+        public string $options = 'wp_options';
         public mixed $bookingRow = null;
         public array $itemsRows = [];
 
         public function prepare(string $query, ...$args): string
         {
             return $query;
+        }
+
+        public function query(string $query): int|bool
+        {
+            return 1;
+        }
+
+        public function get_var(string $query): mixed
+        {
+            return 1;
         }
 
         public function get_row(string $query, string $output = OBJECT): mixed
@@ -237,7 +266,7 @@ namespace Readscope\Tests {
             $fakeDb->itemsRows = [$item];
 
             $_POST = [
-                'nonce' => 'test_nonce',
+                'nonce' => 'valid',
                 'booking_code' => 'TRV-DSOUZA99',
                 'customer_email' => 'mario.dsouza@example.com',
             ];

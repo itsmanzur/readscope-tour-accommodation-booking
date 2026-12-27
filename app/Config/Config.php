@@ -45,9 +45,9 @@ class Config
      */
     private static function buildDefaults(): array
     {
-        $siteEmail = (string) get_option('admin_email', 'admin@example.com');
+        $siteEmail = (string) get_option('admin_email', '');
         if (empty($siteEmail) || !is_email($siteEmail)) {
-            $siteEmail = 'admin@example.com';
+            $siteEmail = '';
         }
 
         return [

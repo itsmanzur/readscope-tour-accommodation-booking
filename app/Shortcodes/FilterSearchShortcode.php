@@ -65,7 +65,7 @@ class FilterSearchShortcode
             'hide_empty' => false,
         ]) : [];
 
-        $currency = (string) apply_filters('readscope/currency_symbol', '$');
+        $currency = (string) apply_filters('readscope/currency_symbol', (string) \Readscope\Config\Config::get('currency_symbol', '$'));
         $priceCeiling = self::priceCeiling($type);
 
         ob_start();
@@ -216,6 +216,31 @@ class FilterSearchShortcode
     }
 
     /**
+     * Sort by a numeric meta value without dropping the items that do not have it (a new tour has no rating yet).
+     *
+     * The NOT EXISTS clause is the one to sort by: its join is limited to this meta key, so it holds the
+     * value when there is one and NULL when there is none.
+     *
+     * @param array<string, mixed> $args  WP_Query arguments.
+     * @param string               $key   Meta key.
+     * @param string               $order ASC or DESC.
+     * @return array<string, mixed>
+     */
+    private static function sortByMeta(array $args, string $key, string $order): array
+    {
+        // phpcs:disable WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+        $args['meta_query'] = array_merge((array) ($args['meta_query'] ?? []), [[
+            'relation'        => 'OR',
+            'readscope_has'   => ['key' => $key, 'compare' => 'EXISTS'],
+            'readscope_value' => ['key' => $key, 'compare' => 'NOT EXISTS', 'type' => 'DECIMAL(12,2)'],
+        ]]);
+        // phpcs:enable WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+        $args['orderby'] = ['readscope_value' => $order, 'date' => 'DESC'];
+
+        return $args;
+    }
+
+    /**
      * Query and render cards HTML for filter requests.
      *
      * @param array<string, mixed> $params
@@ -322,19 +347,13 @@ class FilterSearchShortcode
         // Sorting
         switch ($orderby) {
             case 'price_low':
-                $args['meta_key'] = ($type === 'tour') ? '_readscope_base_price' : '_readscope_min_price';
-                $args['orderby'] = 'meta_value_num';
-                $args['order'] = 'ASC';
+                $args = self::sortByMeta($args, ($type === 'tour') ? '_readscope_base_price' : '_readscope_min_price', 'ASC');
                 break;
             case 'price_high':
-                $args['meta_key'] = ($type === 'tour') ? '_readscope_base_price' : '_readscope_min_price';
-                $args['orderby'] = 'meta_value_num';
-                $args['order'] = 'DESC';
+                $args = self::sortByMeta($args, ($type === 'tour') ? '_readscope_base_price' : '_readscope_min_price', 'DESC');
                 break;
             case 'rating':
-                $args['meta_key'] = '_readscope_average_rating';
-                $args['orderby'] = 'meta_value_num';
-                $args['order'] = 'DESC';
+                $args = self::sortByMeta($args, '_readscope_average_rating', 'DESC');
                 break;
             case 'title':
                 $args['orderby'] = 'title';

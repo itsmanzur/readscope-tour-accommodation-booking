@@ -62,6 +62,11 @@ class CurrencySwitcherShortcode
         $currencies = self::getCurrencies();
         $baseCurrency = Config::get('currency', 'USD');
 
+        // Without a rate for the store's own currency there is nothing to convert from.
+        if (!isset($currencies[$baseCurrency])) {
+            return '';
+        }
+
         ob_start();
         ?>
         <div class="readscope-currency-switcher-wrap style-<?php echo esc_attr($attributes['style']); ?>">
@@ -74,6 +79,7 @@ class CurrencySwitcherShortcode
                             data-symbol="<?php echo esc_attr($cur['symbol']); ?>" 
                             data-rate="<?php echo esc_attr((string)$cur['rate']); ?>" 
                             data-pos="<?php echo esc_attr($cur['position']); ?>" 
+                            data-base="<?php echo $code === $baseCurrency ? '1' : '0'; ?>"
                             <?php selected($code, $baseCurrency); ?>>
                         <?php echo esc_html($code . ' (' . $cur['symbol'] . ')'); ?>
                     </option>

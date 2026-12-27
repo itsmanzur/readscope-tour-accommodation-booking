@@ -92,15 +92,7 @@ class BookingsTable
      */
     public static function statusLabel(string $status): string
     {
-        $labels = [
-            'pending'   => __('Pending', 'the-readscope-tour-and-accommodation-booking'),
-            'confirmed' => __('Confirmed', 'the-readscope-tour-and-accommodation-booking'),
-            'on_hold'   => __('On Hold', 'the-readscope-tour-and-accommodation-booking'),
-            'completed' => __('Completed', 'the-readscope-tour-and-accommodation-booking'),
-            'cancelled' => __('Cancelled', 'the-readscope-tour-and-accommodation-booking'),
-        ];
-
-        return $labels[$status] ?? ucfirst(str_replace('_', ' ', $status));
+        return \Readscope\Support\Labels::bookingStatus($status);
     }
 
     /**
@@ -134,7 +126,7 @@ class BookingsTable
         $bookings = $result['bookings'];
         $total    = $result['total'];
         $itemsByBooking = $result['items'];
-        $currencySymbol = (string) apply_filters('readscope/currency_symbol', '$');
+        $currencySymbol = (string) apply_filters('readscope/currency_symbol', (string) \Readscope\Config\Config::get('currency_symbol', '$'));
         $nonce = wp_create_nonce('readscope_admin_nonce');
 
         // Fetch available Tours and Rooms for the Manual Booking Modal
@@ -209,7 +201,7 @@ class BookingsTable
                         <tr id="booking-row-<?php echo esc_attr((string)$b->id); ?>">
                             <td>
                                 <strong>#<?php echo esc_html($b->booking_code); ?></strong>
-                                <br><small style="color:#64748b;"><?php echo esc_html(gmdate('M d, Y H:i', strtotime($b->created_at))); ?></small>
+                                <br><small style="color:#64748b;"><?php echo esc_html(\Readscope\Support\SiteTime::formatGmt((string) $b->created_at)); ?></small>
                             </td>
                             <td>
                                 <strong><?php echo esc_html($b->customer_name); ?></strong>
@@ -226,11 +218,11 @@ class BookingsTable
                                         sprintf(
                                             /* translators: %s: Booking check-in date */
                                             __('Date: %s', 'the-readscope-tour-and-accommodation-booking'),
-                                            gmdate('M d, Y', strtotime($lineItem->check_in))
+                                            \Readscope\Support\SiteTime::formatTripDate((string) $lineItem->check_in)
                                         )
                                     );
                                     if ($lineItem->check_out) {
-                                        echo esc_html(' → ' . gmdate('M d, Y', strtotime($lineItem->check_out)));
+                                        echo esc_html(' → ' . \Readscope\Support\SiteTime::formatTripDate((string) $lineItem->check_out));
                                     }
                                     echo esc_html(
                                         sprintf(
@@ -249,9 +241,9 @@ class BookingsTable
                             </td>
                             <td>
                                 <span class="readscope-badge readscope-badge-<?php echo esc_attr($b->payment_status); ?>">
-                                    <?php echo esc_html(ucfirst(str_replace('_', ' ', (string) $b->payment_status))); ?>
+                                    <?php echo esc_html(\Readscope\Support\Labels::paymentStatus((string) $b->payment_status)); ?>
                                 </span>
-                                <br><small class="readscope-muted"><?php echo esc_html(ucwords(str_replace(['_', '-'], ' ', (string) $b->payment_method))); ?></small>
+                                <br><small class="readscope-muted"><?php echo esc_html(\Readscope\Support\Labels::paymentMethod((string) $b->payment_method)); ?></small>
                             </td>
                             <td>
                                 <span class="readscope-badge readscope-badge-<?php echo esc_attr($b->booking_status); ?>" id="status-badge-<?php echo esc_attr((string)$b->id); ?>">
@@ -355,7 +347,7 @@ class BookingsTable
                             <div class="readscope-row" style="display: flex; gap: 12px;">
                                 <div class="readscope-col" style="flex: 1;">
                                     <label for="manual_check_in"><?php esc_html_e('Check-in Date *', 'the-readscope-tour-and-accommodation-booking'); ?></label>
-                                    <input type="date" name="check_in" id="manual_check_in" required value="<?php echo esc_attr(gmdate('Y-m-d')); ?>" style="width: 100%;">
+                                    <input type="date" name="check_in" id="manual_check_in" required value="<?php echo esc_attr(\Readscope\Support\SiteTime::today()); ?>" style="width: 100%;">
                                 </div>
                                 <div class="readscope-col" style="flex: 1;">
                                     <label for="manual_check_out"><?php esc_html_e('Check-out Date (For Rooms)', 'the-readscope-tour-and-accommodation-booking'); ?></label>
@@ -373,8 +365,8 @@ class BookingsTable
                                     <input type="number" name="children" id="manual_children" min="0" value="0" style="width: 100%;">
                                 </div>
                                 <div class="readscope-col" style="flex: 1;">
-                                    <label for="manual_total_amount"><?php esc_html_e('Total Price ($) *', 'the-readscope-tour-and-accommodation-booking'); ?></label>
-                                    <input type="number" step="0.01" min="0" name="total_amount" id="manual_total_amount" placeholder="0.00" required style="width: 100%;">
+                                    <label for="manual_total_amount"><?php echo esc_html(sprintf(/* translators: %s: currency symbol */ __('Total Price (%s)', 'the-readscope-tour-and-accommodation-booking'), $currencySymbol)); ?></label>
+                                    <input type="number" step="0.01" min="0" name="total_amount" id="manual_total_amount" placeholder="<?php esc_attr_e('Automatic', 'the-readscope-tour-and-accommodation-booking'); ?>" style="width: 100%;">
                                 </div>
                             </div>
 

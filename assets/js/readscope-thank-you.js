@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', function() {
     form.addEventListener('submit', function(e) {
         e.preventDefault();
         btn.disabled = true;
-        btn.textContent = 'Submitting...';
+        btn.textContent = readscopeThankYouConfig.i18n.submitting;
         alertEl.style.display = 'none';
 
         var fd = new FormData(form);
@@ -26,12 +26,12 @@ document.addEventListener('DOMContentLoaded', function() {
             if (res && res.success) {
                 alertEl.style.background = '#dcfce7';
                 alertEl.style.color = '#15803d';
-                alertEl.textContent = res.data.message || 'Reference submitted successfully!';
+                alertEl.textContent = res.data.message || readscopeThankYouConfig.i18n.submitted;
                 setTimeout(function() { window.location.reload(); }, 1200);
             } else {
                 alertEl.style.background = '#fee2e2';
                 alertEl.style.color = '#991b1b';
-                alertEl.textContent = (res && res.data && res.data.message) ? res.data.message : 'Submission failed. Please try again.';
+                alertEl.textContent = (res && res.data && res.data.message) ? res.data.message : readscopeThankYouConfig.i18n.submitFailed;
             }
         })
         .catch(function() {
@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', function() {
             alertEl.style.display = 'block';
             alertEl.style.background = '#fee2e2';
             alertEl.style.color = '#991b1b';
-            alertEl.textContent = 'Connection error. Please try again.';
+            alertEl.textContent = readscopeThankYouConfig.i18n.networkError;
         });
     });
 });

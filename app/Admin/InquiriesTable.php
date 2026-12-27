@@ -35,7 +35,10 @@ class InquiriesTable
         if (!in_array($statusFilter, ['new', 'replied', 'closed', ''], true)) {
             $statusFilter = '';
         }
-        $inquiries      = $inquiryService->getInquiries(['status' => $statusFilter, 'limit' => 50]);
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only page number.
+        $page           = isset($_GET['paged']) ? max(1, absint($_GET['paged'])) : 1;
+        $perPage        = 30;
+        $inquiries      = $inquiryService->getInquiries(['status' => $statusFilter, 'limit' => $perPage, 'offset' => ($page - 1) * $perPage]);
 
         global $wpdb;
         $table = $wpdb->prefix . 'readscope_inquiries';
@@ -102,8 +105,8 @@ class InquiriesTable
                         ?>
                         <tr id="inquiry-row-<?php echo esc_attr($inq['id']); ?>">
                             <td>
-                                <strong><?php echo esc_html(gmdate('M d, Y', strtotime($inq['created_at']))); ?></strong>
-                                <br><small><?php echo esc_html(gmdate('g:i A', strtotime($inq['created_at']))); ?></small>
+                                <strong><?php echo esc_html(\Readscope\Support\SiteTime::formatGmt((string) $inq['created_at'], 'M d, Y')); ?></strong>
+                                <br><small><?php echo esc_html(\Readscope\Support\SiteTime::formatGmt((string) $inq['created_at'], 'g:i A')); ?></small>
                             </td>
                             <td>
                                 <strong><?php echo esc_html($inq['customer_name']); ?></strong>
@@ -149,6 +152,26 @@ class InquiriesTable
                     <?php endforeach; endif; ?>
                 </tbody>
             </table>
+            <?php
+            $matching   = ['' => $countAll, 'new' => $countNew, 'replied' => $countReplied, 'closed' => $countClosed][$statusFilter];
+            $totalPages = (int) ceil($matching / $perPage);
+            if ($totalPages > 1) :
+                ?>
+                <div class="tablenav bottom">
+                    <div class="tablenav-pages">
+                        <?php
+                        echo wp_kses_post((string) paginate_links([
+                            'base'      => add_query_arg('paged', '%#%'),
+                            'format'    => '',
+                            'current'   => $page,
+                            'total'     => $totalPages,
+                            'prev_text' => '&laquo;',
+                            'next_text' => '&raquo;',
+                        ]));
+                        ?>
+                    </div>
+                </div>
+            <?php endif; ?>
         </div>
         <?php
     }

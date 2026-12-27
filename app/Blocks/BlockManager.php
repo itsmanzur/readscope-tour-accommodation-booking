@@ -26,6 +26,46 @@ if (!defined('ABSPATH')) {
  */
 class BlockManager
 {
+    /** Script and style handle the block editor loads for every Readscope block. */
+    public const EDITOR_HANDLE = 'readscope-blocks';
+
+    /**
+     * Register the editor script: without it WordPress knows the blocks on the server only, and the
+     * inserter never offers them.
+     */
+    private static function registerEditorAssets(): void
+    {
+        wp_register_script(
+            self::EDITOR_HANDLE,
+            READSCOPE_PLUGIN_URL . 'assets/js/readscope-blocks.js',
+            ['wp-blocks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-server-side-render', 'wp-i18n'],
+            READSCOPE_VERSION,
+            true
+        );
+        wp_register_style(self::EDITOR_HANDLE, READSCOPE_PLUGIN_URL . 'assets/css/frontend.css', [], READSCOPE_VERSION);
+
+        // Texts go through PHP, so the plugin's own .mo file translates them.
+        wp_localize_script(self::EDITOR_HANDLE, 'readscopeBlocks', [
+            'i18n' => [
+                'settings'    => __('Settings', 'the-readscope-tour-and-accommodation-booking'),
+                'count'       => __('Number of items', 'the-readscope-tour-and-accommodation-booking'),
+                'columns'     => __('Columns', 'the-readscope-tour-and-accommodation-booking'),
+                'destination' => __('Destination slug (empty for all)', 'the-readscope-tour-and-accommodation-booking'),
+                'activity'    => __('Activity slug (empty for all)', 'the-readscope-tour-and-accommodation-booking'),
+                'type'        => __('Show', 'the-readscope-tour-and-accommodation-booking'),
+                'tours'       => __('Tours', 'the-readscope-tour-and-accommodation-booking'),
+                'hotels'      => __('Hotels', 'the-readscope-tour-and-accommodation-booking'),
+                'itemId'      => __('Tour or room ID (0 for the current page)', 'the-readscope-tour-and-accommodation-booking'),
+                'itemType'    => __('Item type', 'the-readscope-tour-and-accommodation-booking'),
+                'tour'        => __('Tour', 'the-readscope-tour-and-accommodation-booking'),
+                'room'        => __('Room', 'the-readscope-tour-and-accommodation-booking'),
+                'perPage'     => __('Bookings per page', 'the-readscope-tour-and-accommodation-booking'),
+                'showStats'   => __('Show the summary boxes', 'the-readscope-tour-and-accommodation-booking'),
+                'empty'       => __('Nothing to preview here. The block shows its content on the live page.', 'the-readscope-tour-and-accommodation-booking'),
+            ],
+        ]);
+    }
+
     /**
      * Register Readscope Booking custom block category.
      *
@@ -54,12 +94,16 @@ class BlockManager
             return;
         }
 
+        self::registerEditorAssets();
+
         // Register custom category filter for WordPress 5.8+
         add_filter('block_categories_all', [self::class, 'registerBlockCategory']);
 
         // 1. Tour Grid Block
         register_block_type('readscope/tour-grid', [
-            'api_version'     => 2,
+            'api_version'     => 3,
+            'editor_script'   => self::EDITOR_HANDLE,
+            'editor_style'    => self::EDITOR_HANDLE,
             'title'           => __('Readscope Tour Grid', 'the-readscope-tour-and-accommodation-booking'),
             'category'        => 'readscope',
             'icon'            => 'palmtree',
@@ -75,7 +119,9 @@ class BlockManager
 
         // 2. Hotel Grid Block
         register_block_type('readscope/hotel-grid', [
-            'api_version'     => 2,
+            'api_version'     => 3,
+            'editor_script'   => self::EDITOR_HANDLE,
+            'editor_style'    => self::EDITOR_HANDLE,
             'title'           => __('Readscope Hotel Grid', 'the-readscope-tour-and-accommodation-booking'),
             'category'        => 'readscope',
             'icon'            => 'building',
@@ -90,7 +136,9 @@ class BlockManager
 
         // 3. Search Bar Block
         register_block_type('readscope/search-bar', [
-            'api_version'     => 2,
+            'api_version'     => 3,
+            'editor_script'   => self::EDITOR_HANDLE,
+            'editor_style'    => self::EDITOR_HANDLE,
             'title'           => __('Readscope Search Bar', 'the-readscope-tour-and-accommodation-booking'),
             'category'        => 'readscope',
             'icon'            => 'search',
@@ -100,7 +148,9 @@ class BlockManager
 
         // 4. Live Filter Search Grid Block
         register_block_type('readscope/filter-search', [
-            'api_version'     => 2,
+            'api_version'     => 3,
+            'editor_script'   => self::EDITOR_HANDLE,
+            'editor_style'    => self::EDITOR_HANDLE,
             'title'           => __('Readscope Filter & Search Grid', 'the-readscope-tour-and-accommodation-booking'),
             'category'        => 'readscope',
             'icon'            => 'filter',
@@ -114,7 +164,9 @@ class BlockManager
 
         // 5. Booking Panel Block
         register_block_type('readscope/booking-panel', [
-            'api_version'     => 2,
+            'api_version'     => 3,
+            'editor_script'   => self::EDITOR_HANDLE,
+            'editor_style'    => self::EDITOR_HANDLE,
             'title'           => __('Readscope Booking Panel', 'the-readscope-tour-and-accommodation-booking'),
             'category'        => 'readscope',
             'icon'            => 'calendar-alt',
@@ -128,7 +180,9 @@ class BlockManager
 
         // 6. Track Booking Portal Block
         register_block_type('readscope/booking-lookup', [
-            'api_version'     => 2,
+            'api_version'     => 3,
+            'editor_script'   => self::EDITOR_HANDLE,
+            'editor_style'    => self::EDITOR_HANDLE,
             'title'           => __('Readscope Track My Booking', 'the-readscope-tour-and-accommodation-booking'),
             'category'        => 'readscope',
             'icon'            => 'tickets-alt',
@@ -138,7 +192,9 @@ class BlockManager
 
         // 7. Traveler Wishlist Block
         register_block_type('readscope/wishlist', [
-            'api_version'     => 2,
+            'api_version'     => 3,
+            'editor_script'   => self::EDITOR_HANDLE,
+            'editor_style'    => self::EDITOR_HANDLE,
             'title'           => __('Readscope Traveler Wishlist', 'the-readscope-tour-and-accommodation-booking'),
             'category'        => 'readscope',
             'icon'            => 'heart',
@@ -151,7 +207,9 @@ class BlockManager
 
         // 8. Customer Account / My Bookings Block
         register_block_type('readscope/my-bookings', [
-            'api_version'     => 2,
+            'api_version'     => 3,
+            'editor_script'   => self::EDITOR_HANDLE,
+            'editor_style'    => self::EDITOR_HANDLE,
             'title'           => __('Readscope My Bookings Portal', 'the-readscope-tour-and-accommodation-booking'),
             'category'        => 'readscope',
             'icon'            => 'admin-users',

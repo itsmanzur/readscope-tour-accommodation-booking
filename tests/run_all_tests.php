@@ -47,6 +47,7 @@ require_once __DIR__ . '/Integration/TravelHomepageOptInTest.php';
 require_once __DIR__ . '/Integration/PricingAdjustmentsTest.php';
 require_once __DIR__ . '/Integration/MultiItemBookingTest.php';
 require_once __DIR__ . '/Integration/ReviewFixesTest.php';
+require_once __DIR__ . '/Integration/CoreReviewFixesTest.php';
 require_once __DIR__ . '/Integration/HookCompatTest.php';
 require_once __DIR__ . '/Integration/LegacyTokenCompatTest.php';
 require_once __DIR__ . '/Integration/EndpointSecurityTest.php';
@@ -96,6 +97,7 @@ $testClasses = [
     \Readscope\Tests\Integration\PricingAdjustmentsTest::class,
     \Readscope\Tests\Integration\MultiItemBookingTest::class,
     \Readscope\Tests\Integration\ReviewFixesTest::class,
+    \Readscope\Tests\Integration\CoreReviewFixesTest::class,
     \Readscope\Tests\Integration\HookCompatTest::class,
     \Readscope\Tests\Integration\LegacyTokenCompatTest::class,
     \Readscope\Tests\Integration\EndpointSecurityTest::class,

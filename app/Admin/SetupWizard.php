@@ -38,6 +38,11 @@ class SetupWizard
                     'saving' => __('Saving...', 'the-readscope-tour-and-accommodation-booking'),
                     'continueToPages' => __('Continue to Pages →', 'the-readscope-tour-and-accommodation-booking'),
                     'creatingPages' => __('Creating Pages...', 'the-readscope-tour-and-accommodation-booking'),
+                    'saveFailed' => __('Your settings could not be saved. Please try again.', 'the-readscope-tour-and-accommodation-booking'),
+                    'pagesFailed' => __('The pages could not be created. Please try again, or skip this step.', 'the-readscope-tour-and-accommodation-booking'),
+                    'demoFailed' => __('The sample data could not be imported. Please try again, or skip this step.', 'the-readscope-tour-and-accommodation-booking'),
+                    'connectionError' => __('Connection problem. Please try again.', 'the-readscope-tour-and-accommodation-booking'),
+                    'checkFields' => __('Please enter your business name and a valid email address.', 'the-readscope-tour-and-accommodation-booking'),
                     'generatePagesNext' => __('Generate Pages & Next →', 'the-readscope-tour-and-accommodation-booking'),
                 ],
             ]
@@ -218,7 +223,7 @@ class SetupWizard
                             </label>
 
                             <label class="wizard-check-item">
-                                <input type="checkbox" name="pages[]" value="travel_homepage">
+                                <input type="checkbox" name="pages[]" value="travel_homepage" <?php checked((bool) Config::get('travel_homepage', 0)); ?>>
                                 <div class="check-text">
                                     <strong><?php esc_html_e('Travel Homepage Layout (optional)', 'the-readscope-tour-and-accommodation-booking'); ?></strong>
                                     <span><?php esc_html_e('Adds the search bar, destinations, tours and hotels to your homepage and hides its latest-posts list. Leave unticked if your theme already has its own homepage. You can change this later in Settings.', 'the-readscope-tour-and-accommodation-booking'); ?></span>
@@ -275,17 +280,17 @@ class SetupWizard
                     </p>
 
                     <div class="wizard-quick-links-grid" id="wizardQuickLinks">
-                        <a href="<?php echo esc_url(home_url('/tours')); ?>" target="_blank" class="quick-link-box">
+                        <a href="<?php echo esc_url(home_url('/tours')); ?>" data-wizard-page="tours" target="_blank" class="quick-link-box">
                             <span class="ql-icon dashicons dashicons-palmtree" aria-hidden="true"></span>
                             <strong><?php esc_html_e('View Tours Page', 'the-readscope-tour-and-accommodation-booking'); ?></strong>
                             <small><?php esc_html_e('Browse travel packages', 'the-readscope-tour-and-accommodation-booking'); ?></small>
                         </a>
-                        <a href="<?php echo esc_url(home_url('/hotels')); ?>" target="_blank" class="quick-link-box">
+                        <a href="<?php echo esc_url(home_url('/hotels')); ?>" data-wizard-page="hotels" target="_blank" class="quick-link-box">
                             <span class="ql-icon dashicons dashicons-building" aria-hidden="true"></span>
                             <strong><?php esc_html_e('View Hotels Page', 'the-readscope-tour-and-accommodation-booking'); ?></strong>
                             <small><?php esc_html_e('Browse rooms & stays', 'the-readscope-tour-and-accommodation-booking'); ?></small>
                         </a>
-                        <a href="<?php echo esc_url(home_url('/track-booking')); ?>" target="_blank" class="quick-link-box">
+                        <a href="<?php echo esc_url(home_url('/track-booking')); ?>" data-wizard-page="track" target="_blank" class="quick-link-box">
                             <span class="ql-icon dashicons dashicons-tickets-alt" aria-hidden="true"></span>
                             <strong><?php esc_html_e('Track Booking Portal', 'the-readscope-tour-and-accommodation-booking'); ?></strong>
                             <small><?php esc_html_e('Customer self-service', 'the-readscope-tour-and-accommodation-booking'); ?></small>
@@ -364,37 +369,37 @@ class SetupWizard
 
         $pageDefinitions = [
             'tours'    => [
-                'title'   => 'Tours & Trips',
+                'title'   => __('Tours & Trips', 'the-readscope-tour-and-accommodation-booking'),
                 'slug'    => 'tours',
                 'content' => '<!-- wp:shortcode -->[readscope_tours columns="3" count="9"]<!-- /wp:shortcode -->',
             ],
             'hotels'   => [
-                'title'   => 'Hotels & Accommodations',
+                'title'   => __('Hotels & Accommodations', 'the-readscope-tour-and-accommodation-booking'),
                 'slug'    => 'hotels',
                 'content' => '<!-- wp:shortcode -->[readscope_hotels columns="3" count="9"]<!-- /wp:shortcode -->',
             ],
             'search'   => [
-                'title'   => 'Search Trips & Stays',
+                'title'   => __('Search Trips & Stays', 'the-readscope-tour-and-accommodation-booking'),
                 'slug'    => 'search-trips',
                 'content' => '<!-- wp:shortcode -->[readscope_filter_search type="tour"]<!-- /wp:shortcode -->',
             ],
             'track'    => [
-                'title'   => 'Track My Booking',
+                'title'   => __('Track My Booking', 'the-readscope-tour-and-accommodation-booking'),
                 'slug'    => 'track-booking',
                 'content' => '<!-- wp:shortcode -->[readscope_booking_lookup]<!-- /wp:shortcode -->',
             ],
             'wishlist' => [
-                'title'   => 'My Wishlist',
+                'title'   => __('My Wishlist', 'the-readscope-tour-and-accommodation-booking'),
                 'slug'    => 'wishlist',
                 'content' => '<!-- wp:shortcode -->[readscope_wishlist]<!-- /wp:shortcode -->',
             ],
             'thankyou' => [
-                'title'   => 'Booking Confirmation',
+                'title'   => __('Booking Confirmation', 'the-readscope-tour-and-accommodation-booking'),
                 'slug'    => 'booking-confirmation',
                 'content' => '<!-- wp:shortcode -->[readscope_thank_you]<!-- /wp:shortcode -->',
             ],
             'my_bookings' => [
-                'title'   => 'My Bookings',
+                'title'   => __('My Bookings', 'the-readscope-tour-and-accommodation-booking'),
                 'slug'    => 'my-bookings',
                 'content' => '<!-- wp:shortcode -->[readscope_my_bookings]<!-- /wp:shortcode -->',
             ],
@@ -419,6 +424,14 @@ class SetupWizard
 
             $def = $pageDefinitions[$key];
             $existing = get_page_by_path($def['slug']);
+            // A page that only happens to share the address does not show our content: leave it alone and make
+            // our own (WordPress gives it a free address).
+            $shortcode = (string) strtok(substr($def['content'], (int) strpos($def['content'], '[') + 1), ' ]');
+            if ($existing && ($existing->post_status !== 'publish' || !str_contains((string) $existing->post_content, '[' . $shortcode))) {
+                $savedId  = (int) ($currentSettings[$pageSettingMap[$key] ?? ''] ?? 0);
+                $saved    = $savedId > 0 ? get_post($savedId) : null;
+                $existing = $saved && $saved->post_status === 'publish' ? $saved : null;
+            }
 
             if (!$existing) {
                 $pageId = wp_insert_post([
