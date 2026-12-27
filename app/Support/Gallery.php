@@ -26,13 +26,23 @@ final class Gallery
     }
 
     /**
+     * IDs as saved, without checking the media library.
+     *
+     * @return array<int, int>
+     */
+    public static function storedIds(int $postId): array
+    {
+        return array_values(array_filter(array_map('absint', explode(',', (string) get_post_meta($postId, self::META, true)))));
+    }
+
+    /**
      * Gallery photos that still exist in the media library, without the cover photo.
      *
      * @return array<int, int>
      */
     public static function ids(int $postId): array
     {
-        $ids = array_values(array_filter(array_map('absint', explode(',', (string) get_post_meta($postId, self::META, true)))));
+        $ids = self::storedIds($postId);
         if ($ids === []) {
             return [];
         }
@@ -52,7 +62,11 @@ final class Gallery
     public static function photos(int $postId): array
     {
         $cover = (int) get_post_thumbnail_id($postId);
-        $ids   = self::ids($postId);
+        // The cover is loaded together with the gallery, not in queries of its own.
+        if ($cover > 0 && function_exists('_prime_post_caches')) {
+            _prime_post_caches(array_values(array_unique(array_merge([$cover], self::storedIds($postId)))), false, true);
+        }
+        $ids = self::ids($postId);
 
         return $cover > 0 ? array_values(array_unique(array_merge([$cover], $ids))) : $ids;
     }
