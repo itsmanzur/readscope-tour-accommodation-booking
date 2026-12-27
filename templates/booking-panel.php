@@ -267,7 +267,7 @@ if ($readscopeItemType === 'tour') {
         <!-- Trip Inquiry CTA -->
         <div class="readscope-inquiry-cta">
             <button type="button" class="readscope-btn-inquiry" id="readscope-open-inquiry-modal">
-                💬 <?php esc_html_e('Have questions? Ask a Travel Specialist', 'the-readscope-tour-and-accommodation-booking'); ?>
+                <span class="dashicons dashicons-format-chat" aria-hidden="true"></span> <?php esc_html_e('Have questions? Ask a Travel Specialist', 'the-readscope-tour-and-accommodation-booking'); ?>
             </button>
         </div>
 
@@ -279,7 +279,7 @@ if ($readscopeItemType === 'tour') {
         <div class="readscope-modal-overlay"></div>
         <div class="readscope-modal-content" role="dialog" aria-modal="true" aria-labelledby="readscope-inquiry-title-<?php echo esc_attr((string) $readscopeItemId); ?>">
             <div class="modal-header">
-                <h3 id="readscope-inquiry-title-<?php echo esc_attr((string) $readscopeItemId); ?>"><span aria-hidden="true">💬</span> <?php esc_html_e('Ask an Expert / Custom Trip Inquiry', 'the-readscope-tour-and-accommodation-booking'); ?></h3>
+                <h3 id="readscope-inquiry-title-<?php echo esc_attr((string) $readscopeItemId); ?>"><?php esc_html_e('Ask an Expert / Custom Trip Inquiry', 'the-readscope-tour-and-accommodation-booking'); ?></h3>
                 <button type="button" class="close-inquiry-modal" aria-label="<?php esc_attr_e('Close', 'the-readscope-tour-and-accommodation-booking'); ?>">&times;</button>
             </div>
             <form id="readscope-inquiry-form">
@@ -326,7 +326,7 @@ if ($readscopeItemType === 'tour') {
                 </div>
                 <div class="modal-footer">
                     <button type="submit" class="readscope-btn readscope-btn-primary readscope-btn-block" id="readscope-inquiry-submit-btn">
-                        ✈️ <?php esc_html_e('Send Inquiry to Specialists', 'the-readscope-tour-and-accommodation-booking'); ?>
+                        <?php esc_html_e('Send Inquiry to Specialists', 'the-readscope-tour-and-accommodation-booking'); ?>
                     </button>
                 </div>
             </form>

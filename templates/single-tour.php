@@ -19,7 +19,6 @@ $readscopeTour   = new \Readscope\Models\Tour($readscopeTourId);
 
 <div id="readscope-single-tour-<?php the_ID(); ?>" <?php post_class('readscope-single-wrapper readscope-single-tour'); ?>>
     <div class="readscope-container">
-        <?php readscope_place_search(); ?>
         <!-- Top Breadcrumbs / Back link -->
         <div class="readscope-top-meta">
             <a href="<?php echo esc_url(get_post_type_archive_link('readscope_tour')); ?>" class="back-link">&larr; <?php echo esc_html(_x('Tours', 'public archive title', 'the-readscope-tour-and-accommodation-booking')); ?></a>
@@ -200,6 +199,7 @@ $readscopeTour   = new \Readscope\Models\Tour($readscopeTourId);
             </div>
         </div>
         <?php readscope_related_place(); ?>
+        <?php readscope_place_search(); ?>
         <?php
         readscope_get_template('mobile-book-bar.php', [
             'readscopeTarget' => 'readscope-booking-panel-' . $readscopeTourId,

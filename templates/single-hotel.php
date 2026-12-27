@@ -22,7 +22,6 @@ $readscopeSymbol  = (string) apply_filters('readscope/currency_symbol', (string)
 
 <div id="readscope-single-hotel-<?php the_ID(); ?>" <?php post_class('readscope-single-wrapper readscope-single-hotel'); ?>>
     <div class="readscope-container">
-        <?php readscope_place_search(); ?>
         <!-- Top Breadcrumbs / Back link -->
         <div class="readscope-top-meta">
             <a href="<?php echo esc_url(get_post_type_archive_link('readscope_hotel')); ?>" class="back-link">&larr; <?php echo esc_html(_x('Hotels', 'public archive title', 'the-readscope-tour-and-accommodation-booking')); ?></a>
@@ -184,6 +183,7 @@ $readscopeSymbol  = (string) apply_filters('readscope/currency_symbol', (string)
         readscope_get_template('reviews-section.php', ['readscopePostId' => $readscopeHotelId]); 
         ?>
         <?php readscope_related_place(); ?>
+        <?php readscope_place_search(); ?>
         <?php if (!empty($readscopeRooms)) : ?>
             <?php
             readscope_get_template('mobile-book-bar.php', [

@@ -27,7 +27,7 @@ $readscopeComments      = get_comments([
 
 <div class="readscope-block-section readscope-reviews-block" id="readscope-reviews">
     <h2 class="section-heading">
-        ⭐ <?php esc_html_e('Traveler Reviews & Ratings', 'the-readscope-tour-and-accommodation-booking'); ?>
+        <?php esc_html_e('Traveler Reviews & Ratings', 'the-readscope-tour-and-accommodation-booking'); ?>
         <?php if ($readscopeBreakdown['total'] > 0) : ?>
             <span class="reviews-total-badge">(<?php echo esc_html((string) $readscopeBreakdown['total']); ?>)</span>
         <?php endif; ?>
@@ -115,16 +115,16 @@ $readscopeComments      = get_comments([
                 </div>
             <?php endforeach; ?>
         <?php else : ?>
-            <p class="no-reviews-msg" style="color: #64748b; padding: 20px 0;">
+            <p class="no-reviews-msg">
                 <?php esc_html_e('No reviews yet. Be the first to share your travel experience!', 'the-readscope-tour-and-accommodation-booking'); ?>
             </p>
         <?php endif; ?>
     </div>
 
     <!-- Leave a Review Form -->
-    <div class="readscope-leave-review-form-wrap">
-        <h3>✍️ <?php esc_html_e('Write a Review', 'the-readscope-tour-and-accommodation-booking'); ?></h3>
-        
+    <details class="readscope-leave-review-form-wrap">
+        <summary class="readscope-btn"><?php esc_html_e('Write a Review', 'the-readscope-tour-and-accommodation-booking'); ?></summary>
+
         <?php if (comments_open($readscopePostId)) : ?>
             <form action="<?php echo esc_url(site_url('/wp-comments-post.php')); ?>" method="post" class="readscope-review-form">
                 <!-- Interactive Star Selector -->
@@ -161,12 +161,12 @@ $readscopeComments      = get_comments([
 
                 <div class="form-row form-submit-row" style="margin-top: 14px;">
                     <button type="submit" class="readscope-btn readscope-btn-primary">
-                        🚀 <?php esc_html_e('Submit Review', 'the-readscope-tour-and-accommodation-booking'); ?>
+                        <?php esc_html_e('Submit Review', 'the-readscope-tour-and-accommodation-booking'); ?>
                     </button>
                 </div>
             </form>
         <?php else : ?>
             <p style="color: #64748b;"><?php esc_html_e('Comments and reviews are closed for this trip.', 'the-readscope-tour-and-accommodation-booking'); ?></p>
         <?php endif; ?>
-    </div>
+    </details>
 </div>
