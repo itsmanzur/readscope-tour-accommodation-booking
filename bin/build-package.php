@@ -119,6 +119,8 @@ $excludedPatterns = [
     '/^\.distignore$/i',
     '/\.DS_Store$/i',
     '/Thumbs\.db$/i',
+    // Translation sources: WordPress only loads .mo and .l10n.php. They stay in the repository.
+    '/\.pot?$/i',
     '/\.log$/i',
     '/\.tmp$/i',
     '/\.sql$/i',

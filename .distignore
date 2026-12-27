@@ -30,6 +30,8 @@ dist
 
 # Temporary and Documentation Files
 README.md
+*.po
+*.pot
 *.tmp
 *.log
 *.sql
