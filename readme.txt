@@ -137,6 +137,18 @@ Readscope Booking is engineered from the ground up for strict privacy regulation
 
 == Changelog ==
 
+= 1.4.0 =
+* New: a five-step setup. Say what you sell, add your business and currency, pick a colour, choose how travelers pay, and publish your first tour or room with only a name, price and photo. It opens once by itself on new installations.
+* New: a checklist on the Readscope dashboard shows what is left to do before your first booking, up to a test booking.
+* New: photo galleries for tours, hotels and rooms. Pick several photos at once and drag them into order; visitors open them in the photo viewer, also with the keyboard.
+* New: on phones, a bar with the price and a "Book now" button stays at the bottom of tour and hotel pages.
+* New: Settings > Your Business. Menus for what you do not sell are hidden while they are empty, and your phone number can be shown in booking emails.
+* Sample content now follows your business type, language and currency, with prices rounded to sensible amounts.
+* The rating summary is hidden until a tour or hotel has reviews, instead of showing 0.0.
+* Price fields in the tour and room editors show your own currency symbol.
+* Fixed: pages with the search bar could scroll sideways on phones.
+* Fixed: messages of admin actions follow the plugin language when it differs from the site language.
+
 = 1.3.1 =
 * Fixed: on block themes, the site menu on single tour and hotel pages could appear unstyled at first and then jump into place, most visibly on slow connections with WordPress 7.2.
 * Tested up to WordPress 7.2.
@@ -191,6 +203,9 @@ Readscope Booking is engineered from the ground up for strict privacy regulation
 * Bundled Anek Bangla font for Bengali and Latin text.
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+Easier setup, photo galleries and a booking bar for phones. Your settings and content stay as they are. No database changes.
 
 = 1.3.1 =
 Fixes a layout jump on single tour and hotel pages with block themes. No database changes.
