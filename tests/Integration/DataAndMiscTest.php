@@ -54,7 +54,10 @@ class DataAndMiscTest extends TestCase
     public function test_seeder_backfill_and_user_custom_post_protection(): void
     {
         global $readscope_mock_posts, $readscope_mock_postmeta;
-        // 1. Run Seeder to create 17 items (5 tours, 4 hotels, 8 rooms)
+        $readscope_mock_posts = [];
+        $readscope_mock_postmeta = [];
+        // 1. Run Seeder to create 17 items (5 tours, 4 hotels, 8 rooms); a store in taka gets all of them
+        update_option('readscope_settings', array_merge((array) get_option('readscope_settings', []), ['currency' => 'BDT']));
         $initial = Seeder::run();
         $this->assertTrue($initial['success']);
 
@@ -85,6 +88,7 @@ class DataAndMiscTest extends TestCase
         $this->assertEquals(0, $secondRun['tours_created']);
         $this->assertEquals(0, $secondRun['hotels_created']);
         $this->assertEquals(0, $secondRun['rooms_created']);
+        update_option('readscope_settings', array_merge((array) get_option('readscope_settings', []), ['currency' => 'USD']));
     }
 
     /**

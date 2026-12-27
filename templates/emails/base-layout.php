@@ -176,6 +176,10 @@ if (function_exists('readscope_current_locale')) {
 
         <div class="readscope-email-footer">
             <p style="margin: 0 0 6px 0;">&copy; <?php echo esc_html(gmdate('Y')); ?> <strong><?php echo esc_html($readscopeSiteName); ?></strong>. <?php esc_html_e('All rights reserved.', 'the-readscope-tour-and-accommodation-booking'); ?></p>
+            <?php $readscopePhone = (string) \Readscope\Config\Config::get('business_phone', ''); ?>
+            <?php if ($readscopePhone !== '') : ?>
+                <p style="margin: 0 0 6px 0;"><?php echo esc_html($readscopePhone); ?></p>
+            <?php endif; ?>
             <p style="margin: 0;"><a href="<?php echo esc_url(home_url('/')); ?>"><?php echo esc_url(home_url('/')); ?></a></p>
         </div>
     </div>

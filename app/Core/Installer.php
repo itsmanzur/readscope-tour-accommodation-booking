@@ -79,6 +79,8 @@ class Installer
         // 3. Set plugin installed timestamp & version
         if (!get_option('readscope_installed_at')) {
             update_option('readscope_installed_at', current_time('mysql'));
+            // A new site: the setup wizard opens by itself on the next admin page.
+            add_option(\Readscope\Admin\SetupGuide::STATE_OPTION, 'new');
         }
         update_option('readscope_version', READSCOPE_VERSION);
 

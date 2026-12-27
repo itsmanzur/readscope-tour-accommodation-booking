@@ -736,6 +736,11 @@
 }
 
 /* Photo gallery box */
+.readscope-gallery-field__tools .dashicons,
+.readscope-gallery-field__add .dashicons {
+    color: inherit;
+}
+
 .readscope-gallery-field__list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));

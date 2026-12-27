@@ -1,162 +1,192 @@
-var ReadscopeWizard = {
-    currentStep: 1,
-    nonce: readscopeWizardConfig.nonce,
-    ajaxUrl: readscopeWizardConfig.ajaxUrl,
+/**
+ * Setup wizard: moves between the steps and saves each one as it is left.
+ */
+document.addEventListener('DOMContentLoaded', function () {
+    const config = window.readscopeWizardConfig;
+    const wizard = document.querySelector('.readscope-wizard-body');
+    if (!config || !wizard) return;
 
-    goToStep: function(step) {
-        for (var i = 1; i <= 4; i++) {
-            var card = document.getElementById('wizard-card-' + i);
-            var nav = document.getElementById('step-nav-' + i);
-            if (card) card.style.display = (i === step) ? 'block' : 'none';
-            if (nav) {
-                nav.classList.remove('active');
-                if (i < step) nav.classList.add('completed');
-                if (i === step) nav.classList.add('active');
-            }
+    const cards = Array.from(wizard.querySelectorAll('[data-step]'));
+    const byId = (id) => document.getElementById(id);
+
+    function goTo(step, moveFocus) {
+        const card = cards.find((item) => item.dataset.step === String(step));
+        if (!card) return;
+
+        cards.forEach((item) => { item.hidden = item !== card; });
+        wizard.querySelectorAll('[data-step-nav]').forEach((nav) => {
+            const number = Number(nav.dataset.stepNav);
+            nav.classList.toggle('active', number === Number(step));
+            nav.classList.toggle('completed', number < Number(step));
+            if (number === Number(step)) nav.setAttribute('aria-current', 'step');
+            else nav.removeAttribute('aria-current');
+        });
+        if (moveFocus) {
+            window.scrollTo({ top: 0 });
+            card.querySelector('h2').focus({ preventScroll: true });
         }
-        this.currentStep = step;
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-};
-
-document.addEventListener('DOMContentLoaded', function() {
-    var currSelect = document.getElementById('wz_currency_code');
-    var currSymbol = document.getElementById('wz_currency_symbol');
-    if (currSelect && currSymbol) {
-        currSelect.addEventListener('change', function() {
-            var opt = currSelect.options[currSelect.selectedIndex];
-            var symbol = opt.getAttribute('data-symbol');
-            if (symbol) currSymbol.value = symbol;
-        });
     }
 
-    // Step 1 Save
-    var btn1 = document.getElementById('btnSaveStep1');
-    if (btn1) {
-        btn1.addEventListener('click', function() {
-            var nameInput = document.getElementById('wz_agency_name');
-            var emailInput = document.getElementById('wz_notify_email');
-            if (!nameInput.value.trim() || !emailInput.value.trim() || !emailInput.checkValidity()) {
-                alert(readscopeWizardConfig.i18n.checkFields);
-                (nameInput.value.trim() ? emailInput : nameInput).focus();
-                return;
-            }
-
-            btn1.disabled = true;
-            btn1.textContent = readscopeWizardConfig.i18n.saving;
-
-            var formData = new FormData();
-            formData.append('action', 'readscope_wizard_save_step1');
-            formData.append('nonce', ReadscopeWizard.nonce);
-            formData.append('agency_name', document.getElementById('wz_agency_name').value);
-            formData.append('notify_email', document.getElementById('wz_notify_email').value);
-            formData.append('currency', document.getElementById('wz_currency_code').value);
-            formData.append('currency_symbol', document.getElementById('wz_currency_symbol').value);
-            formData.append('currency_position', document.getElementById('wz_currency_pos').value);
-
-            fetch(ReadscopeWizard.ajaxUrl, { method: 'POST', body: formData })
-            .then(function(res) { return res.json(); })
-            .then(function(data) {
-                btn1.disabled = false;
-                btn1.textContent = readscopeWizardConfig.i18n.continueToPages;
-                if (data.success) {
-                    ReadscopeWizard.goToStep(2);
-                } else {
-                    alert(data.data && data.data.message ? data.data.message : readscopeWizardConfig.i18n.saveFailed);
+    function send(data) {
+        data.append('nonce', config.nonce);
+        return fetch(config.ajaxUrl, { method: 'POST', body: data })
+            .then((res) => res.json())
+            .catch(() => { throw new Error(config.i18n.connectionError); })
+            .then((answer) => {
+                if (!answer || !answer.success) {
+                    throw new Error((answer && answer.data && answer.data.message) || config.i18n.failed);
                 }
-            })
-            .catch(function() {
-                btn1.disabled = false;
-                btn1.textContent = readscopeWizardConfig.i18n.continueToPages;
-                alert(readscopeWizardConfig.i18n.connectionError);
+                return answer.data || {};
             });
-        });
     }
 
-    // Step 2 Create Pages
-    var btn2 = document.getElementById('btnCreatePages');
-    if (btn2) {
-        btn2.addEventListener('click', function() {
-            btn2.disabled = true;
-            btn2.textContent = readscopeWizardConfig.i18n.creatingPages;
+    // Steps that do more than save their fields.
+    const saveStep = {
+        3: function (form, data, status) {
+            const pages = data.getAll('pages[]');
+            const demo = data.has('demo');
+            data.delete('pages[]');
+            data.delete('demo');
+            data.append('pages', JSON.stringify(pages));
 
-            var checkedPages = [];
-            document.querySelectorAll('input[name="pages[]"]:checked').forEach(function(cb) {
-                checkedPages.push(cb.value);
+            return send(data).then(() => {
+                if (!demo) return;
+                status(config.i18n.importing);
+                const request = new FormData();
+                request.append('action', 'readscope_wizard_import_demo');
+                return send(request).then(() => form.querySelector('[name="demo"]').closest('label').remove());
             });
+        },
+        5: function (form, data) {
+            return send(data).then((listing) => {
+                wizard.querySelector('[data-done-link]').href = listing.viewUrl;
+                const edit = wizard.querySelector('[data-edit-link]');
+                edit.href = listing.editUrl;
+                edit.hidden = false;
+            });
+        },
+    };
 
-            var formData = new FormData();
-            formData.append('action', 'readscope_wizard_create_pages');
-            formData.append('nonce', ReadscopeWizard.nonce);
-            formData.append('pages', JSON.stringify(checkedPages));
+    wizard.querySelectorAll('form').forEach(function (form) {
+        const button = form.querySelector('[type="submit"]');
+        const error = form.querySelector('.wizard-error');
+        const label = button.textContent;
 
-            fetch(ReadscopeWizard.ajaxUrl, { method: 'POST', body: formData })
-            .then(function(res) { return res.json(); })
-            .then(function(data) {
-                btn2.disabled = false;
-                btn2.textContent = readscopeWizardConfig.i18n.generatePagesNext;
-                if (!data.success) {
-                    alert(data.data && data.data.message ? data.data.message : readscopeWizardConfig.i18n.pagesFailed);
-                    return;
-                }
-                // The last step links to the pages that now exist, whatever address they got.
-                var pages = (data.data && data.data.pages) || {};
-                document.querySelectorAll('[data-wizard-page]').forEach(function(link) {
-                    var url = pages[link.getAttribute('data-wizard-page')];
-                    if (url) link.href = url;
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (button.disabled) return;
+
+            const step = Number(form.dataset.step);
+            const data = new FormData(form);
+            const status = (text) => { button.textContent = text; };
+            data.append('action', form.dataset.action);
+            error.hidden = true;
+            button.disabled = true;
+            status(config.i18n.saving);
+
+            (saveStep[step] ? saveStep[step](form, data, status) : send(data))
+                .then(() => goTo(step + 1, true))
+                .catch((problem) => {
+                    error.textContent = problem.message;
+                    error.hidden = false;
+                })
+                .finally(() => {
+                    button.disabled = false;
+                    button.textContent = label;
                 });
-                ReadscopeWizard.goToStep(3);
-            })
-            .catch(function() {
-                btn2.disabled = false;
-                btn2.textContent = readscopeWizardConfig.i18n.generatePagesNext;
-                alert(readscopeWizardConfig.i18n.connectionError);
-            });
-        });
-    }
-
-    // Step 3 Import Demo Data
-    var btn3 = document.getElementById('btnImportDemo');
-    var progBox = document.getElementById('demoImportProgress');
-    if (btn3) {
-        btn3.addEventListener('click', function() {
-            btn3.disabled = true;
-            if (progBox) progBox.style.display = 'block';
-
-            var formData = new FormData();
-            formData.append('action', 'readscope_wizard_import_demo');
-            formData.append('nonce', ReadscopeWizard.nonce);
-
-            fetch(ReadscopeWizard.ajaxUrl, { method: 'POST', body: formData })
-            .then(function(res) { return res.json(); })
-            .then(function(data) {
-                if (progBox) progBox.style.display = 'none';
-                btn3.disabled = false;
-                if (!data.success) {
-                    alert(data.data && data.data.message ? data.data.message : readscopeWizardConfig.i18n.demoFailed);
-                    return;
-                }
-                ReadscopeWizard.goToStep(4);
-            })
-            .catch(function() {
-                if (progBox) progBox.style.display = 'none';
-                btn3.disabled = false;
-                alert(readscopeWizardConfig.i18n.connectionError);
-            });
-        });
-    }
-});
-
-document.addEventListener('DOMContentLoaded', function() {
-    document.querySelectorAll('[data-wizard-step]').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-            ReadscopeWizard.goToStep(parseInt(btn.getAttribute('data-wizard-step'), 10));
         });
     });
-    ['wizardFormStep1', 'wizardFormStep2'].forEach(function(id) {
-        var form = document.getElementById(id);
-        if (form) {
-            form.addEventListener('submit', function(e) { e.preventDefault(); });
+
+    wizard.querySelectorAll('[data-go]').forEach((btn) => {
+        btn.addEventListener('click', () => goTo(btn.dataset.go, true));
+    });
+
+    // Fields that are out of sight do not count: a hidden required field would block the form without a word.
+    function show(element, visible) {
+        element.hidden = !visible;
+        element.querySelectorAll('input, select').forEach((field) => { field.disabled = !visible; });
+    }
+
+    // What the business sells decides which pages and which first listing are offered.
+    const kindChoice = wizard.querySelector('[data-kind-choice]');
+    function showKind() {
+        const kind = wizard.querySelector('[name="kind"]:checked').value;
+        wizard.querySelectorAll('[data-kind]').forEach((part) => show(part, part.dataset.kind === kind));
+    }
+    function applyType() {
+        const sells = wizard.querySelector('[name="business_type"]:checked').value;
+        wizard.querySelectorAll('.wizard-pages [data-for]').forEach((page) => {
+            show(page, page.dataset.for === 'both' || sells === 'both' || page.dataset.for === sells);
+        });
+        kindChoice.hidden = sells !== 'both';
+        if (sells !== 'both') {
+            wizard.querySelector('[name="kind"][value="' + (sells === 'hotels' ? 'room' : 'tour') + '"]').checked = true;
+        }
+        showKind();
+    }
+    wizard.querySelectorAll('[name="business_type"]').forEach((radio) => radio.addEventListener('change', applyType));
+    wizard.querySelectorAll('[name="kind"]').forEach((radio) => radio.addEventListener('change', showKind));
+
+    // The country suggests a currency, the currency its symbol and position.
+    const country = byId('wz_country');
+    const currency = byId('wz_currency_code');
+    const symbol = byId('wz_currency_symbol');
+    const position = byId('wz_currency_pos');
+    function showExample() {
+        const glyph = symbol.value.trim();
+        const space = position.value.endsWith('_space') ? '\u00a0' : '';
+        byId('wz_price_example').textContent = position.value.startsWith('left') ? glyph + space + '1,500' : '1,500' + space + glyph;
+        wizard.querySelectorAll('[data-currency-symbol]').forEach((el) => { el.textContent = glyph; });
+    }
+    function useCurrency() {
+        const option = currency.selectedOptions[0];
+        symbol.value = option.dataset.symbol;
+        position.value = option.dataset.position;
+        showExample();
+    }
+    country.addEventListener('change', function () {
+        const code = country.selectedOptions[0].dataset.currency;
+        if (code && Array.from(currency.options).some((option) => option.value === code)) {
+            currency.value = code;
+            useCurrency();
         }
     });
+    currency.addEventListener('change', useCurrency);
+    symbol.addEventListener('input', showExample);
+    position.addEventListener('change', showExample);
+
+    const bank = byId('wz_bank');
+    const showBank = () => { byId('wz_bank_fields').hidden = !bank.checked; };
+    bank.addEventListener('change', showBank);
+
+    // Photo of the first listing, from the media library.
+    const photoButton = byId('wz_photo');
+    let frame = null;
+    photoButton.addEventListener('click', function () {
+        if (!frame) {
+            frame = window.wp.media({
+                title: config.i18n.choosePhoto,
+                button: { text: config.i18n.usePhoto },
+                library: { type: 'image' },
+                multiple: false,
+            });
+            frame.on('select', function () {
+                const photo = frame.state().get('selection').first().toJSON();
+                const img = document.createElement('img');
+                img.src = (photo.sizes && (photo.sizes.medium || photo.sizes.full) || photo).url;
+                img.alt = config.i18n.choosePhoto;
+                wizard.querySelector('[name="photo"]').value = photo.id;
+                photoButton.replaceChildren(img);
+            });
+        }
+        frame.open();
+    });
+
+    applyType();
+    showExample();
+    showBank();
+
+    // The dashboard checklist links straight to a step.
+    const wanted = Number(window.location.hash.slice(1));
+    goTo(wanted >= 1 && wanted <= 5 ? wanted : 1, false);
 });

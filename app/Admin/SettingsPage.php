@@ -91,6 +91,8 @@ class SettingsPage
         $currentSettings = get_option('readscope_settings', Config::getDefaults());
 
         $newSettings = [
+            'business_type'           => self::choice('business_type', ['both', 'tours', 'hotels'], 'both'),
+            'business_phone'          => sanitize_text_field(wp_unslash($_POST['business_phone'] ?? '')),
             'currency'                => self::sanitizeCurrencyCode(sanitize_text_field(wp_unslash($_POST['currency'] ?? '')), (string) ($currentSettings['currency'] ?? 'USD')),
             'currency_symbol'         => sanitize_text_field(wp_unslash($_POST['currency_symbol'] ?? '$')),
             'currency_position'       => self::choice('currency_position', ['left', 'right', 'left_space', 'right_space'], 'left'),
@@ -392,6 +394,29 @@ class SettingsPage
 
                 <!-- TAB 1: General & Currency -->
                 <div id="settings-tab-general" class="readscope-settings-tab-pane">
+                    <div class="readscope-settings-box">
+                        <h2><?php esc_html_e('Your Business', 'the-readscope-tour-and-accommodation-booking'); ?></h2>
+                        <table class="form-table">
+                            <tr>
+                                <th scope="row"><label for="business_type"><?php esc_html_e('What you sell', 'the-readscope-tour-and-accommodation-booking'); ?></label></th>
+                                <td>
+                                    <select name="business_type" id="business_type">
+                                        <option value="both" <?php selected(Config::get('business_type', 'both'), 'both'); ?>><?php esc_html_e('Tours and hotels', 'the-readscope-tour-and-accommodation-booking'); ?></option>
+                                        <option value="tours" <?php selected(Config::get('business_type', 'both'), 'tours'); ?>><?php esc_html_e('Tours only', 'the-readscope-tour-and-accommodation-booking'); ?></option>
+                                        <option value="hotels" <?php selected(Config::get('business_type', 'both'), 'hotels'); ?>><?php esc_html_e('Hotels only', 'the-readscope-tour-and-accommodation-booking'); ?></option>
+                                    </select>
+                                    <p class="description"><?php esc_html_e('Hides the menus you do not need. A menu stays while it has items.', 'the-readscope-tour-and-accommodation-booking'); ?></p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><label for="business_phone"><?php esc_html_e('Phone', 'the-readscope-tour-and-accommodation-booking'); ?></label></th>
+                                <td>
+                                    <input name="business_phone" type="tel" id="business_phone" value="<?php echo esc_attr((string) Config::get('business_phone', '')); ?>" class="regular-text">
+                                    <p class="description"><?php esc_html_e('Shown at the bottom of booking emails.', 'the-readscope-tour-and-accommodation-booking'); ?></p>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
                     <div class="readscope-settings-box">
                         <h2><?php esc_html_e('Base Currency & Pricing Options', 'the-readscope-tour-and-accommodation-booking'); ?></h2>
                         <table class="form-table">

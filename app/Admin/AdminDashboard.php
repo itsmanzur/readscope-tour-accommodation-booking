@@ -30,6 +30,8 @@ class AdminDashboard
     {
         global $wpdb;
 
+        $unusedTypes = SetupGuide::unusedTypes();
+
         // 1. KPI Counts
         $toursCount  = (int) (wp_count_posts(TourPostType::POST_TYPE)->publish ?? 0);
         $hotelsCount = (int) (wp_count_posts(HotelPostType::POST_TYPE)->publish ?? 0);
@@ -59,11 +61,17 @@ class AdminDashboard
                 <div class="header-actions">
                     <a href="<?php echo esc_url(admin_url('admin.php?page=readscope-reports')); ?>" class="button"><span class="dashicons dashicons-chart-bar" aria-hidden="true"></span><?php esc_html_e('Reports', 'the-readscope-tour-and-accommodation-booking'); ?></a>
                     <button type="button" class="button readscope-open-export-modal-btn"><span class="dashicons dashicons-download" aria-hidden="true"></span><?php esc_html_e('Export Bookings', 'the-readscope-tour-and-accommodation-booking'); ?></button>
-                    <a href="<?php echo esc_url(admin_url('post-new.php?post_type=readscope_hotel')); ?>" class="button"><span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span><?php esc_html_e('New Hotel', 'the-readscope-tour-and-accommodation-booking'); ?></a>
-                    <a href="<?php echo esc_url(admin_url('post-new.php?post_type=readscope_tour')); ?>" class="button button-primary"><span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span><?php esc_html_e('New Tour', 'the-readscope-tour-and-accommodation-booking'); ?></a>
+                    <?php if (!in_array(HotelPostType::POST_TYPE, $unusedTypes, true)) : ?>
+                        <a href="<?php echo esc_url(admin_url('post-new.php?post_type=readscope_hotel')); ?>" class="button"><span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span><?php esc_html_e('New Hotel', 'the-readscope-tour-and-accommodation-booking'); ?></a>
+                    <?php endif; ?>
+                    <?php if (!in_array(TourPostType::POST_TYPE, $unusedTypes, true)) : ?>
+                        <a href="<?php echo esc_url(admin_url('post-new.php?post_type=readscope_tour')); ?>" class="button button-primary"><span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span><?php esc_html_e('New Tour', 'the-readscope-tour-and-accommodation-booking'); ?></a>
+                    <?php endif; ?>
                 </div>
             </div>
             <hr class="wp-header-end">
+
+            <?php SetupGuide::render($bookingsCount); ?>
 
             <!-- KPI Metric Tiles -->
             <div class="readscope-kpi-grid">
@@ -162,7 +170,7 @@ class AdminDashboard
                 <div class="dashboard-side-col">
                     <div class="readscope-card-box seeder-card">
                         <h3><span class="dashicons dashicons-database-import" aria-hidden="true"></span> <?php esc_html_e('1-Click Demo Travel & Hotel Data', 'the-readscope-tour-and-accommodation-booking'); ?></h3>
-                        <p><?php esc_html_e('Quickly test Readscope Booking by importing ready-made tours (Bali, Swiss Alps, Dubai) and boutique hotels with rooms.', 'the-readscope-tour-and-accommodation-booking'); ?></p>
+                        <p><?php esc_html_e('See how your site looks with ready-made tours, hotels and rooms, priced in your currency.', 'the-readscope-tour-and-accommodation-booking'); ?></p>
                         <button type="button" id="readscope-import-sample-btn" class="button readscope-import-sample-btn" data-nonce="<?php echo esc_attr(wp_create_nonce('readscope_admin_nonce')); ?>">
                             <span class="dashicons dashicons-cloud-upload"></span> <?php esc_html_e('Import Demo Data', 'the-readscope-tour-and-accommodation-booking'); ?>
                         </button>

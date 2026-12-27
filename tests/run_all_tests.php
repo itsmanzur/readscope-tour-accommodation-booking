@@ -56,6 +56,7 @@ require_once __DIR__ . '/Integration/AuditTrailTest.php';
 require_once __DIR__ . '/Integration/PrivacySettingsTest.php';
 require_once __DIR__ . '/Integration/FrontendAssetsTest.php';
 require_once __DIR__ . '/Integration/ImagesTest.php';
+require_once __DIR__ . '/Integration/SetupAndDemoTest.php';
 require_once __DIR__ . '/Integration/QueryEfficiencyTest.php';
 require_once __DIR__ . '/Integration/PriceFilterTest.php';
 
@@ -106,6 +107,7 @@ $testClasses = [
     \Readscope\Tests\Integration\PrivacySettingsTest::class,
     \Readscope\Tests\Integration\FrontendAssetsTest::class,
     \Readscope\Tests\Integration\ImagesTest::class,
+    \Readscope\Tests\Integration\SetupAndDemoTest::class,
     \Readscope\Tests\Integration\QueryEfficiencyTest::class,
     \Readscope\Tests\Integration\PriceFilterTest::class,
 ];

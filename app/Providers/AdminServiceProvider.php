@@ -13,6 +13,7 @@ use Readscope\Admin\SettingsPage;
 use Readscope\Admin\SetupWizard;
 use Readscope\Common\Abstracts\ServiceProvider;
 use Readscope\Common\Container;
+use Readscope\Admin\SetupGuide;
 use Readscope\Database\Seeder;
 use Readscope\PostTypes\HotelPostType;
 use Readscope\PostTypes\TourPostType;
@@ -109,6 +110,9 @@ class AdminServiceProvider extends ServiceProvider
         $this->addAction('wp_ajax_readscope_record_payment', [$this, 'handleRecordPayment']);
 
         // Setup Wizard AJAX Handlers
+        SetupGuide::boot();
+        $this->addAction('wp_ajax_readscope_wizard_save_step', [SetupWizard::class, 'handleSaveStep']);
+        $this->addAction('wp_ajax_readscope_wizard_create_first', [SetupWizard::class, 'handleCreateFirst']);
         $this->addAction('wp_ajax_readscope_wizard_save_step1', [SetupWizard::class, 'handleSaveStep1']);
         $this->addAction('wp_ajax_readscope_wizard_create_pages', [SetupWizard::class, 'handleCreatePages']);
         $this->addAction('wp_ajax_readscope_wizard_import_demo', [SetupWizard::class, 'handleImportDemo']);
@@ -353,6 +357,11 @@ class AdminServiceProvider extends ServiceProvider
             return;
         }
 
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only screen check.
+        if (isset($_GET['page']) && in_array($_GET['page'], ['readscope-setup-wizard', 'readscope'], true)) {
+            return;
+        }
+
         // Check if user dismissed notice
         $dismissed = get_user_meta(get_current_user_id(), 'readscope_dismiss_welcome_notice', true);
         if ($dismissed) {
@@ -377,16 +386,19 @@ class AdminServiceProvider extends ServiceProvider
                     </div>
                     <div>
                         <h3 style="margin: 0 0 4px 0; font-size: var(--trv-admin-text-lg); font-weight: 700; color: #0f172a;">
-                            <?php esc_html_e('Welcome to Readscope Booking! Want to explore with ready-made demo content?', 'the-readscope-tour-and-accommodation-booking'); ?>
+                            <?php esc_html_e('Welcome to Readscope Booking!', 'the-readscope-tour-and-accommodation-booking'); ?>
                         </h3>
                         <p style="margin: 0; color: #475569; font-size: var(--trv-admin-text-base);">
-                            <?php esc_html_e('Get started in seconds! Import 3 complete tours (Bali, Swiss Alps, Dubai) and 2 boutique hotels with 4 rooms to test booking forms, filters, and calendars immediately.', 'the-readscope-tour-and-accommodation-booking'); ?>
+                            <?php esc_html_e('Five short steps and your site can take bookings. Or look around with sample content first.', 'the-readscope-tour-and-accommodation-booking'); ?>
                         </p>
                     </div>
                 </div>
                 <div style="display: flex; align-items: center; gap: 10px;">
-                    <button type="button" class="button button-primary readscope-import-sample-btn" data-nonce="<?php echo esc_attr($nonce); ?>" style="background: #0284c7; border-color: #0284c7; padding: 6px 16px; height: auto; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 4px rgba(2,132,199,0.25);">
-                        <span class="dashicons dashicons-cloud-upload"></span> <?php esc_html_e('⚡ Import Starter Demo Content', 'the-readscope-tour-and-accommodation-booking'); ?>
+                    <?php if (current_user_can('manage_readscope_settings')) : ?>
+                        <a href="<?php echo esc_url(admin_url('admin.php?page=readscope-setup-wizard')); ?>" class="button button-primary"><?php esc_html_e('Start setup', 'the-readscope-tour-and-accommodation-booking'); ?></a>
+                    <?php endif; ?>
+                    <button type="button" class="button readscope-import-sample-btn" data-nonce="<?php echo esc_attr($nonce); ?>">
+                        <?php esc_html_e('Import Demo Data', 'the-readscope-tour-and-accommodation-booking'); ?>
                     </button>
                     <a href="<?php echo esc_url(admin_url('admin.php?page=readscope-docs')); ?>" class="button button-secondary" style="height: auto; padding: 6px 14px;">
                         <?php esc_html_e('Docs & Features Hub', 'the-readscope-tour-and-accommodation-booking'); ?>

@@ -55,6 +55,7 @@ class Uninstaller
             Schema::dropTables();
             delete_option('readscope_settings');
             delete_option('readscope_installed_at');
+            delete_option(\Readscope\Admin\SetupGuide::STATE_OPTION);
             delete_option('readscope_version');
             delete_option('readscope_db_version');
             delete_option('readscope_flush_rewrite');

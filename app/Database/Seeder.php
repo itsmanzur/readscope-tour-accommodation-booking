@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace Readscope\Database;
 
+use Readscope\Config\Config;
 use Readscope\PostTypes\HotelPostType;
 use Readscope\PostTypes\RoomPostType;
 use Readscope\PostTypes\TourPostType;
+use Readscope\Shortcodes\CurrencySwitcherShortcode;
+use Readscope\Support\Gallery;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -21,6 +24,33 @@ if (!defined('ABSPATH')) {
  */
 class Seeder
 {
+    /** Items priced in taka and written in Bengali. The others are in English with prices in US dollars. */
+    private const BANGLADESH = ['tour_4', 'tour_5', 'hotel_3', 'hotel_4', 'room_3_1', 'room_3_2', 'room_4_1', 'room_4_2'];
+
+    /** Meta fields that hold an amount of money. */
+    private const PRICES = ['_readscope_base_price', '_readscope_sale_price', '_readscope_nightly_price'];
+
+    /** Photos of each item in assets/demo/ (without .webp), the cover first. Credits: assets/demo/CREDITS.txt. */
+    private const PHOTOS = [
+        'tour_1'   => ['bali-1', 'bali-2', 'bali-3'],
+        'tour_2'   => ['alps-1', 'alps-2', 'alps-3'],
+        'tour_3'   => ['dubai-1', 'dubai-2', 'dubai-3'],
+        'tour_4'   => ['coxsbazar-1', 'coxsbazar-2'],
+        'tour_5'   => ['sajek-1', 'sajek-2'],
+        'hotel_1'  => ['resort-1', 'resort-2', 'room-1'],
+        'hotel_2'  => ['lodge-1', 'room-3', 'alps-3'],
+        'hotel_3'  => ['beach-hotel-1', 'coxsbazar-2', 'room-2'],
+        'hotel_4'  => ['hill-resort-1', 'sajek-2', 'room-4'],
+        'room_1_1' => ['room-1', 'room-5'],
+        'room_1_2' => ['room-5', 'resort-2'],
+        'room_2_1' => ['room-3', 'room-4'],
+        'room_2_2' => ['room-4', 'room-3'],
+        'room_3_1' => ['room-2', 'room-1'],
+        'room_3_2' => ['room-1', 'room-2'],
+        'room_4_1' => ['room-4', 'room-5'],
+        'room_4_2' => ['room-5', 'room-4'],
+    ];
+
     /**
      * Get all centralized demo post definitions (Tours, Hotels, Rooms) with their metadata and key identifiers.
      *
@@ -224,8 +254,8 @@ class Seeder
                     '_readscope_postal_code'    => '80361',
                     '_readscope_check_in_time'  => '14:00',
                     '_readscope_check_out_time' => '11:00',
-                    '_readscope_phone'          => '+62 361 889900',
-                    '_readscope_email'          => 'reservations@oceanparadisebali.com',
+                    '_readscope_phone'          => '+62 361 555 0100',
+                    '_readscope_email'          => 'reservations@example.com',
                     '_readscope_policy'         => 'Children of all ages welcome. Valid passport or national ID required at check-in.',
                 ],
             ],
@@ -251,9 +281,11 @@ class Seeder
             ],
 
             'hotel_3' => [
-                'post_title'   => "সায়মন বিচ রিসোর্ট - কক্সবাজার (Sayeman Beach Resort)",
+                'post_title'   => 'নীল ঢেউ বিচ রিসোর্ট - কক্সবাজার (Nil Dheu Beach Resort)',
+                // The name of a real hotel, used up to 1.3.1.
+                'old_title'    => "সায়মন বিচ রিসোর্ট - কক্সবাজার (Sayeman Beach Resort)",
                 'post_type'    => HotelPostType::POST_TYPE,
-                'post_content' => 'কলাতলী সমুদ্র সৈকতে সরাসরি ওশান-ভিউ সহ কক্সবাজারের অন্যতম ঐতিহ্যবাহী ও লাক্সারি ৫-স্টার রিসোর্ট। ইনফিনিটি সুইমিং পুল, বিশ্বমানের স্পা ও সি-ফুড ডাইনিংয়ের সেরা অভিজ্ঞতা।',
+                'post_content' => 'কলাতলী সমুদ্র সৈকতে সরাসরি ওশান-ভিউ সহ কক্সবাজারের অন্যতম লাক্সারি ৫-স্টার রিসোর্ট। ইনফিনিটি সুইমিং পুল, বিশ্বমানের স্পা ও সি-ফুড ডাইনিংয়ের সেরা অভিজ্ঞতা।',
                 'terms'        => [
                     TourPostType::TAX_DESTINATION => "Cox's Bazar / কক্সবাজার",
                     HotelPostType::TAX_AMENITY    => ['Free High-Speed WiFi', 'Infinity Swimming Pool', 'Air Conditioning', 'Complimentary Breakfast', 'Luxury Spa & Wellness'],
@@ -271,7 +303,8 @@ class Seeder
             ],
 
             'hotel_4' => [
-                'post_title'   => 'মেঘপল্লী রিসোর্ট - সাজেক ভ্যালি (Meghpolli Resort Sajek)',
+                'post_title'   => 'মেঘবাড়ি ইকো রিসোর্ট - সাজেক ভ্যালি (Meghbari Eco Resort)',
+                'old_title'    => 'মেঘপল্লী রিসোর্ট - সাজেক ভ্যালি (Meghpolli Resort Sajek)',
                 'post_type'    => HotelPostType::POST_TYPE,
                 'post_content' => 'সাজেক ভ্যালির সর্বোচ্চ চূড়ায় অবস্থিত প্রিমিয়াম ইকো-রিসোর্ট। প্রতিটি রুমের সুবিশাল ব্যালকনি থেকে মেঘের ভেলা স্পর্শ করার এবং সূর্যোদয়ের মায়াবী দৃশ্য অবলোকনের অনন্য অভিজ্ঞতা।',
                 'terms'        => [
@@ -452,6 +485,66 @@ class Seeder
     }
 
     /**
+     * The demo items that suit this site: what the business sells, and the Bengali ones only for a site in
+     * Bengali or with prices in taka.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    private static function definitionsForSite(): array
+    {
+        $sells   = (string) Config::get('business_type', 'both');
+        $bengali = Config::get('currency', 'USD') === 'BDT'
+            || Config::get('plugin_language', 'default') === 'bn'
+            || str_starts_with((string) get_locale(), 'bn');
+
+        return array_filter(
+            self::getDemoDefinitions(),
+            static function (string $key) use ($sells, $bengali): bool {
+                if (!$bengali && in_array($key, self::BANGLADESH, true)) {
+                    return false;
+                }
+
+                return $sells === 'both' || ($sells === 'tours') === str_starts_with($key, 'tour_');
+            },
+            ARRAY_FILTER_USE_KEY
+        );
+    }
+
+    /**
+     * How many demo tours, hotels and rooms an import would add.
+     *
+     * @return array{tours: int, hotels: int, rooms: int}
+     */
+    public static function counts(): array
+    {
+        $types = array_count_values(array_column(self::definitionsForSite(), 'post_type'));
+
+        return [
+            'tours'  => $types[TourPostType::POST_TYPE] ?? 0,
+            'hotels' => $types[HotelPostType::POST_TYPE] ?? 0,
+            'rooms'  => $types[RoomPostType::POST_TYPE] ?? 0,
+        ];
+    }
+
+    /**
+     * A demo price in the currency of the site, rounded so it looks like a price (36000, not 35880).
+     */
+    private static function localPrice(float $amount, string $key): float
+    {
+        $from  = in_array($key, self::BANGLADESH, true) ? 'BDT' : 'USD';
+        $to    = (string) Config::get('currency', 'USD');
+        $rates = CurrencySwitcherShortcode::getCurrencies();
+        if ($from === $to || empty($rates[$from]['rate']) || empty($rates[$to]['rate'])) {
+            return $amount;
+        }
+
+        $price = $amount / (float) $rates[$from]['rate'] * (float) $rates[$to]['rate'];
+        $step  = max(1, 10 ** ((int) floor(log10(max(1, $price))) - 1) / 2);
+
+        return (float) (round($price / $step) * $step);
+    }
+
+    /**
      * Backfill _readscope_demo=1 meta on legacy demo posts imported before meta tagging was introduced.
      * Matches both post title and exact key metadata from getDemoDefinitions() to avoid tagging user posts.
      *
@@ -462,18 +555,21 @@ class Seeder
         $definitions = self::getDemoDefinitions();
         $updated = 0;
 
-        foreach ($definitions as $def) {
-            $title = (string) $def['post_title'];
+        foreach ($definitions as $key => $def) {
+            $titles = array_filter([(string) $def['post_title'], (string) ($def['old_title'] ?? '')]);
             $postType = (string) $def['post_type'];
             $keyMeta = (array) ($def['key_meta'] ?? []);
 
-            $posts = get_posts([
-                'post_type'      => $postType,
-                'title'          => $title,
-                'post_status'    => 'any',
-                'posts_per_page' => 10,
-                'fields'         => 'ids',
-            ]);
+            $posts = [];
+            foreach ($titles as $title) {
+                $posts = array_merge($posts, get_posts([
+                    'post_type'      => $postType,
+                    'title'          => $title,
+                    'post_status'    => 'any',
+                    'posts_per_page' => 10,
+                    'fields'         => 'ids',
+                ]));
+            }
 
             if (!empty($posts)) {
                 foreach ($posts as $postId) {
@@ -486,7 +582,9 @@ class Seeder
                     $matchesSignature = true;
                     foreach ($keyMeta as $metaKey => $expectedVal) {
                         $actualVal = get_post_meta($intId, $metaKey, true);
-                        if ((string) $actualVal !== (string) $expectedVal) {
+                        $isLocalPrice = in_array($metaKey, self::PRICES, true)
+                            && (float) $actualVal === self::localPrice((float) $expectedVal, (string) $key);
+                        if ((string) $actualVal !== (string) $expectedVal && !$isLocalPrice) {
                             $matchesSignature = false;
                             break;
                         }
@@ -560,7 +658,7 @@ class Seeder
             ];
         }
 
-        $definitions = self::getDemoDefinitions();
+        $definitions = self::definitionsForSite();
         $createdPostIds = [];
         $createdPostMap = [];
 
@@ -626,7 +724,7 @@ class Seeder
                 if ($parentHotelId > 0) {
                     update_post_meta($postId, '_readscope_parent_hotel_id', $parentHotelId);
                     if (isset($def['hotel_min_price'])) {
-                        update_post_meta($parentHotelId, '_readscope_min_price', (float) $def['hotel_min_price']);
+                        update_post_meta($parentHotelId, '_readscope_min_price', self::localPrice((float) $def['hotel_min_price'], (string) $key));
                     }
                 }
             }
@@ -634,6 +732,9 @@ class Seeder
             // Assign all meta fields
             if (!empty($def['meta'])) {
                 foreach ($def['meta'] as $metaKey => $metaValue) {
+                    if (in_array($metaKey, self::PRICES, true)) {
+                        $metaValue = number_format(self::localPrice((float) $metaValue, (string) $key), 2, '.', '');
+                    }
                     if (is_array($metaValue)) {
                         update_post_meta($postId, (string) $metaKey, wp_slash(wp_json_encode($metaValue, JSON_UNESCAPED_UNICODE)));
                     } else {
@@ -642,6 +743,9 @@ class Seeder
                 }
             }
         }
+
+        // Last, because resizing takes longest: if the server stops here, only photos are missing.
+        self::addPhotos($createdPostMap);
 
         \Readscope\Services\AuditTrail::record('demo_imported', sprintf(
             /* translators: 1: Tours count, 2: Hotels count, 3: Rooms count */
@@ -664,6 +768,66 @@ class Seeder
                 $roomsCount
             ),
         ];
+    }
+
+    /**
+     * Copy the photos of the created items to the media library and use them as cover and gallery.
+     * A photo that cannot be stored is left out: the demo works without it.
+     *
+     * @param array<string, int> $postIds Definition key => post ID.
+     */
+    private static function addPhotos(array $postIds): void
+    {
+        $stored = [];
+        foreach ($postIds as $key => $postId) {
+            $ids = [];
+            foreach (self::PHOTOS[$key] ?? [] as $name) {
+                $stored[$name] ??= self::storePhoto($name);
+                if ($stored[$name] > 0) {
+                    $ids[] = $stored[$name];
+                }
+            }
+            if ($ids === []) {
+                continue;
+            }
+
+            set_post_thumbnail($postId, $ids[0]);
+            if (count($ids) > 1) {
+                update_post_meta($postId, Gallery::META, implode(',', array_slice($ids, 1)));
+            }
+        }
+    }
+
+    /**
+     * @return int Attachment ID, 0 when the photo could not be stored.
+     */
+    private static function storePhoto(string $name): int
+    {
+        $source = READSCOPE_PLUGIN_DIR . 'assets/demo/' . $name . '.webp';
+        if (!is_readable($source)) {
+            return 0;
+        }
+
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- A file of this plugin, not a URL.
+        $upload = wp_upload_bits('readscope-demo-' . $name . '.webp', null, (string) file_get_contents($source));
+        if (!empty($upload['error'])) {
+            return 0;
+        }
+
+        $id = wp_insert_attachment([
+            'post_mime_type' => 'image/webp',
+            'post_title'     => 'Readscope demo ' . $name,
+            'post_status'    => 'inherit',
+        ], $upload['file']);
+        if (!is_int($id) || $id <= 0) {
+            return 0;
+        }
+
+        update_post_meta($id, '_readscope_demo', '1');
+        require_once ABSPATH . 'wp-admin/includes/image.php';
+        wp_update_attachment_metadata($id, wp_generate_attachment_metadata($id, $upload['file']));
+
+        return $id;
     }
 
     /**

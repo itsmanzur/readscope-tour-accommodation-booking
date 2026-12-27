@@ -99,15 +99,15 @@ class DocumentationPage
                                 <div class="step-num">1</div>
                                 <div class="step-details">
                                     <strong><?php esc_html_e('Set Your Currency & Details', 'the-readscope-tour-and-accommodation-booking'); ?></strong>
-                                    <p><?php esc_html_e('Go to Readscope Booking -> Settings. Select your currency code (e.g. USD $, EUR €, BDT ৳), symbol position, and sender email.', 'the-readscope-tour-and-accommodation-booking'); ?></p>
-                                    <a href="<?php echo esc_url($adminUrl . 'admin.php?page=readscope-settings'); ?>" class="step-action-link"><?php esc_html_e('Open Settings', 'the-readscope-tour-and-accommodation-booking'); ?> &rarr;</a>
+                                    <p><?php esc_html_e('The Setup Wizard asks for your business, currency, pages and payment in five short steps. Everything is also under Settings.', 'the-readscope-tour-and-accommodation-booking'); ?></p>
+                                    <a href="<?php echo esc_url($adminUrl . 'admin.php?page=readscope-setup-wizard'); ?>" class="step-action-link"><?php esc_html_e('Setup Wizard', 'the-readscope-tour-and-accommodation-booking'); ?> &rarr;</a>
                                 </div>
                             </div>
                             <div class="launch-step">
                                 <div class="step-num">2</div>
                                 <div class="step-details">
                                     <strong><?php esc_html_e('Import Starter Demo Data (Recommended for Beginners)', 'the-readscope-tour-and-accommodation-booking'); ?></strong>
-                                    <p><?php esc_html_e('Instantly create complete starter packages: 3 guided tours (Bali, Swiss Alps, Dubai) and 2 boutique hotels with 4 rooms to see full itineraries, rooms, and booking forms in action.', 'the-readscope-tour-and-accommodation-booking'); ?></p>
+                                    <p><?php esc_html_e('Adds ready-made tours and hotels with rooms, priced in your currency, to see full itineraries, rooms, and booking forms in action.', 'the-readscope-tour-and-accommodation-booking'); ?></p>
                                     <div style="margin-top: 8px;">
                                         <button type="button" class="button button-primary readscope-import-sample-btn" data-nonce="<?php echo esc_attr(wp_create_nonce('readscope_admin_nonce')); ?>" style="background: #0d9488; border-color: #0d9488; font-weight:600; display:inline-flex; align-items:center; gap:6px;">
                                             <span class="dashicons dashicons-cloud-upload"></span> <?php esc_html_e('Import Starter Demo Content Now', 'the-readscope-tour-and-accommodation-booking'); ?>

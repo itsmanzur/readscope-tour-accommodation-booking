@@ -1195,6 +1195,13 @@ if (file_exists($_tests_dir . '/includes/functions.php')) {
     if (!function_exists('sanitize_key')) {
         function sanitize_key(string $key): string { return strtolower((string) preg_replace('/[^a-zA-Z0-9_\-]/', '', $key)); }
     }
+    if (!function_exists('get_locale')) {
+        function get_locale(): string { return $GLOBALS['readscope_mock_locale'] ?? 'en_US'; }
+    }
+    if (!function_exists('wp_upload_bits')) {
+        // No uploads folder in the tests: demo content is imported without photos.
+        function wp_upload_bits(string $name, $deprecated, string $bits): array { return ['error' => 'no uploads']; }
+    }
     if (!function_exists('is_email')) {
         function is_email(string $email): bool { return (bool) filter_var($email, FILTER_VALIDATE_EMAIL); }
     }
