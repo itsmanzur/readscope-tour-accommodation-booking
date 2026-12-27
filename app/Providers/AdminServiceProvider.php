@@ -77,6 +77,10 @@ class AdminServiceProvider extends ServiceProvider
         }
 
         $this->addAction('admin_menu', [$this, 'loadAdminLocale'], 1);
+        if (wp_doing_ajax()) {
+            // No menu on AJAX requests, but their messages (and the pages the wizard creates) need the language too.
+            $this->addAction('admin_init', [$this, 'loadAdminLocale'], 1);
+        }
         $this->addAction('admin_menu', [$this, 'registerAdminMenus'], 9);
         $this->addAction('admin_menu', [$this, 'loadAdminLocale'], 29);
         $this->addAction('admin_enqueue_scripts', [$this, 'maybeSwitchUiLocale'], 1);
