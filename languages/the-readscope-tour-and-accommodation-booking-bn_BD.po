@@ -7296,3 +7296,631 @@ msgstr "ট্যুর দেখুন"
 #: app/Admin/InquiriesTable.php
 msgid "Delete"
 msgstr "মুছুন"
+
+#: app/Providers/AdminServiceProvider.php
+msgid "Activity Log"
+msgstr "কার্যকলাপের লগ"
+
+#: app/Admin/ActivityLogPage.php
+msgid "Who changed what and when: booking status, payments, notes, settings, exports and inquiries. Entries by customers or automatic jobs show no user."
+msgstr "কে কখন কী বদলেছেন: বুকিংয়ের অবস্থা, পেমেন্ট, নোট, সেটিংস, এক্সপোর্ট ও জিজ্ঞাসা। গ্রাহক বা স্বয়ংক্রিয় কাজের এন্ট্রিতে কোনো ব্যবহারকারী দেখানো হয় না।"
+
+#: app/Admin/ActivityLogPage.php
+#, php-format
+msgid "Entries not tied to a booking are kept for %d days."
+msgstr "যেসব এন্ট্রি কোনো বুকিংয়ের সঙ্গে যুক্ত নয়, সেগুলো %d দিন রাখা হয়।"
+
+#: app/Admin/ActivityLogPage.php
+msgid "All actions"
+msgstr "সব কাজ"
+
+#: app/Admin/ActivityLogPage.php
+msgid "User"
+msgstr "ব্যবহারকারী"
+
+#: app/Admin/ActivityLogPage.php
+msgid "Everyone"
+msgstr "সবাই"
+
+#: app/Admin/ActivityLogPage.php
+msgid "Booking code"
+msgstr "বুকিং কোড"
+
+#: app/Admin/ActivityLogPage.php
+msgid "To"
+msgstr "পর্যন্ত"
+
+#: app/Admin/ActivityLogPage.php
+msgid "Staff actions only"
+msgstr "শুধু কর্মীদের কাজ"
+
+#: app/Admin/ActivityLogPage.php
+msgid "When"
+msgstr "কখন"
+
+#: app/Admin/ActivityLogPage.php
+msgid "Booking"
+msgstr "বুকিং"
+
+#: app/Admin/ActivityLogPage.php
+msgid "No activity matches these filters."
+msgstr "এই ফিল্টারে কোনো কার্যকলাপ পাওয়া যায়নি।"
+
+#: app/Admin/ActivityLogPage.php
+#, php-format
+msgid "#%d (removed)"
+msgstr "#%d (মুছে ফেলা)"
+
+#: app/Admin/ActivityLogPage.php
+msgid "Customer / system"
+msgstr "গ্রাহক / সিস্টেম"
+
+#: app/Admin/ActivityLogPage.php
+#, php-format
+msgid "User #%d (deleted)"
+msgstr "ব্যবহারকারী #%d (মুছে ফেলা)"
+
+#: app/Admin/BookingsTable.php
+#, php-format
+msgid "Total Price (%s)"
+msgstr "মোট মূল্য (%s)"
+
+#: app/Admin/BookingsTable.php
+msgid "Automatic"
+msgstr "স্বয়ংক্রিয়"
+
+#: app/Admin/ScriptTexts.php
+msgid "Copied!"
+msgstr "কপি হয়েছে!"
+
+#: app/Admin/ScriptTexts.php
+msgid "Copy this shortcode manually:"
+msgstr "শর্টকোডটি নিজে কপি করুন:"
+
+#: app/Admin/ScriptTexts.php
+msgid "Are you sure you want to import sample tours, hotels, and rooms data? This will add starter packages."
+msgstr "নমুনা ট্যুর, হোটেল ও রুম ইমপোর্ট করতে চান? এতে আপনার সাইটে নমুনা তথ্য যোগ হবে।"
+
+#: app/Admin/ScriptTexts.php
+msgid "Importing Starter Packages..."
+msgstr "নমুনা তথ্য ইমপোর্ট হচ্ছে..."
+
+#: app/Admin/ScriptTexts.php
+msgid "Imported Successfully!"
+msgstr "ইমপোর্ট সম্পন্ন!"
+
+#: app/Admin/ScriptTexts.php
+msgid "Sample data imported successfully!"
+msgstr "নমুনা তথ্য ইমপোর্ট হয়েছে!"
+
+#: app/Admin/ScriptTexts.php
+msgid "An error occurred while importing sample data."
+msgstr "নমুনা তথ্য ইমপোর্ট করতে সমস্যা হয়েছে।"
+
+#: app/Admin/ScriptTexts.php
+#, php-format
+msgid "Change status of booking #%1$s to \"%2$s\"?"
+msgstr "বুকিং #%1$s-এর অবস্থা বদলে \"%2$s\" করবেন?"
+
+#: app/Admin/ScriptTexts.php
+msgid "Could not update status."
+msgstr "অবস্থা বদলানো যায়নি।"
+
+#: app/Admin/ScriptTexts.php
+msgid "Network error while updating booking status."
+msgstr "সংযোগের সমস্যায় বুকিংয়ের অবস্থা বদলানো যায়নি।"
+
+#: app/Admin/ScriptTexts.php
+#, php-format
+msgid "Revoke all voucher and calendar links already shared for booking #%s?"
+msgstr "বুকিং #%s-এর জন্য আগে দেওয়া সব ভাউচার ও ক্যালেন্ডার লিংক বাতিল করবেন?"
+
+#: app/Admin/ScriptTexts.php
+msgid "Request finished."
+msgstr "অনুরোধ সম্পন্ন।"
+
+#: app/Admin/ScriptTexts.php
+msgid "Network error while revoking links."
+msgstr "সংযোগের সমস্যায় লিংক বাতিল করা যায়নি।"
+
+#: app/Admin/ScriptTexts.php
+msgid "Creating Booking..."
+msgstr "বুকিং তৈরি হচ্ছে..."
+
+#: app/Admin/ScriptTexts.php
+msgid "Booking created successfully!"
+msgstr "বুকিং তৈরি হয়েছে!"
+
+#: app/Admin/ScriptTexts.php
+msgid "Error creating manual booking."
+msgstr "বুকিং তৈরি করা যায়নি।"
+
+#: app/Admin/ScriptTexts.php
+msgid "Network error creating booking."
+msgstr "সংযোগের সমস্যায় বুকিং তৈরি করা যায়নি।"
+
+#: app/Admin/ScriptTexts.php
+msgid "Error updating inquiry."
+msgstr "জিজ্ঞাসাটি হালনাগাদ করা যায়নি।"
+
+#: app/Admin/ScriptTexts.php
+msgid "Are you sure you want to permanently delete this inquiry?"
+msgstr "জিজ্ঞাসাটি স্থায়ীভাবে মুছে ফেলতে চান?"
+
+#: app/Admin/ScriptTexts.php
+msgid "Error deleting inquiry."
+msgstr "জিজ্ঞাসাটি মুছে ফেলা যায়নি।"
+
+#: app/Admin/ScriptTexts.php
+msgid "Please enter an email address."
+msgstr "একটি ইমেইল ঠিকানা লিখুন।"
+
+#: app/Admin/ScriptTexts.php
+msgid "Sending..."
+msgstr "পাঠানো হচ্ছে..."
+
+#: app/Admin/ScriptTexts.php
+msgid "Test email sent!"
+msgstr "পরীক্ষামূলক ইমেইল পাঠানো হয়েছে!"
+
+#: app/Admin/ScriptTexts.php
+msgid "Failed to send."
+msgstr "পাঠানো যায়নি।"
+
+#: app/Admin/ScriptTexts.php
+msgid "Network error while sending test email."
+msgstr "সংযোগের সমস্যায় পরীক্ষামূলক ইমেইল পাঠানো যায়নি।"
+
+#: app/Admin/ScriptTexts.php
+msgid "Please enter a Webhook Target URL first."
+msgstr "আগে ওয়েবহুকের ঠিকানা (URL) লিখুন।"
+
+#: app/Admin/ScriptTexts.php
+msgid "Testing..."
+msgstr "পরীক্ষা চলছে..."
+
+#: app/Admin/ScriptTexts.php
+msgid "Webhook test successful!"
+msgstr "ওয়েবহুক পরীক্ষা সফল!"
+
+#: app/Admin/ScriptTexts.php
+msgid "Webhook ping failed."
+msgstr "ওয়েবহুক সাড়া দেয়নি।"
+
+#: app/Admin/ScriptTexts.php
+msgid "Network error while contacting test endpoint."
+msgstr "সংযোগের সমস্যায় পরীক্ষা করা যায়নি।"
+
+#: app/Admin/ScriptTexts.php
+#, php-format
+msgid "Booking #%s"
+msgstr "বুকিং #%s"
+
+#: app/Admin/ScriptTexts.php
+msgid "Loading activity logs..."
+msgstr "কার্যকলাপ লোড হচ্ছে..."
+
+#: app/Admin/ScriptTexts.php
+msgid "Failed to load logs."
+msgstr "লগ লোড করা যায়নি।"
+
+#: app/Admin/ScriptTexts.php
+msgid "Adding..."
+msgstr "যোগ হচ্ছে..."
+
+#: app/Admin/ScriptTexts.php
+msgid "Error recording note."
+msgstr "নোট সংরক্ষণ করা যায়নি।"
+
+#: app/Admin/ScriptTexts.php
+msgid "Network error while adding note."
+msgstr "সংযোগের সমস্যায় নোট যোগ করা যায়নি।"
+
+#: app/Admin/ScriptTexts.php
+msgid "Calculating..."
+msgstr "হিসাব হচ্ছে..."
+
+#: app/Admin/ScriptTexts.php
+msgid "Dry-Run Scan Results:"
+msgstr "পরীক্ষামূলক স্ক্যানের ফলাফল:"
+
+#: app/Admin/ScriptTexts.php
+#, php-format
+msgid "%1$s completed or cancelled booking(s) can be anonymized, and %2$s inquiries can be deleted."
+msgstr "%1$sটি সম্পন্ন বা বাতিল বুকিং বেনামি করা যাবে এবং %2$sটি জিজ্ঞাসা মুছে ফেলা যাবে।"
+
+#: app/Admin/ScriptTexts.php
+msgid "Failed to calculate retention counts."
+msgstr "হিসাব করা যায়নি।"
+
+#: app/Admin/ScriptTexts.php
+msgid "Network error during dry-run scan."
+msgstr "সংযোগের সমস্যায় স্ক্যান করা যায়নি।"
+
+#: app/Admin/ScriptTexts.php
+msgid "Payment updated successfully!"
+msgstr "পেমেন্ট হালনাগাদ হয়েছে!"
+
+#: app/Admin/ScriptTexts.php
+msgid "Failed to update payment."
+msgstr "পেমেন্ট হালনাগাদ করা যায়নি।"
+
+#: app/Admin/ScriptTexts.php
+msgid "Failed to load availability calendar."
+msgstr "খালি থাকার ক্যালেন্ডার লোড করা যায়নি।"
+
+#: app/Admin/ScriptTexts.php
+msgid "Error loading calendar."
+msgstr "ক্যালেন্ডার লোড করা যায়নি।"
+
+#: app/Admin/ScriptTexts.php
+msgid "Network error while loading availability."
+msgstr "সংযোগের সমস্যায় ক্যালেন্ডার লোড করা যায়নি।"
+
+#: app/Admin/ScriptTexts.php
+msgid "Network connection error."
+msgstr "সংযোগে সমস্যা হয়েছে।"
+
+#: app/Admin/ScriptTexts.php
+msgid "Availability updated successfully!"
+msgstr "খালি থাকার তথ্য হালনাগাদ হয়েছে!"
+
+#: app/Admin/ScriptTexts.php
+msgid "Network request failed."
+msgstr "সংযোগে সমস্যা হয়েছে।"
+
+#: app/Admin/ScriptTexts.php
+#, php-format
+msgid "%1$s of %2$s available, price %3$s"
+msgstr "%2$sটির মধ্যে %1$sটি খালি, মূল্য %3$s"
+
+#: app/Admin/ScriptTexts.php
+msgid "Capacity:"
+msgstr "ধারণক্ষমতা:"
+
+#: app/Admin/ScriptTexts.php
+msgid "Booked:"
+msgstr "বুক হয়েছে:"
+
+#: app/Admin/ScriptTexts.php
+msgid "e.g. City Tour & Sunset Cruise"
+msgstr "যেমন: শহর ভ্রমণ ও সূর্যাস্তের নৌভ্রমণ"
+
+#: app/Admin/ScriptTexts.php
+msgid "Breakfast, Lunch"
+msgstr "সকালের নাস্তা, দুপুরের খাবার"
+
+#: app/Admin/ScriptTexts.php
+msgid "e.g. Hotel Pickup and Drop-off"
+msgstr "যেমন: হোটেল থেকে আনা-নেওয়া"
+
+#: app/Admin/ScriptTexts.php
+msgid "e.g. Personal Expenses & Tips"
+msgstr "যেমন: ব্যক্তিগত খরচ ও বকশিশ"
+
+#: app/Admin/ScriptTexts.php
+msgid "e.g. Is lunch provided?"
+msgstr "যেমন: দুপুরের খাবার কি দেওয়া হয়?"
+
+#: app/Admin/SettingsPage.php
+msgid "Anonymize Bookings After"
+msgstr "বুকিং বেনামি করা হবে"
+
+#: app/Admin/SettingsPage.php
+msgid "Anonymize Bookings With Status"
+msgstr "যে অবস্থার বুকিং বেনামি হবে"
+
+#: app/Admin/SettingsPage.php
+msgid "On hold"
+msgstr "অপেক্ষমাণ"
+
+#: app/Admin/SettingsPage.php
+msgid "Keep Activity Log Entries"
+msgstr "কার্যকলাপের লগ রাখা হবে"
+
+#: app/Admin/SettingsPage.php
+msgid "days"
+msgstr "দিন"
+
+#: app/Admin/SettingsPage.php
+msgid "My Bookings: Guest Bookings"
+msgstr "আমার বুকিং: অতিথি হিসেবে করা বুকিং"
+
+#: app/Admin/SettingsPage.php
+msgid "Show bookings made as a guest to the account with the same email address"
+msgstr "অতিথি হিসেবে করা বুকিং একই ইমেইলের অ্যাকাউন্টে দেখান"
+
+#: app/Admin/SetupWizard.php
+msgid "Your settings could not be saved. Please try again."
+msgstr "সেটিংস সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।"
+
+#: app/Admin/SetupWizard.php
+msgid "The pages could not be created. Please try again, or skip this step."
+msgstr "পেজগুলো তৈরি করা যায়নি। আবার চেষ্টা করুন অথবা এই ধাপ বাদ দিন।"
+
+#: app/Admin/SetupWizard.php
+msgid "The sample data could not be imported. Please try again, or skip this step."
+msgstr "নমুনা তথ্য ইমপোর্ট করা যায়নি। আবার চেষ্টা করুন অথবা এই ধাপ বাদ দিন।"
+
+#: templates/thank-you.php
+msgid "Connection problem. Please try again."
+msgstr "সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।"
+
+#: app/Admin/SetupWizard.php
+msgid "Please enter your business name and a valid email address."
+msgstr "আপনার ব্যবসার নাম ও একটি সঠিক ইমেইল ঠিকানা লিখুন।"
+
+#: app/Admin/SetupWizard.php
+msgid "Tours & Trips"
+msgstr "ট্যুর ও ভ্রমণ"
+
+#: app/Admin/SetupWizard.php
+msgid "Hotels & Accommodations"
+msgstr "হোটেল ও থাকার ব্যবস্থা"
+
+#: app/Admin/SetupWizard.php
+msgid "Search Trips & Stays"
+msgstr "ট্যুর ও হোটেল খুঁজুন"
+
+#: app/Admin/SetupWizard.php
+msgid "My Wishlist"
+msgstr "আমার পছন্দের তালিকা"
+
+#: app/Admin/SetupWizard.php
+msgid "Booking Confirmation"
+msgstr "বুকিং নিশ্চিতকরণ"
+
+#: app/Admin/SetupWizard.php
+msgid "My Bookings"
+msgstr "আমার বুকিং"
+
+#: app/Blocks/BlockManager.php
+msgid "Number of items"
+msgstr "কয়টি দেখাবে"
+
+#: app/Blocks/BlockManager.php
+msgid "Destination slug (empty for all)"
+msgstr "গন্তব্যের স্লাগ (সবগুলোর জন্য খালি রাখুন)"
+
+#: app/Blocks/BlockManager.php
+msgid "Activity slug (empty for all)"
+msgstr "কার্যকলাপের স্লাগ (সবগুলোর জন্য খালি রাখুন)"
+
+#: app/Blocks/BlockManager.php
+msgid "Show"
+msgstr "দেখান"
+
+#: app/Blocks/BlockManager.php
+msgid "Tour or room ID (0 for the current page)"
+msgstr "ট্যুর বা রুমের আইডি (বর্তমান পেজের জন্য ০)"
+
+#: app/Blocks/BlockManager.php
+msgid "Item type"
+msgstr "ধরন"
+
+#: app/Blocks/BlockManager.php
+msgid "Bookings per page"
+msgstr "প্রতি পেজে বুকিং"
+
+#: app/Blocks/BlockManager.php
+msgid "Show the summary boxes"
+msgstr "সারসংক্ষেপের বক্স দেখান"
+
+#: app/Blocks/BlockManager.php
+msgid "Nothing to preview here. The block shows its content on the live page."
+msgstr "এখানে প্রিভিউ নেই। মূল পেজে ব্লকটির বিষয়বস্তু দেখা যাবে।"
+
+#: app/Database/Seeder.php
+#, php-format
+msgid "Demo content imported: %1$d tours, %2$d hotels, %3$d rooms."
+msgstr "নমুনা তথ্য ইমপোর্ট হয়েছে: %1$dটি ট্যুর, %2$dটি হোটেল, %3$dটি রুম।"
+
+#: app/Providers/DatabaseServiceProvider.php
+msgid "Readscope: your earlier booking data has not finished moving yet."
+msgstr "Readscope: আপনার আগের বুকিংয়ের তথ্য স্থানান্তর এখনো শেষ হয়নি।"
+
+#: app/Providers/DatabaseServiceProvider.php
+msgid "Nothing was deleted. The move is retried automatically; you can also retry it now."
+msgstr "কিছুই মুছে যায়নি। স্থানান্তরের চেষ্টা নিজে থেকেই আবার হবে; চাইলে এখনই আবার চেষ্টা করতে পারেন।"
+
+#: app/Providers/DatabaseServiceProvider.php
+msgid "Retry now"
+msgstr "এখনই আবার চেষ্টা করুন"
+
+#: app/Providers/DatabaseServiceProvider.php
+msgid "You do not have permission to do this."
+msgstr "এটি করার অনুমতি আপনার নেই।"
+
+#: app/Providers/TemplateServiceProvider.php
+msgid "Saved"
+msgstr "সংরক্ষিত"
+
+#: app/Providers/TemplateServiceProvider.php
+msgid "Choose your travel dates before applying a code."
+msgstr "কোড ব্যবহারের আগে ভ্রমণের তারিখ বেছে নিন।"
+
+#: app/Providers/TemplateServiceProvider.php
+#, php-format
+msgid "%1$s × %2$s room(s) × %3$s night(s)"
+msgstr "%1$s × %2$sটি রুম × %3$s রাত"
+
+#: app/Providers/TemplateServiceProvider.php
+#, php-format
+msgid "%1$s × %2$s guest(s)"
+msgstr "%1$s × %2$s জন"
+
+#: app/Providers/TemplateServiceProvider.php
+msgid "Sold out or unavailable"
+msgstr "খালি নেই"
+
+#: app/Providers/TemplateServiceProvider.php
+msgid "Booking is not available right now. Please contact us."
+msgstr "এই মুহূর্তে বুকিং করা যাচ্ছে না। আমাদের সঙ্গে যোগাযোগ করুন।"
+
+#: app/Providers/TemplateServiceProvider.php
+msgid "Processing your booking..."
+msgstr "আপনার বুকিং প্রক্রিয়া হচ্ছে..."
+
+#: app/Providers/TemplateServiceProvider.php
+msgid "Your booking has been received."
+msgstr "আপনার বুকিং পাওয়া গেছে।"
+
+#: app/Providers/TemplateServiceProvider.php
+msgid "Please check your details and try again."
+msgstr "তথ্যগুলো দেখে আবার চেষ্টা করুন।"
+
+#: app/Providers/TemplateServiceProvider.php
+msgid "Sending your inquiry..."
+msgstr "আপনার জিজ্ঞাসা পাঠানো হচ্ছে..."
+
+#: app/Providers/TemplateServiceProvider.php
+msgid "Inquiry sent successfully!"
+msgstr "জিজ্ঞাসা পাঠানো হয়েছে!"
+
+#: app/Providers/TemplateServiceProvider.php
+msgid "Your inquiry could not be sent. Please try again."
+msgstr "আপনার জিজ্ঞাসা পাঠানো যায়নি। আবার চেষ্টা করুন।"
+
+#: app/Providers/TemplateServiceProvider.php
+msgid "Previous"
+msgstr "আগের"
+
+#: app/Providers/TemplateServiceProvider.php
+msgid "Next"
+msgstr "পরের"
+
+#: app/Services/AuditTrail.php
+msgid "changed"
+msgstr "বদলেছে"
+
+#: app/Services/BookingService.php
+msgid "Cannot reactivate booking. The trip date has already passed."
+msgstr "বুকিং আবার চালু করা যাবে না। ভ্রমণের তারিখ পেরিয়ে গেছে।"
+
+#: app/Services/EmailService.php
+#, php-format
+msgid "Email [%1$s] sent successfully (attempt %2$d)."
+msgstr "ইমেইল [%1$s] পাঠানো হয়েছে (চেষ্টা %2$d)।"
+
+#: app/Services/EmailService.php
+#, php-format
+msgid "Email [%1$s] failed to send (attempt %2$d). Reason: %3$s"
+msgstr "ইমেইল [%1$s] পাঠানো যায়নি (চেষ্টা %2$d)। কারণ: %3$s"
+
+#: app/Services/ExportService.php
+#, php-format
+msgid "Booking CSV exported (%1$s). Filters: %2$s"
+msgstr "বুকিংয়ের CSV এক্সপোর্ট হয়েছে (%1$s)। ফিল্টার: %2$s"
+
+#: app/Services/InquiryService.php
+#, php-format
+msgid "Inquiry #%1$d marked as %2$s."
+msgstr "জিজ্ঞাসা #%1$d-এর অবস্থা এখন %2$s।"
+
+#: app/Services/InquiryService.php
+#, php-format
+msgid "Inquiry #%d deleted."
+msgstr "জিজ্ঞাসা #%d মুছে ফেলা হয়েছে।"
+
+#: app/Services/InventoryService.php
+#, php-format
+msgid "Cannot set capacity below active bookings on %s: new bookings arrived while saving. Reload and try again."
+msgstr "%s তারিখে ধারণক্ষমতা চালু বুকিংয়ের চেয়ে কম করা যাবে না: সংরক্ষণের সময় নতুন বুকিং এসেছে। পেজ রিলোড করে আবার চেষ্টা করুন।"
+
+#: app/Services/PaymentService.php
+msgid "Too many attempts. Please wait a few minutes before trying again."
+msgstr "অনেকবার চেষ্টা করা হয়েছে। কয়েক মিনিট পরে আবার চেষ্টা করুন।"
+
+#: app/Services/PricingService.php
+msgid "Please select a check-out date after the check-in date, within 365 days."
+msgstr "চেক-ইনের পরের ৩৬৫ দিনের মধ্যে একটি চেক-আউটের তারিখ বেছে নিন।"
+
+#: app/Services/ReportingService.php
+#, php-format
+msgid "Accounting CSV exported for %1$s to %2$s."
+msgstr "%1$s থেকে %2$s পর্যন্ত হিসাবের CSV এক্সপোর্ট হয়েছে।"
+
+#: app/Support/Labels.php
+msgid "Partially Paid"
+msgstr "আংশিক পরিশোধিত"
+
+#: app/Support/Labels.php
+msgid "Offline"
+msgstr "অফলাইন"
+
+#: app/Support/Labels.php
+msgid "Cash"
+msgstr "নগদ"
+
+#: app/Support/Labels.php
+msgid "Added by staff"
+msgstr "কর্মী যোগ করেছেন"
+
+#: app/Support/Labels.php
+msgid "Online Payment"
+msgstr "অনলাইন পেমেন্ট"
+
+#: app/Support/Privacy.php
+msgid "Booked Item"
+msgstr "বুক করা আইটেম"
+
+#: app/Support/Privacy.php
+#, php-format
+msgid "%1$s (%2$s) — adults: %3$d, children: %4$d, infants: %5$d"
+msgstr "%1$s (%2$s) — প্রাপ্তবয়স্ক: %3$d, শিশু: %4$d, নবজাতক: %5$d"
+
+#: templates/booking-panel.php
+msgid "Tour date"
+msgstr "ট্যুরের তারিখ"
+
+#: templates/booking-panel.php
+msgid "Check-in date"
+msgstr "চেক-ইনের তারিখ"
+
+#: templates/booking-panel.php
+msgid "Check-out date"
+msgstr "চেক-আউটের তারিখ"
+
+#: templates/booking-panel.php
+msgid "Fewer rooms"
+msgstr "রুম কমান"
+
+#: templates/booking-panel.php
+msgid "More rooms"
+msgstr "রুম বাড়ান"
+
+#: templates/booking-panel.php
+msgid "Fewer adults"
+msgstr "প্রাপ্তবয়স্ক কমান"
+
+#: templates/booking-panel.php
+msgid "More adults"
+msgstr "প্রাপ্তবয়স্ক বাড়ান"
+
+#: templates/booking-panel.php
+msgid "Fewer children"
+msgstr "শিশু কমান"
+
+#: templates/booking-panel.php
+msgid "More children"
+msgstr "শিশু বাড়ান"
+
+#: templates/booking-panel.php
+msgid "Fewer infants"
+msgstr "নবজাতক কমান"
+
+#: templates/booking-panel.php
+msgid "More infants"
+msgstr "নবজাতক বাড়ান"
+
+#: templates/my-bookings.php
+msgid "Qty:"
+msgstr "পরিমাণ:"
+
+#: templates/thank-you.php
+msgid "Reference submitted successfully!"
+msgstr "রেফারেন্স জমা হয়েছে!"
+
+#: templates/thank-you.php
+msgid "Submission failed. Please try again."
+msgstr "জমা দেওয়া যায়নি। আবার চেষ্টা করুন।"

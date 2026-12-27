@@ -7280,3 +7280,752 @@ msgstr ""
 #: views/admin/metaboxes/tour-metabox.php:288
 msgid "Add FAQ Question"
 msgstr ""
+
+#: app/Providers/AdminServiceProvider.php
+msgid "Activity Log"
+msgstr ""
+
+#: app/Admin/ActivityLogPage.php
+msgid "Who changed what and when: booking status, payments, notes, settings, exports and inquiries. Entries by customers or automatic jobs show no user."
+msgstr ""
+
+#: app/Admin/ActivityLogPage.php
+#, php-format
+msgid "Entries not tied to a booking are kept for %d days."
+msgstr ""
+
+#: app/Admin/ActivityLogPage.php
+msgid "All actions"
+msgstr ""
+
+#: app/Admin/ActivityLogPage.php
+msgid "User"
+msgstr ""
+
+#: app/Admin/ActivityLogPage.php
+msgid "Everyone"
+msgstr ""
+
+#: app/Admin/ActivityLogPage.php
+msgid "Booking code"
+msgstr ""
+
+#: app/Admin/ActivityLogPage.php
+msgid "To"
+msgstr ""
+
+#: app/Admin/ActivityLogPage.php
+msgid "Staff actions only"
+msgstr ""
+
+#: app/Admin/ActivityLogPage.php
+msgid "When"
+msgstr ""
+
+#: app/Admin/ActivityLogPage.php
+msgid "Booking"
+msgstr ""
+
+#: app/Admin/ActivityLogPage.php
+msgid "No activity matches these filters."
+msgstr ""
+
+#: app/Admin/ActivityLogPage.php
+#, php-format
+msgid "#%d (removed)"
+msgstr ""
+
+#: app/Admin/ActivityLogPage.php
+msgid "Customer / system"
+msgstr ""
+
+#: app/Admin/ActivityLogPage.php
+#, php-format
+msgid "User #%d (deleted)"
+msgstr ""
+
+#: app/Admin/BookingsTable.php
+#, php-format
+msgid "Total Price (%s)"
+msgstr ""
+
+#: app/Admin/BookingsTable.php
+msgid "Automatic"
+msgstr ""
+
+#: app/Admin/DocumentationPage.php
+msgid "9. Accessibility Statement"
+msgstr ""
+
+#: app/Admin/DocumentationPage.php
+msgid "If you use Elementor, simply open the Elementor editor and search for \"Readscope Booking\" in the widget panel. You will find:"
+msgstr ""
+
+#: app/Admin/DocumentationPage.php
+msgid "In the WordPress standard block editor, click (+) and search for \"Readscope Booking\" blocks:"
+msgstr ""
+
+#: app/Admin/DocumentationPage.php
+msgid "Accessibility Statement"
+msgstr ""
+
+#: app/Admin/DocumentationPage.php
+msgid "The booking pages this plugin adds to your site (search bar, tour and hotel listings, booking panel, inquiry form, thank-you page, booking lookup and My Bookings) aim to meet WCAG 2.2 level AA, the standard behind the European Accessibility Act (EN 301 549)."
+msgstr ""
+
+#: app/Admin/DocumentationPage.php
+msgid "What the plugin does"
+msgstr ""
+
+#: app/Admin/DocumentationPage.php
+msgid "Everything works with a keyboard: date calendars (arrow keys, Home/End), guest counters, dialogs (focus stays inside, Esc closes, focus returns) and the whole booking form."
+msgstr ""
+
+#: app/Admin/DocumentationPage.php
+msgid "Every form field and button has a name screen readers announce; price totals and calendar choices are announced when they change."
+msgstr ""
+
+#: app/Admin/DocumentationPage.php
+msgid "Text contrast is at least 4.5:1. If your brand colour is too light for white button text, the plugin darkens it just enough (developers can turn this off with the readscope/enforce_color_contrast filter)."
+msgstr ""
+
+#: app/Admin/DocumentationPage.php
+msgid "A visible focus ring, animations off for visitors who ask for reduced motion, and buttons at least 24 by 24 pixels."
+msgstr ""
+
+#: app/Admin/DocumentationPage.php
+msgid "How it is checked"
+msgstr ""
+
+#: app/Admin/DocumentationPage.php
+msgid "Every code change runs automated browser tests: axe-core checks the tour, hotel, listing, lookup pages and the open booking panel against WCAG 2.2 AA, and keyboard-only tests complete a booking and use the dialogs. A release cannot ship while one of these fails."
+msgstr ""
+
+#: app/Admin/DocumentationPage.php
+msgid "Known limitations"
+msgstr ""
+
+#: app/Admin/DocumentationPage.php
+msgid "The admin screens (Readscope menu in the dashboard) have not had a full accessibility review yet."
+msgstr ""
+
+#: app/Admin/DocumentationPage.php
+msgid "Your theme, other plugins and the content you enter (images, descriptions, maps, videos) are outside the plugin and need their own checks."
+msgstr ""
+
+#: app/Admin/DocumentationPage.php
+msgid "What you should do as the site owner"
+msgstr ""
+
+#: app/Admin/DocumentationPage.php
+msgid "Add alternative text to tour and hotel images in the Media Library."
+msgstr ""
+
+#: app/Admin/DocumentationPage.php
+msgid "Use an accessible theme and keep headings in order in your own page content."
+msgstr ""
+
+#: app/Admin/DocumentationPage.php
+msgid "Publish your own accessibility statement for the whole site, with a way for visitors to report problems. You may refer to this statement for the booking features."
+msgstr ""
+
+#: app/Admin/DocumentationPage.php
+msgid "Report a problem"
+msgstr ""
+
+#: app/Admin/DocumentationPage.php
+msgid "Found a barrier in the booking pages? Please tell us on the plugin support forum or in the GitHub issue tracker, with the page and the assistive technology or browser you used. Accessibility bugs are treated like functional bugs."
+msgstr ""
+
+#: app/Admin/DocumentationPage.php
+msgid "Support forum"
+msgstr ""
+
+#: app/Admin/DocumentationPage.php
+msgid "GitHub issues"
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Copied!"
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Copy this shortcode manually:"
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Are you sure you want to import sample tours, hotels, and rooms data? This will add starter packages."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Importing Starter Packages..."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Imported Successfully!"
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Sample data imported successfully!"
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "An error occurred while importing sample data."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+#, php-format
+msgid "Change status of booking #%1$s to \"%2$s\"?"
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Could not update status."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Network error while updating booking status."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+#, php-format
+msgid "Revoke all voucher and calendar links already shared for booking #%s?"
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Request finished."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Network error while revoking links."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Creating Booking..."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Booking created successfully!"
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Error creating manual booking."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Network error creating booking."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Error updating inquiry."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Are you sure you want to permanently delete this inquiry?"
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Error deleting inquiry."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Please enter an email address."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Sending..."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Test email sent!"
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Failed to send."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Network error while sending test email."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Please enter a Webhook Target URL first."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Testing..."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Webhook test successful!"
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Webhook ping failed."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Network error while contacting test endpoint."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+#, php-format
+msgid "Booking #%s"
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Loading activity logs..."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Failed to load logs."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Adding..."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Error recording note."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Network error while adding note."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Calculating..."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Dry-Run Scan Results:"
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+#, php-format
+msgid "%1$s completed or cancelled booking(s) can be anonymized, and %2$s inquiries can be deleted."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Failed to calculate retention counts."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Network error during dry-run scan."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Payment updated successfully!"
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Failed to update payment."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Failed to load availability calendar."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Error loading calendar."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Network error while loading availability."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Network connection error."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Availability updated successfully!"
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Network request failed."
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+#, php-format
+msgid "%1$s of %2$s available, price %3$s"
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Capacity:"
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Booked:"
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "e.g. City Tour & Sunset Cruise"
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "Breakfast, Lunch"
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "e.g. Hotel Pickup and Drop-off"
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "e.g. Personal Expenses & Tips"
+msgstr ""
+
+#: app/Admin/ScriptTexts.php
+msgid "e.g. Is lunch provided?"
+msgstr ""
+
+#: app/Admin/SettingsPage.php
+msgid "e.g. secret_readscope_xxxx"
+msgstr ""
+
+#: app/Admin/SettingsPage.php
+msgid "Anonymize Bookings After"
+msgstr ""
+
+#: app/Admin/SettingsPage.php
+msgid "days after the trip ends (last check-out, or check-in for tours). Set to 0 to disable automated anonymization."
+msgstr ""
+
+#: app/Admin/SettingsPage.php
+msgid "Replaces customer name, email, phone, billing address, notes, payment references, and IP with anonymized values, scrubs them from the booking log, revokes voucher links, and keeps revenue totals intact."
+msgstr ""
+
+#: app/Admin/SettingsPage.php
+msgid "Anonymize Bookings With Status"
+msgstr ""
+
+#: app/Admin/SettingsPage.php
+msgid "On hold"
+msgstr ""
+
+#: app/Admin/SettingsPage.php
+msgid "Only bookings in these statuses are anonymized. None ticked = Completed and Cancelled."
+msgstr ""
+
+#: app/Admin/SettingsPage.php
+msgid "Keep Activity Log Entries"
+msgstr ""
+
+#: app/Admin/SettingsPage.php
+msgid "days"
+msgstr ""
+
+#: app/Admin/SettingsPage.php
+msgid "Applies to Activity Log entries not tied to a booking (settings changes, exports, inquiries). A booking's own timeline stays with the booking. Set to 0 to keep them."
+msgstr ""
+
+#: app/Admin/SettingsPage.php
+msgid "My Bookings: Guest Bookings"
+msgstr ""
+
+#: app/Admin/SettingsPage.php
+msgid "Show bookings made as a guest to the account with the same email address"
+msgstr ""
+
+#: app/Admin/SettingsPage.php
+msgid "Turn this off if visitors can create an account without confirming their email address (for example a registration form that sets the password directly). Otherwise someone could register with another person's email and see or cancel their bookings. WordPress's own registration confirms the address, so it is safe to keep on."
+msgstr ""
+
+#: app/Admin/SetupWizard.php
+msgid "Your settings could not be saved. Please try again."
+msgstr ""
+
+#: app/Admin/SetupWizard.php
+msgid "The pages could not be created. Please try again, or skip this step."
+msgstr ""
+
+#: app/Admin/SetupWizard.php
+msgid "The sample data could not be imported. Please try again, or skip this step."
+msgstr ""
+
+#: templates/thank-you.php
+msgid "Connection problem. Please try again."
+msgstr ""
+
+#: app/Admin/SetupWizard.php
+msgid "Please enter your business name and a valid email address."
+msgstr ""
+
+#: app/Admin/SetupWizard.php
+msgid "Tours & Trips"
+msgstr ""
+
+#: app/Admin/SetupWizard.php
+msgid "Hotels & Accommodations"
+msgstr ""
+
+#: app/Admin/SetupWizard.php
+msgid "Search Trips & Stays"
+msgstr ""
+
+#: app/Admin/SetupWizard.php
+msgid "My Wishlist"
+msgstr ""
+
+#: app/Admin/SetupWizard.php
+msgid "Booking Confirmation"
+msgstr ""
+
+#: app/Admin/SetupWizard.php
+msgid "My Bookings"
+msgstr ""
+
+#: app/Blocks/BlockManager.php
+msgid "Number of items"
+msgstr ""
+
+#: app/Blocks/BlockManager.php
+msgid "Destination slug (empty for all)"
+msgstr ""
+
+#: app/Blocks/BlockManager.php
+msgid "Activity slug (empty for all)"
+msgstr ""
+
+#: app/Blocks/BlockManager.php
+msgid "Show"
+msgstr ""
+
+#: app/Blocks/BlockManager.php
+msgid "Tour or room ID (0 for the current page)"
+msgstr ""
+
+#: app/Blocks/BlockManager.php
+msgid "Item type"
+msgstr ""
+
+#: app/Blocks/BlockManager.php
+msgid "Bookings per page"
+msgstr ""
+
+#: app/Blocks/BlockManager.php
+msgid "Show the summary boxes"
+msgstr ""
+
+#: app/Blocks/BlockManager.php
+msgid "Nothing to preview here. The block shows its content on the live page."
+msgstr ""
+
+#: app/Database/Seeder.php
+#, php-format
+msgid "Demo content imported: %1$d tours, %2$d hotels, %3$d rooms."
+msgstr ""
+
+#: app/Providers/DatabaseServiceProvider.php
+msgid "Readscope: your earlier booking data has not finished moving yet."
+msgstr ""
+
+#: app/Providers/DatabaseServiceProvider.php
+msgid "Nothing was deleted. The move is retried automatically; you can also retry it now."
+msgstr ""
+
+#: app/Providers/DatabaseServiceProvider.php
+msgid "Retry now"
+msgstr ""
+
+#: app/Providers/DatabaseServiceProvider.php
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: app/Providers/TemplateServiceProvider.php
+msgid "Saved"
+msgstr ""
+
+#: app/Providers/TemplateServiceProvider.php
+msgid "Choose your travel dates before applying a code."
+msgstr ""
+
+#: app/Providers/TemplateServiceProvider.php
+#, php-format
+msgid "%1$s × %2$s room(s) × %3$s night(s)"
+msgstr ""
+
+#: app/Providers/TemplateServiceProvider.php
+#, php-format
+msgid "%1$s × %2$s guest(s)"
+msgstr ""
+
+#: app/Providers/TemplateServiceProvider.php
+msgid "Sold out or unavailable"
+msgstr ""
+
+#: app/Providers/TemplateServiceProvider.php
+msgid "Booking is not available right now. Please contact us."
+msgstr ""
+
+#: app/Providers/TemplateServiceProvider.php
+msgid "Processing your booking..."
+msgstr ""
+
+#: app/Providers/TemplateServiceProvider.php
+msgid "Your booking has been received."
+msgstr ""
+
+#: app/Providers/TemplateServiceProvider.php
+msgid "Please check your details and try again."
+msgstr ""
+
+#: app/Providers/TemplateServiceProvider.php
+msgid "Sending your inquiry..."
+msgstr ""
+
+#: app/Providers/TemplateServiceProvider.php
+msgid "Inquiry sent successfully!"
+msgstr ""
+
+#: app/Providers/TemplateServiceProvider.php
+msgid "Your inquiry could not be sent. Please try again."
+msgstr ""
+
+#: app/Providers/TemplateServiceProvider.php
+msgid "Previous"
+msgstr ""
+
+#: app/Providers/TemplateServiceProvider.php
+msgid "Next"
+msgstr ""
+
+#: app/Services/AuditTrail.php
+msgid "changed"
+msgstr ""
+
+#: app/Services/BookingService.php
+msgid "Cannot reactivate booking. The trip date has already passed."
+msgstr ""
+
+#: app/Services/EmailService.php
+#, php-format
+msgid "Email [%1$s] sent successfully (attempt %2$d)."
+msgstr ""
+
+#: app/Services/EmailService.php
+#, php-format
+msgid "Email [%1$s] failed to send (attempt %2$d). Reason: %3$s"
+msgstr ""
+
+#: app/Services/ExportService.php
+#, php-format
+msgid "Booking CSV exported (%1$s). Filters: %2$s"
+msgstr ""
+
+#: app/Services/InquiryService.php
+#, php-format
+msgid "Inquiry #%1$d marked as %2$s."
+msgstr ""
+
+#: app/Services/InquiryService.php
+#, php-format
+msgid "Inquiry #%d deleted."
+msgstr ""
+
+#: app/Services/InventoryService.php
+#, php-format
+msgid "Cannot set capacity below active bookings on %s: new bookings arrived while saving. Reload and try again."
+msgstr ""
+
+#: app/Services/PaymentService.php
+msgid "Too many attempts. Please wait a few minutes before trying again."
+msgstr ""
+
+#: app/Services/PricingService.php
+msgid "Please select a check-out date after the check-in date, within 365 days."
+msgstr ""
+
+#: app/Services/ReportingService.php
+#, php-format
+msgid "Accounting CSV exported for %1$s to %2$s."
+msgstr ""
+
+#: app/Support/Labels.php
+msgid "Partially Paid"
+msgstr ""
+
+#: app/Support/Labels.php
+msgid "Offline"
+msgstr ""
+
+#: app/Support/Labels.php
+msgid "Cash"
+msgstr ""
+
+#: app/Support/Labels.php
+msgid "Added by staff"
+msgstr ""
+
+#: app/Support/Labels.php
+msgid "Online Payment"
+msgstr ""
+
+#: app/Support/Privacy.php
+msgid "Booked Item"
+msgstr ""
+
+#: app/Support/Privacy.php
+#, php-format
+msgid "%1$s (%2$s) — adults: %3$d, children: %4$d, infants: %5$d"
+msgstr ""
+
+#: templates/booking-panel.php
+msgid "Tour date"
+msgstr ""
+
+#: templates/booking-panel.php
+msgid "Check-in date"
+msgstr ""
+
+#: templates/booking-panel.php
+msgid "Check-out date"
+msgstr ""
+
+#: templates/booking-panel.php
+msgid "Fewer rooms"
+msgstr ""
+
+#: templates/booking-panel.php
+msgid "More rooms"
+msgstr ""
+
+#: templates/booking-panel.php
+msgid "Fewer adults"
+msgstr ""
+
+#: templates/booking-panel.php
+msgid "More adults"
+msgstr ""
+
+#: templates/booking-panel.php
+msgid "Fewer children"
+msgstr ""
+
+#: templates/booking-panel.php
+msgid "More children"
+msgstr ""
+
+#: templates/booking-panel.php
+msgid "Fewer infants"
+msgstr ""
+
+#: templates/booking-panel.php
+msgid "More infants"
+msgstr ""
+
+#: templates/my-bookings.php
+msgid "Qty:"
+msgstr ""
+
+#: templates/thank-you.php
+msgid "Reference submitted successfully!"
+msgstr ""
+
+#: templates/thank-you.php
+msgid "Submission failed. Please try again."
+msgstr ""
+
+#: the-readscope-tour-and-accommodation-booking.php
+#, php-format
+msgid "The Readscope Tour and Accommodation Booking requires PHP version %1$s or greater. You are running version %2$s. Please upgrade your PHP version."
+msgstr ""
