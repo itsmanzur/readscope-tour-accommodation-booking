@@ -223,6 +223,198 @@
     display: block;
 }
 
+/* Photo gallery: tiles beside the cover on wide screens, a swipe strip on phones and tablets */
+.readscope-gallery {
+    position: relative;
+}
+
+.readscope-gallery-item {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #f1f5f9;
+    cursor: zoom-in;
+    overflow: hidden;
+}
+
+.readscope-gallery-item[hidden] {
+    display: none;
+}
+
+.readscope-gallery-item:focus-visible {
+    outline: 3px solid var(--trv-primary);
+    outline-offset: -3px;
+}
+
+.readscope-gallery-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.readscope-gallery-count {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.78);
+    color: #fff;
+    font-size: var(--trv-text-sm);
+    font-weight: var(--trv-weight-semibold);
+    line-height: 1.4;
+    pointer-events: none;
+}
+
+.readscope-gallery-count .dashicons {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+}
+
+@media (min-width: 901px) {
+    .readscope-gallery--2,
+    .readscope-gallery--3,
+    .readscope-gallery--5 {
+        display: grid;
+        gap: 8px;
+        height: 420px;
+        grid-template-columns: 2fr 1fr;
+        grid-template-rows: minmax(0, 1fr);
+    }
+
+    .readscope-gallery--3,
+    .readscope-gallery--5 {
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+    }
+
+    .readscope-gallery--5 {
+        grid-template-columns: 2fr 1fr 1fr;
+    }
+
+    .readscope-gallery--3 .readscope-gallery-item:first-child,
+    .readscope-gallery--5 .readscope-gallery-item:first-child {
+        grid-row: span 2;
+    }
+
+    .readscope-gallery .readscope-gallery-item.is-extra {
+        display: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .readscope-gallery--2,
+    .readscope-gallery--3,
+    .readscope-gallery--5 {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        height: 300px;
+        border-radius: 0;
+    }
+
+    .readscope-gallery--2 .readscope-gallery-item,
+    .readscope-gallery--3 .readscope-gallery-item,
+    .readscope-gallery--5 .readscope-gallery-item {
+        flex: 0 0 88%;
+        scroll-snap-align: start;
+        border-radius: var(--trv-radius);
+    }
+
+    .readscope-gallery:not(.readscope-gallery--1) .readscope-hero-img {
+        height: 100%;
+    }
+
+    /* Beside a scrolling strip the badge would scroll away; the next photo peeking in says the same. */
+    .readscope-gallery > .readscope-gallery-count {
+        display: none;
+    }
+}
+
+/* Booking bar at the bottom of phones and tablets, where the booking panel is far down the page */
+.readscope-book-bar {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .readscope-book-bar {
+        position: fixed;
+        inset: auto 0 0;
+        z-index: 900;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+        background: #fff;
+        border-top: 1px solid var(--trv-border);
+        box-shadow: 0 -6px 20px rgb(15 23 42 / 0.1);
+        transition: transform 0.2s ease, visibility 0.2s;
+    }
+
+    .readscope-book-bar.is-hidden {
+        transform: translateY(110%);
+        visibility: hidden;
+    }
+
+    .readscope-book-bar__price {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0 5px;
+        min-width: 0;
+        color: var(--trv-text-muted);
+        font-size: var(--trv-text-xs);
+        line-height: var(--trv-leading-tight);
+    }
+
+    .readscope-book-bar__price span:first-child {
+        flex-basis: 100%;
+    }
+
+    .readscope-book-bar__price strong {
+        color: var(--trv-text-main);
+        font-size: var(--trv-text-xl);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .readscope-book-bar .readscope-btn {
+        flex: 1 0 auto;
+        width: auto;
+        max-width: 260px;
+        margin-left: auto;
+        padding: 12px 22px;
+        text-align: center;
+        text-decoration: none;
+    }
+
+    /* Room for the bar below the last section. */
+    .readscope-single-wrapper {
+        padding-bottom: 84px;
+    }
+
+    .readscope-booking-panel,
+    #readscope-rooms {
+        scroll-margin-top: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .readscope-book-bar {
+        transition: none;
+    }
+}
+
 /* Block Sections */
 .readscope-block-section {
     background: #fff;
@@ -1105,10 +1297,15 @@
     cursor: pointer;
 }
 
-.readscope-search-native {
+/* As specific as this because the field styles would make it full width, and phones would then scroll sideways. */
+.readscope-search-date:not(.is-native) .readscope-search-native {
     position: absolute;
+    left: 0;
     width: 1px;
+    min-width: 0;
     height: 1px;
+    padding: 0;
+    border: 0;
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
 }
@@ -1903,6 +2100,8 @@
 .readscope-lightbox-overlay.is-active {
     opacity: 1;
     visibility: visible;
+    /* Visible at once, so the close button can take the focus. */
+    transition: opacity 0.25s ease;
 }
 
 .readscope-lightbox-container {
@@ -2034,7 +2233,9 @@
     background: #fff;
 }
 
+
 .room-thumb-col {
+    position: relative;
     aspect-ratio: 4 / 3;
     border-radius: calc(var(--trv-radius) - 2px);
     overflow: hidden;

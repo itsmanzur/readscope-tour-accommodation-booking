@@ -100,7 +100,7 @@ $readscopeLookupToken = !empty($readscopeNonce) ? $readscopeNonce : wp_create_no
                 <div class="readscope-result-footer">
                     <div class="readscope-result-total">
                         <span><?php esc_html_e('Total Amount:', 'the-readscope-tour-and-accommodation-booking'); ?></span>
-                        <strong id="resTotalAmount">$0.00</strong>
+                        <strong id="resTotalAmount"><?php echo esc_html(\Readscope\Support\Money::format(0)); ?></strong>
                     </div>
                     <div class="readscope-result-actions" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
                         <a href="#" id="resVoucherBtn" target="_blank" rel="noopener" class="readscope-btn readscope-btn-success">

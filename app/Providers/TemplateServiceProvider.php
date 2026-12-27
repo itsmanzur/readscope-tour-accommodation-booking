@@ -717,6 +717,7 @@ class TemplateServiceProvider extends ServiceProvider
                 'inquiryFailed' => __('Your inquiry could not be sent. Please try again.', 'the-readscope-tour-and-accommodation-booking'),
                 'close' => __('Close', 'the-readscope-tour-and-accommodation-booking'),
                 'previous' => __('Previous', 'the-readscope-tour-and-accommodation-booking'),
+                'photos' => __('Photos', 'the-readscope-tour-and-accommodation-booking'),
                 'next' => __('Next', 'the-readscope-tour-and-accommodation-booking'),
             ],
             'calendar'        => [

@@ -33,7 +33,8 @@ $readscopeComments      = get_comments([
         <?php endif; ?>
     </h2>
 
-    <!-- Rating Summary Header -->
+    <!-- Rating Summary Header: a new tour has nothing to sum up, and an empty score reads as a bad one. -->
+    <?php if ($readscopeBreakdown['total'] > 0) : ?>
     <div class="readscope-rating-overview">
         <div class="rating-score-box">
             <span class="score-number"><?php echo esc_html(number_format($readscopeBreakdown['average'], 1)); ?></span>
@@ -73,6 +74,7 @@ $readscopeComments      = get_comments([
             <?php endfor; ?>
         </div>
     </div>
+    <?php endif; ?>
 
     <!-- Reviews List -->
     <div class="readscope-reviews-list">

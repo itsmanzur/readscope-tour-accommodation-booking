@@ -630,15 +630,15 @@ class BookingsTable
                             </div>
                             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
                                 <span><?php esc_html_e('Total Amount:', 'the-readscope-tour-and-accommodation-booking'); ?></span>
-                                <strong id="payment-modal-total">$0.00</strong>
+                                <strong id="payment-modal-total"><?php echo esc_html(\Readscope\Support\Money::format(0)); ?></strong>
                             </div>
                             <div style="display: flex; justify-content: space-between; color: #15803d; margin-bottom: 4px;">
                                 <span><?php esc_html_e('Already Paid:', 'the-readscope-tour-and-accommodation-booking'); ?></span>
-                                <strong id="payment-modal-already-paid">$0.00</strong>
+                                <strong id="payment-modal-already-paid"><?php echo esc_html(\Readscope\Support\Money::format(0)); ?></strong>
                             </div>
                             <div style="display: flex; justify-content: space-between; color: #b45309; font-weight: 600;">
                                 <span><?php esc_html_e('Current Due:', 'the-readscope-tour-and-accommodation-booking'); ?></span>
-                                <strong id="payment-modal-due">$0.00</strong>
+                                <strong id="payment-modal-due"><?php echo esc_html(\Readscope\Support\Money::format(0)); ?></strong>
                             </div>
                         </div>
 

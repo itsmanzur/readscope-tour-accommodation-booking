@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Readscope\Providers;
 
 use Readscope\Admin\MetaBoxes\AvailabilityMetaBox;
+use Readscope\Admin\MetaBoxes\GalleryMetaBox;
 use Readscope\Admin\MetaBoxes\HotelMetaBox;
 use Readscope\Admin\MetaBoxes\RoomMetaBox;
 use Readscope\Admin\MetaBoxes\TourMetaBox;
@@ -36,6 +37,7 @@ class MetaBoxServiceProvider extends ServiceProvider
         $this->container->singleton(HotelMetaBox::class, fn () => new HotelMetaBox());
         $this->container->singleton(RoomMetaBox::class, fn () => new RoomMetaBox());
         $this->container->singleton(AvailabilityMetaBox::class, fn () => new AvailabilityMetaBox());
+        $this->container->singleton(GalleryMetaBox::class, fn () => new GalleryMetaBox());
     }
 
     public function boot(): void
@@ -49,6 +51,7 @@ class MetaBoxServiceProvider extends ServiceProvider
         $this->container->get(HotelMetaBox::class);
         $this->container->get(RoomMetaBox::class);
         $this->container->get(AvailabilityMetaBox::class);
+        $this->container->get(GalleryMetaBox::class);
 
         // Assets
         $this->addAction('admin_enqueue_scripts', [$this, 'enqueueMetaBoxAssets']);
@@ -99,6 +102,22 @@ class MetaBoxServiceProvider extends ServiceProvider
             READSCOPE_VERSION,
             true
         );
+
+        wp_enqueue_media();
+        wp_enqueue_script(
+            'readscope-admin-gallery',
+            READSCOPE_PLUGIN_URL . 'assets/js/admin-gallery.js',
+            ['jquery-ui-sortable'],
+            READSCOPE_VERSION,
+            true
+        );
+        wp_localize_script('readscope-admin-gallery', 'readscopeGalleryTexts', [
+            'title'   => __('Choose photos', 'the-readscope-tour-and-accommodation-booking'),
+            'use'     => __('Add to gallery', 'the-readscope-tour-and-accommodation-booking'),
+            'earlier' => __('Move earlier', 'the-readscope-tour-and-accommodation-booking'),
+            'later'   => __('Move later', 'the-readscope-tour-and-accommodation-booking'),
+            'remove'  => __('Remove photo', 'the-readscope-tour-and-accommodation-booking'),
+        ]);
 
         wp_localize_script('readscope-admin-metabox', 'readscopeAvailabilityConfig', [
             'ajaxUrl'          => admin_url('admin-ajax.php'),

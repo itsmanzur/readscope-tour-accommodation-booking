@@ -24,6 +24,8 @@
 if (!defined('ABSPATH')) {
     exit;
 }
+
+$readscopeCurrencySymbol = trim((string) apply_filters('readscope/currency_symbol', (string) \Readscope\Config\Config::get('currency_symbol', '$')));
 ?>
 
 <div class="readscope-metabox-wrapper">
@@ -54,13 +56,19 @@ if (!defined('ABSPATH')) {
             <div class="readscope-row">
                 <div class="readscope-col">
                     <div class="readscope-form-group">
-                        <label for="_readscope_base_price"><?php esc_html_e('Base Price ($)', 'the-readscope-tour-and-accommodation-booking'); ?></label>
+                        <label for="_readscope_base_price"><?php
+                        /* translators: %s: currency symbol */
+                        echo esc_html(sprintf(__('Base Price (%s)', 'the-readscope-tour-and-accommodation-booking'), $readscopeCurrencySymbol));
+                        ?></label>
                         <input type="number" step="0.01" min="0" name="_readscope_base_price" id="_readscope_base_price" value="<?php echo esc_attr($basePrice); ?>" placeholder="199.00">
                     </div>
                 </div>
                 <div class="readscope-col">
                     <div class="readscope-form-group">
-                        <label for="_readscope_sale_price"><?php esc_html_e('Sale / Offer Price ($)', 'the-readscope-tour-and-accommodation-booking'); ?></label>
+                        <label for="_readscope_sale_price"><?php
+                        /* translators: %s: currency symbol */
+                        echo esc_html(sprintf(__('Sale / Offer Price (%s)', 'the-readscope-tour-and-accommodation-booking'), $readscopeCurrencySymbol));
+                        ?></label>
                         <input type="number" step="0.01" min="0" name="_readscope_sale_price" id="_readscope_sale_price" value="<?php echo esc_attr($salePrice); ?>" placeholder="149.00">
                     </div>
                 </div>
@@ -119,7 +127,10 @@ if (!defined('ABSPATH')) {
                 </div>
                 <div class="readscope-col">
                     <div class="readscope-form-group">
-                        <label for="_readscope_child_price_value"><?php esc_html_e('Child Value (% or Fixed $)', 'the-readscope-tour-and-accommodation-booking'); ?></label>
+                        <label for="_readscope_child_price_value"><?php
+                        /* translators: %s: currency symbol */
+                        echo esc_html(sprintf(__('Child Value (%% or fixed %s)', 'the-readscope-tour-and-accommodation-booking'), $readscopeCurrencySymbol));
+                        ?></label>
                         <input type="number" step="0.01" min="0" name="_readscope_child_price_value" id="_readscope_child_price_value" value="<?php echo esc_attr($childPriceValue); ?>" placeholder="e.g. 50 (for 50%) or 35.00">
                     </div>
                 </div>

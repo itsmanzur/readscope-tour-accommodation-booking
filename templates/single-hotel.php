@@ -63,12 +63,13 @@ $readscopeSymbol  = (string) apply_filters('readscope/currency_symbol', (string)
             </div>
         </header>
 
-        <!-- Featured Banner -->
-        <?php if (has_post_thumbnail()) : ?>
-            <div class="readscope-featured-banner">
-                <?php the_post_thumbnail('large', \Readscope\Support\Images::coverAttributes(\Readscope\Support\Images::HOTEL_COVER_SIZES, $readscopeHotelId)); ?>
-            </div>
-        <?php endif; ?>
+        <!-- Cover Photo & Gallery -->
+        <?php
+        readscope_get_template('gallery.php', [
+            'readscopePostId'     => $readscopeHotelId,
+            'readscopeCoverSizes' => \Readscope\Support\Images::HOTEL_COVER_SIZES,
+        ]);
+        ?>
 
         <!-- Amenities -->
         <?php 
@@ -94,17 +95,34 @@ $readscopeSymbol  = (string) apply_filters('readscope/currency_symbol', (string)
         </div>
 
         <!-- Available Rooms Section -->
-        <div class="readscope-block-section">
+        <div class="readscope-block-section" id="readscope-rooms">
             <h2 class="section-heading"><?php esc_html_e('Available Room Types & Rates', 'the-readscope-tour-and-accommodation-booking'); ?></h2>
 
             <?php if (!empty($readscopeRooms)) : ?>
                 <div class="readscope-rooms-list">
                     <?php foreach ($readscopeRooms as $readscopeRoom) : ?>
                         <div class="readscope-room-card" id="room-<?php echo esc_attr((string)$readscopeRoom->getId()); ?>">
-                            <div class="room-thumb-col">
-                                <?php $readscopeRoomImage = $readscopeRoom->getThumbnailImage('readscope-card', ['sizes' => \Readscope\Support\Images::ROOM_SIZES]); ?>
-                                <?php if ($readscopeRoomImage !== '') : ?>
-                                    <?php echo $readscopeRoomImage; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- <img> built and escaped by WordPress. ?>
+                            <div class="room-thumb-col" data-readscope-gallery>
+                                <?php $readscopeRoomPhotos = \Readscope\Support\Gallery::photos($readscopeRoom->getId()); ?>
+                                <?php if ($readscopeRoomPhotos !== []) : ?>
+                                    <?php foreach ($readscopeRoomPhotos as $readscopeIndex => $readscopePhotoId) : ?>
+                                        <button type="button" class="readscope-gallery-item" <?php echo $readscopeIndex > 0 ? 'hidden' : ''; ?> aria-label="<?php
+                                        /* translators: %s: room name */
+                                        echo esc_attr(sprintf(__('Open photos of %s', 'the-readscope-tour-and-accommodation-booking'), $readscopeRoom->getTitle()));
+                                        ?>">
+                                            <?php
+                                            echo wp_get_attachment_image($readscopePhotoId, 'readscope-card', false, [
+                                                'alt'           => $readscopeRoom->getTitle(),
+                                                'sizes'         => \Readscope\Support\Images::ROOM_SIZES,
+                                                'loading'       => 'lazy',
+                                                'data-full-src' => (string) wp_get_attachment_image_url($readscopePhotoId, 'full'),
+                                            ]);
+                                            ?>
+                                        </button>
+                                    <?php endforeach; ?>
+                                    <?php if (count($readscopeRoomPhotos) > 1) : ?>
+                                        <span class="readscope-gallery-count" aria-hidden="true"><span class="dashicons dashicons-format-gallery"></span> <?php echo esc_html(number_format_i18n(count($readscopeRoomPhotos))); ?></span>
+                                    <?php endif; ?>
                                 <?php else : ?>
                                     <div class="readscope-placeholder-img"><span class="dashicons dashicons-admin-home"></span></div>
                                 <?php endif; ?>
@@ -166,6 +184,16 @@ $readscopeSymbol  = (string) apply_filters('readscope/currency_symbol', (string)
         readscope_get_template('reviews-section.php', ['readscopePostId' => $readscopeHotelId]); 
         ?>
         <?php readscope_related_place(); ?>
+        <?php if (!empty($readscopeRooms)) : ?>
+            <?php
+            readscope_get_template('mobile-book-bar.php', [
+                'readscopeTarget' => 'readscope-rooms',
+                'readscopePrice'  => $readscopeHotel->getMinPrice(),
+                'readscopeUnit'   => __('/ night', 'the-readscope-tour-and-accommodation-booking'),
+                'readscopeButton' => __('See rooms', 'the-readscope-tour-and-accommodation-booking'),
+            ]);
+            ?>
+        <?php endif; ?>
     </div>
 </div>
 

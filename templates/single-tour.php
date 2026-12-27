@@ -68,12 +68,13 @@ $readscopeTour   = new \Readscope\Models\Tour($readscopeTourId);
         <div class="readscope-layout-grid">
             <!-- Left Column: Tour Details -->
             <div class="readscope-main-content">
-                <!-- Featured Image -->
-                <?php if (has_post_thumbnail()) : ?>
-                    <div class="readscope-featured-banner">
-                        <?php the_post_thumbnail('large', \Readscope\Support\Images::coverAttributes(\Readscope\Support\Images::TOUR_COVER_SIZES, $readscopeTourId)); ?>
-                    </div>
-                <?php endif; ?>
+                <!-- Cover Photo & Gallery -->
+                <?php
+                readscope_get_template('gallery.php', [
+                    'readscopePostId'     => $readscopeTourId,
+                    'readscopeCoverSizes' => \Readscope\Support\Images::TOUR_COVER_SIZES,
+                ]);
+                ?>
 
                 <!-- Tour Overview -->
                 <div class="readscope-block-section">
@@ -199,6 +200,14 @@ $readscopeTour   = new \Readscope\Models\Tour($readscopeTourId);
             </div>
         </div>
         <?php readscope_related_place(); ?>
+        <?php
+        readscope_get_template('mobile-book-bar.php', [
+            'readscopeTarget' => 'readscope-booking-panel-' . $readscopeTourId,
+            'readscopePrice'  => $readscopeTour->getActivePrice(),
+            'readscopeUnit'   => __('/ person', 'the-readscope-tour-and-accommodation-booking'),
+            'readscopeButton' => __('Book now', 'the-readscope-tour-and-accommodation-booking'),
+        ]);
+        ?>
     </div>
 </div>
 

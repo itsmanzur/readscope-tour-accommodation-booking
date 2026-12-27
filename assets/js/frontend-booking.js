@@ -342,6 +342,21 @@ document.addEventListener('DOMContentLoaded', function () {
         if (target) target.focus();
     });
 
+    // Booking bar on phones and tablets: out of the way while the panel or room list it leads to is on screen.
+    document.querySelectorAll('.readscope-book-bar').forEach(function (bar) {
+        const target = document.getElementById(bar.dataset.target);
+        if (!target) {
+            // A theme's own copy of the page template without that part.
+            bar.remove();
+            return;
+        }
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+                bar.classList.toggle('is-hidden', entries[entries.length - 1].isIntersecting);
+            }, { rootMargin: '0px 0px -80px' }).observe(target);
+        }
+    });
+
     // Safety net: markup that arrived without its module (a theme's own copy of a template, a popup builder).
     setTimeout(loadMissingModules, 0);
 

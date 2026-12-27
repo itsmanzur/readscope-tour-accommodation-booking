@@ -22,12 +22,16 @@
 
         let currentIndex = 0;
         let activeImagesList = [];
+        let openedFrom = null;
 
         let overlay = document.getElementById('readscope-lightbox-overlay');
         if (!overlay) {
             overlay = document.createElement('div');
             overlay.id = 'readscope-lightbox-overlay';
             overlay.className = 'readscope-lightbox-overlay';
+            overlay.setAttribute('role', 'dialog');
+            overlay.setAttribute('aria-modal', 'true');
+            overlay.setAttribute('aria-label', window.readscopeFrontend.text('photos', 'Photos'));
             const label = (key, fallback) => {
                 const holder = document.createElement('i');
                 holder.textContent = window.readscopeFrontend.text(key, fallback);
@@ -68,23 +72,34 @@
             nextBtn.style.display = activeImagesList.length > 1 ? 'flex' : 'none';
         }
 
-        function openLightbox(list, index) {
+        function openLightbox(list, index, opener) {
             activeImagesList = list;
+            openedFrom = opener || null;
             showImage(index);
             overlay.classList.add('is-active');
             document.body.style.overflow = 'hidden';
+            closeBtn.focus();
         }
 
         function closeLightbox() {
             overlay.classList.remove('is-active');
             document.body.style.overflow = '';
-            imgEl.src = '';
+            if (openedFrom) openedFrom.focus({ preventScroll: true });
         }
 
         galleryImages.forEach((img) => {
             img.style.cursor = 'zoom-in';
-            img.addEventListener('click', function (e) {
+            // Gallery photos sit in a button, so the keyboard opens them too.
+            const opener = img.closest('.readscope-gallery-item') || img;
+            opener.addEventListener('click', function (e) {
                 e.preventDefault();
+                const gallery = img.closest('[data-readscope-gallery]');
+                if (gallery) {
+                    const photos = Array.from(gallery.querySelectorAll('img'));
+                    openLightbox(photos, photos.indexOf(img), opener);
+                    return;
+                }
+
                 const parentSection = img.closest('.readscope-container') || document;
                 const sectionImgs = Array.from(parentSection.querySelectorAll(
                     '.readscope-hero-img img, .readscope-featured-banner img, .readscope-gallery-item img, .readscope-gallery-grid img, .readscope-room-card-img img'
@@ -116,6 +131,12 @@
             if (!overlay.classList.contains('is-active')) return;
             if (e.key === 'Escape') {
                 closeLightbox();
+            } else if (e.key === 'Tab') {
+                // Keep the focus on the three buttons of the open viewer.
+                const stops = [closeBtn, prevBtn, nextBtn].filter((btn) => btn.style.display !== 'none');
+                const at = stops.indexOf(document.activeElement);
+                e.preventDefault();
+                stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length].focus();
             } else if (e.key === 'ArrowLeft') {
                 showImage(currentIndex - 1);
             } else if (e.key === 'ArrowRight') {

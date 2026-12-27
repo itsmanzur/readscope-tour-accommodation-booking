@@ -54,8 +54,9 @@ class ImagesTest extends TestCase
         foreach (['templates/cards/tour-card.php', 'templates/cards/hotel-card.php', 'templates/single-hotel.php', 'templates/single-tour.php'] as $file) {
             $this->assertFalse(str_contains($this->source($file), '<img src='), $file);
         }
+        $this->assertStringContainsString('Images::coverAttributes(', $this->source('templates/gallery.php'));
         foreach (['templates/single-hotel.php', 'templates/single-tour.php'] as $file) {
-            $this->assertStringContainsString('Images::coverAttributes(', $this->source($file), $file);
+            $this->assertStringContainsString("readscope_get_template('gallery.php'", $this->source($file), $file);
         }
     }
 

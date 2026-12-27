@@ -22,6 +22,9 @@ final class Images
     /** Room photo in the room list of a hotel page. */
     public const ROOM_SIZES = '(max-width: 700px) 100vw, 205px';
 
+    /** Smaller photos beside the cover: most of the screen in the swipe strip on phones, a quarter of the page otherwise. */
+    public const GALLERY_SIZES = '(max-width: 900px) 85vw, 300px';
+
     /*
      * Cover photos are 420px high and cropped to fit, so on narrow screens a landscape photo has to be
      * wider than the screen (about 640px) to stay sharp.

@@ -18,6 +18,8 @@
 if (!defined('ABSPATH')) {
     exit;
 }
+
+$readscopeCurrencySymbol = trim((string) apply_filters('readscope/currency_symbol', (string) \Readscope\Config\Config::get('currency_symbol', '$')));
 ?>
 
 <div class="readscope-metabox-wrapper">
@@ -48,7 +50,10 @@ if (!defined('ABSPATH')) {
             <div class="readscope-row">
                 <div class="readscope-col">
                     <div class="readscope-form-group">
-                        <label for="_readscope_nightly_price"><?php esc_html_e('Base Nightly Price ($) *', 'the-readscope-tour-and-accommodation-booking'); ?></label>
+                        <label for="_readscope_nightly_price"><?php
+                        /* translators: %s: currency symbol */
+                        echo esc_html(sprintf(__('Base Nightly Price (%s) *', 'the-readscope-tour-and-accommodation-booking'), $readscopeCurrencySymbol));
+                        ?></label>
                         <input type="number" step="0.01" min="0" name="_readscope_nightly_price" id="_readscope_nightly_price" value="<?php echo esc_attr($nightlyPrice); ?>" placeholder="120.00">
                     </div>
                 </div>
