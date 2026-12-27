@@ -63,6 +63,8 @@ class TemplateServiceProvider extends ServiceProvider
         $this->addAction('readscope/place_search', [$this, 'printListingSearch']);
         $this->addAction('readscope/related_place', [$this, 'printRelatedPlace']);
         $this->addAction('loop_start', [$this, 'renderTourSearchSummary']);
+        // Kadence starts the loop inside a <ul>, where only list items may stand: print above that list instead.
+        $this->addAction('kadence_before_main_content', [$this, 'renderTourSearchSummary']);
 
         // The site's homepage, footer and menus belong to the owner: change them only when they opt in.
         $travelHomepage = (bool) apply_filters('readscope/travel_homepage', (bool) \Readscope\Config\Config::get('travel_homepage', false));
@@ -819,6 +821,10 @@ class TemplateServiceProvider extends ServiceProvider
     public function renderTourSearchSummary(): void
     {
         if (function_exists('wp_is_block_theme') && wp_is_block_theme()) {
+            return;
+        }
+
+        if (current_action() === 'loop_start' && did_action('kadence_before_main_content')) {
             return;
         }
 

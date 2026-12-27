@@ -148,6 +148,8 @@ Readscope Booking is engineered from the ground up for strict privacy regulation
 * New design for tour and hotel cards, the search bar, and the tour and hotel pages.
 * The plugin's styles now load after those of the theme, so buttons and fields keep their look in more themes. Custom CSS in a child theme may need a more specific selector.
 * Fixed: the price slider of the live filter had no label for screen readers.
+* Fixed: with the Astra theme, the number of guests in the booking panel could not be seen.
+* Fixed: in themes that show lists as a grid (Astra, Kadence), the search bar above the tour and hotel lists was squeezed into one column.
 
 = 1.4.0 =
 * New: a five-step setup. Say what you sell, add your business and currency, pick a colour, choose how travelers pay, and publish your first tour or room with only a name, price and photo. It opens once by itself on new installations.

@@ -868,7 +868,7 @@
 
 .readscope-cal-day,
 .readscope-cal-pad {
-    min-height: 46px;
+    min-height: 0;
 }
 
 .readscope-cal-day {
@@ -1043,8 +1043,12 @@
     color: var(--trv-primary-text, var(--trv-primary));
 }
 
-.counter-controls input {
+.counter-controls input[type="number"] {
     width: 36px;
+    min-height: 0;
+    margin: 0;
+    padding: 0; /* the side padding of some themes is wider than the field */
+    box-shadow: none;
     text-align: center;
     border: 0;
     background: transparent;
@@ -1441,6 +1445,9 @@
 }
 
 .readscope-destination-search {
+    flex: 0 0 100%; /* themes that show their list as a row or grid put this bar inside it */
+    grid-column: 1 / -1;
+    box-sizing: border-box;
     margin: 16px 0 4px;
 }
 
@@ -2094,8 +2101,13 @@
     color: var(--trv-primary-text, var(--trv-primary));
 }
 
-.readscope-filter-range {
+input[type="range"].readscope-filter-range {
+    appearance: auto;
     width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
     cursor: pointer;
     accent-color: var(--trv-primary-text, var(--trv-primary));
 }
