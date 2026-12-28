@@ -134,8 +134,9 @@ Readscope Booking is engineered from the ground up for strict privacy regulation
 2. Tour list with search bar and destinations.
 3. Hotel page with photo gallery, amenities and rooms.
 4. On phones, the price and booking button stay in reach.
-5. Five-step setup: what you sell, your business, look, payment and first listing.
-6. Dashboard with setup checklist, key numbers and recent bookings.
+5. Templates: three complete websites, ready in one click.
+6. Five-step setup: what you sell, your business, look, payment and first listing.
+7. Dashboard with setup checklist, key numbers and recent bookings.
 
 ---
 
