@@ -19,9 +19,10 @@ if (!defined('ABSPATH')) {
 final class QueryPrimer
 {
     /**
-     * @param array<int|object> $posts Posts or post IDs about to be shown.
+     * @param array<int|object> $posts     Posts or post IDs about to be shown.
+     * @param bool              $galleries Also load every gallery photo (cards only show the featured image).
      */
-    public static function listing(array $posts): void
+    public static function listing(array $posts, bool $galleries = false): void
     {
         $ids = [];
         foreach ($posts as $post) {
@@ -42,6 +43,9 @@ final class QueryPrimer
             $photo = (int) get_post_thumbnail_id($id);
             if ($photo > 0) {
                 $photos[$photo] = $photo;
+            }
+            foreach ($galleries ? Gallery::storedIds($id) : [] as $galleryId) {
+                $photos[$galleryId] = $galleryId;
             }
             if (get_post_type($id) === HotelPostType::POST_TYPE) {
                 $hotels[] = $id;
