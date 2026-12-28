@@ -1254,6 +1254,8 @@ class TemplateServiceProvider extends ServiceProvider
             ? ['hotel' => $hotelIds, 'tour' => $tourIds]
             : ['tour' => $tourIds, 'hotel' => $hotelIds];
 
+        \Readscope\Support\QueryPrimer::listing(array_merge($tourIds, $hotelIds));
+
         ob_start();
         echo '<div class="readscope-related-place">';
         foreach ($sections as $kind => $ids) {
@@ -1282,7 +1284,6 @@ class TemplateServiceProvider extends ServiceProvider
             echo '<a href="' . esc_url($url) . '">' . esc_html($seeAll) . '</a>';
             echo '</div>';
             echo '<div class="readscope-grid" style="--trv-grid-cols: 3;">';
-            \Readscope\Support\QueryPrimer::listing($ids);
             foreach ($ids as $id) {
                 if ($isTour) {
                     $item = new \Readscope\Models\Tour((int) $id);

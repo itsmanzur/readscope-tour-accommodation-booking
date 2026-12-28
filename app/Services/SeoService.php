@@ -32,6 +32,7 @@ class SeoService
      */
     public function __construct()
     {
+        add_action('wp_head', [$this, 'loadPhotos'], 19);
         add_action('wp_head', [$this, 'renderJsonLdSchema'], 20);
         add_action('wp_head', [$this, 'renderOpenGraphMeta'], 25);
         add_action('readscope/booking/created', [__CLASS__, 'onBookingCreated'], 10, 2);
@@ -49,6 +50,16 @@ class SeoService
             || defined('RANK_MATH_VERSION')
             || defined('AIOSEO_VERSION')
             || defined('AIOSEO_DIR');
+    }
+
+    /**
+     * Load the photos of a tour or hotel page together, before the tags below ask for the first one.
+     */
+    public function loadPhotos(): void
+    {
+        if (is_singular([TourPostType::POST_TYPE, HotelPostType::POST_TYPE])) {
+            \Readscope\Support\QueryPrimer::page((int) get_the_ID());
+        }
     }
 
     /**

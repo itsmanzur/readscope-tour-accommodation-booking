@@ -19,6 +19,34 @@ if (!defined('ABSPATH')) {
 final class QueryPrimer
 {
     /**
+     * Load every photo of one tour or hotel page at once, a hotel's rooms included. Called before the first photo
+     * is asked for, which is the sharing image in the head.
+     */
+    public static function page(int $postId): void
+    {
+        if ($postId <= 0 || !function_exists('_prime_post_caches')) {
+            return;
+        }
+
+        $owners = [$postId];
+        if (get_post_type($postId) === HotelPostType::POST_TYPE) {
+            foreach ((new Hotel($postId))->getRooms() as $room) {
+                $owners[] = $room->getId();
+            }
+        }
+
+        $photos = [];
+        foreach ($owners as $id) {
+            $photos[] = (int) get_post_thumbnail_id($id);
+            array_push($photos, ...Gallery::storedIds($id));
+        }
+        $photos = array_values(array_unique(array_filter($photos)));
+        if ($photos !== []) {
+            _prime_post_caches($photos, false, true);
+        }
+    }
+
+    /**
      * @param array<int|object> $posts     Posts or post IDs about to be shown.
      * @param bool              $galleries Also load every gallery photo (cards only show the featured image).
      */
