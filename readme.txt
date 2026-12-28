@@ -4,7 +4,7 @@ Tags: travel, tour booking, hotel booking, booking engine, accommodation
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.3.1
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -152,8 +152,6 @@ Readscope Booking is engineered from the ground up for strict privacy regulation
 * Fixed: in themes that show lists as a grid (Astra, Kadence), the search bar above the tour and hotel lists was squeezed into one column.
 * Changed: the automatic tour, hotel, destination and activity lists show the plugin's cards with prices in every theme, not the theme's blog posts. Developers can keep the theme's list with the `readscope/card_lists` filter or change ours in `yourtheme/readscope/archive.php`.
 * Fixed: destination pages in block themes left out the hotels.
-
-= 1.4.0 =
 * New: a five-step setup. Say what you sell, add your business and currency, pick a colour, choose how travelers pay, and publish your first tour or room with only a name, price and photo. It opens once by itself on new installations.
 * New: a checklist on the Readscope dashboard shows what is left to do before your first booking, up to a test booking.
 * New: photo galleries for tours, hotels and rooms. Pick several photos at once and drag them into order; visitors open them in the photo viewer, also with the keyboard.
@@ -221,8 +219,8 @@ Readscope Booking is engineered from the ground up for strict privacy regulation
 
 == Upgrade Notice ==
 
-= 1.4.0 =
-Easier setup, photo galleries and a booking bar for phones. Your settings and content stay as they are. No database changes.
+= 1.5.0 =
+Three ready-made websites, a five-step setup, photo galleries and a new look for cards, search, tour and hotel pages. If a child theme restyles Readscope, check those pages after updating. No database changes.
 
 = 1.3.1 =
 Fixes a layout jump on single tour and hotel pages with block themes. No database changes.
