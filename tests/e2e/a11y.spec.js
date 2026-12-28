@@ -6,6 +6,8 @@ const { TOUR, pluginViolations } = require('./helpers');
 const pages = {
     'single tour': TOUR,
     'tours archive': '/tours/',
+    'hotels archive': '/hotels/',
+    'destination list': '/destination/bali/',
     'shortcode listing': '/e2e-listing/',
     'booking lookup': '/e2e-lookup/',
 };

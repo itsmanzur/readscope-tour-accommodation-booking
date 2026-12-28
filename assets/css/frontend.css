@@ -1481,9 +1481,62 @@
     padding: 0 20px;
 }
 
+/* The plugin's own list page, in classic themes. */
+.readscope-archive {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+}
+
+.readscope-archive .readscope-home-tours,
+.readscope-archive .readscope-home-hotels {
+    max-width: none;
+    padding: 0;
+}
+
+.readscope-archive .readscope-search-summary {
+    max-width: none;
+}
+
+.readscope-archive .pagination {
+    margin: 32px 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.readscope-archive .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.readscope-archive .nav-links .page-numbers {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--trv-text-main);
+    line-height: 1;
+    text-decoration: none;
+}
+
+.readscope-archive .nav-links .page-numbers.current {
+    border-color: var(--trv-primary-text, var(--trv-primary));
+    background: var(--trv-primary);
+    color: #fff;
+}
+
 /* Block themes hold the title and search bar to the text width: give them the width of the list below. */
 .post-type-archive-readscope_tour main.is-layout-constrained > :is(.wp-block-query-title, .readscope-destination-search),
-.post-type-archive-readscope_hotel main.is-layout-constrained > :is(.wp-block-query-title, .readscope-destination-search) {
+.post-type-archive-readscope_hotel main.is-layout-constrained > :is(.wp-block-query-title, .readscope-destination-search),
+.tax-readscope_destination main.is-layout-constrained > :is(.wp-block-query-title, .readscope-destination-search) {
     max-width: 1060px;
 }
 

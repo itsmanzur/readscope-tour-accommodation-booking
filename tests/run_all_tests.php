@@ -60,6 +60,7 @@ require_once __DIR__ . '/Integration/SetupAndDemoTest.php';
 require_once __DIR__ . '/Integration/QueryEfficiencyTest.php';
 require_once __DIR__ . '/Integration/PriceFilterTest.php';
 require_once __DIR__ . '/Integration/TemplateLibraryTest.php';
+require_once __DIR__ . '/Integration/CardListTemplateTest.php';
 
 echo "=====================================================\n";
 echo "           Readscope Booking Automated Test Suite\n";
@@ -112,6 +113,7 @@ $testClasses = [
     \Readscope\Tests\Integration\QueryEfficiencyTest::class,
     \Readscope\Tests\Integration\PriceFilterTest::class,
     \Readscope\Tests\Integration\TemplateLibraryTest::class,
+    \Readscope\Tests\Integration\CardListTemplateTest::class,
 ];
 
 $totalTests = 0;

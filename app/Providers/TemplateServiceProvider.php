@@ -62,6 +62,7 @@ class TemplateServiceProvider extends ServiceProvider
         $this->addFilter('render_block', [$this, 'appendDestinationChips'], 10, 2);
         $this->addAction('readscope/place_search', [$this, 'printListingSearch']);
         $this->addAction('readscope/related_place', [$this, 'printRelatedPlace']);
+        $this->addAction('readscope/listing', [$this, 'printListing']);
         $this->addAction('loop_start', [$this, 'renderTourSearchSummary']);
         // Kadence starts the loop inside a <ul>, where only list items may stand: print above that list instead.
         $this->addAction('kadence_before_main_content', [$this, 'renderTourSearchSummary']);
@@ -623,7 +624,71 @@ class TemplateServiceProvider extends ServiceProvider
             }
         }
 
-        return $template;
+        return $this->isCardList() ? $this->archiveTemplate($template) : $template;
+    }
+
+    /**
+     * The automatic lists that show tour and hotel cards.
+     */
+    private function isCardList(): bool
+    {
+        return is_post_type_archive([TourPostType::POST_TYPE, HotelPostType::POST_TYPE])
+            || is_tax([TourPostType::TAX_DESTINATION, TourPostType::TAX_ACTIVITY, TourPostType::TAX_FEATURE]);
+    }
+
+    /**
+     * Classic themes would list tours like blog posts, without a price: use the plugin's own list there.
+     */
+    private function archiveTemplate(string $template): string
+    {
+        if (function_exists('wp_is_block_theme') && wp_is_block_theme()) {
+            return $template;
+        }
+
+        $themeTemplate = locate_template(['readscope/archive.php', 'tourivo/archive.php']);
+        if ($themeTemplate !== '') {
+            return $themeTemplate;
+        }
+
+        // A theme that has a file for exactly these lists knows what it is doing.
+        if (preg_match('/^(archive|taxonomy)-readscope_/', basename($template)) === 1) {
+            return $template;
+        }
+
+        /**
+         * Return false to keep the theme's own post list.
+         *
+         * @param bool $use
+         */
+        if (!apply_filters('readscope/card_lists', true)) {
+            return $template;
+        }
+
+        return untrailingslashit(READSCOPE_PLUGIN_DIR) . '/templates/archive.php';
+    }
+
+    /**
+     * Search bar, search result line and cards of the list that is open.
+     */
+    public function printListing(): void
+    {
+        if (is_admin() || !$this->isCardList()) {
+            return;
+        }
+
+        $hotels  = $this->isHotelListing();
+        $search  = is_tax([TourPostType::TAX_ACTIVITY, TourPostType::TAX_FEATURE]) ? '' : $this->destinationSearchMarkup();
+        $summary = $this->searchSummaryMarkup();
+        $cards   = $hotels ? $this->archiveHotelCardsMarkup() : $this->searchTourCardsMarkup($this->isTourSearch());
+        if ($cards === '' && $summary === '') {
+            $cards = '<p class="readscope-archive-empty">' . esc_html(
+                $hotels
+                    ? __('No hotels found.', 'the-readscope-tour-and-accommodation-booking')
+                    : __('No tours found.', 'the-readscope-tour-and-accommodation-booking')
+            ) . '</p>';
+        }
+
+        \Readscope\Support\Html::print($search . $summary . $cards);
     }
 
     /**
@@ -1356,7 +1421,7 @@ class TemplateServiceProvider extends ServiceProvider
 
         if ($this->isMainListingQuery($block)) {
             $cards = '';
-            if ($this->isTourListing()) {
+            if ($this->isTourListing() || is_tax([TourPostType::TAX_ACTIVITY, TourPostType::TAX_FEATURE])) {
                 $cards = $this->searchTourCardsMarkup($this->isTourSearch());
             } elseif ($this->isHotelListing()) {
                 $cards = $this->archiveHotelCardsMarkup();
@@ -1586,7 +1651,7 @@ class TemplateServiceProvider extends ServiceProvider
     }
 
     /**
-     * Tour cards for the current page of the archive or search results.
+     * Cards for the current page of the archive or search results. A destination can hold hotels as well.
      *
      * @param bool $withHeading Search pages name the list. The archive already has a title.
      */
@@ -1614,6 +1679,10 @@ class TemplateServiceProvider extends ServiceProvider
         echo '<div class="readscope-grid" style="--trv-grid-cols: 3;">';
         \Readscope\Support\QueryPrimer::listing($query->posts);
         foreach ($query->posts as $post) {
+            if ($post instanceof \WP_Post && $post->post_type === 'readscope_hotel') {
+                readscope_get_template('cards/hotel-card.php', ['hotel' => new \Readscope\Models\Hotel($post)]);
+                continue;
+            }
             if (!$post instanceof \WP_Post || $post->post_type !== 'readscope_tour') {
                 continue;
             }

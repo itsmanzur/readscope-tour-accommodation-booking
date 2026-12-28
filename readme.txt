@@ -150,6 +150,8 @@ Readscope Booking is engineered from the ground up for strict privacy regulation
 * Fixed: the price slider of the live filter had no label for screen readers.
 * Fixed: with the Astra theme, the number of guests in the booking panel could not be seen.
 * Fixed: in themes that show lists as a grid (Astra, Kadence), the search bar above the tour and hotel lists was squeezed into one column.
+* Changed: the automatic tour, hotel, destination and activity lists show the plugin's cards with prices in every theme, not the theme's blog posts. Developers can keep the theme's list with the `readscope/card_lists` filter or change ours in `yourtheme/readscope/archive.php`.
+* Fixed: destination pages in block themes left out the hotels.
 
 = 1.4.0 =
 * New: a five-step setup. Say what you sell, add your business and currency, pick a colour, choose how travelers pay, and publish your first tour or room with only a name, price and photo. It opens once by itself on new installations.
