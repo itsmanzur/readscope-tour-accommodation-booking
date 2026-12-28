@@ -102,7 +102,7 @@ final class Preview
         foreach (self::$design->pages() as $key => $page) {
             $urls[$key] = self::url(self::$design->slug(), $key);
         }
-        $site = new Context($urls, [Library::class, 'bundledPhoto'](...), Library::businessName(), (string) Config::get('business_phone', ''));
+        $site = new Context($urls, static fn (string $name): array => Library::bundledPhoto($name), Library::businessName(), (string) Config::get('business_phone', ''));
 
         return do_blocks(self::$design->content(self::$page, $site));
     }
